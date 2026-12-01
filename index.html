@@ -634,6 +634,10 @@ button:disabled,input:disabled,select:disabled,[aria-disabled="true"] { cursor:n
 .tx-summary-sep { color:#AAB7C4; }
 .tx-filter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 8px; margin: 0 0 10px; }
 .tx-filter-field { display: grid; gap: 4px; min-width: 0; }
+.tx-adjust-filter { grid-column:1/-1; display:flex; align-items:center; gap:8px; min-height:36px; padding:7px 10px; border:1px solid #D5DBDB; border-radius:9px; background:#F7F9FB; color:#34495E; font-size:12px; font-weight:800; cursor:pointer; }
+.tx-adjust-filter input { width:16px !important; min-height:16px !important; margin:0; padding:0 !important; accent-color:#6F42A5; }
+#txOverlay .tx-filter .tx-adjust-filter { color:#34495E; text-shadow:none; }
+#txOverlay .tx-filter .tx-adjust-filter input { width:16px; min-height:16px; padding:0; accent-color:#6F42A5; }
 .tx-filter-label { color: #607D8B; font-size: 11px; font-weight: 800; padding-left: 1px; }
 .tx-filter select, .tx-filter input { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1.5px solid #D5DBDB; font-size: 13px; background: #fff; color: #2C3E50; }
 .tx-date-input { position:relative; }
@@ -1755,6 +1759,16 @@ body.fab-menu-open .category-view-bar .view-mode-switch { pointer-events:none; }
 .group-detail-stat.is-low b { color:#B9770E; }
 .group-detail-stat.is-out b { color:#C0392B; }
 .group-detail-list { display:grid; gap:6px; }
+.category-subgroup-list { display:grid; gap:9px; }
+.category-subgroup-card { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid #d7e3ee; border-left:4px solid #16865b; border-radius:10px; background:#f8fbfd; color:#18344e; text-align:left; cursor:pointer; }
+.category-subgroup-card:hover,.category-subgroup-card:focus-visible { background:#edf7f2; border-color:#86c5a8; outline:2px solid transparent; }
+.category-subgroup-name { display:block; font-weight:800; }
+.category-subgroup-metrics { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:5px; color:#52677b; font-size:12px; }
+.category-subgroup-metrics .low { color:#a66a00; font-weight:700; }
+.category-subgroup-metrics .out { color:#c62828; font-weight:700; }
+.category-subgroup-metrics .negative { color:#8e24aa; font-weight:700; }
+.category-overview-btn { margin-left:auto; flex:0 0 auto; min-height:32px; padding:6px 11px; border:1px solid rgba(255,255,255,.65); border-radius:8px; background:#fff; color:#145b43; font-size:11px; font-weight:800; cursor:pointer; }
+.category-overview-btn:hover,.category-overview-btn:focus-visible { background:#e8fff4; outline:2px solid rgba(255,255,255,.45); outline-offset:2px; }
 .group-detail-section { display:grid; gap:5px; margin-bottom:8px; }
 .group-detail-section:last-child { margin-bottom:0; }
 .group-detail-section-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; border-radius:8px; background:#EEF4F8; color:#52697B; font-size:10px; font-weight:950; letter-spacing:.025em; }
@@ -3834,6 +3848,8 @@ html, body, button, input, select, textarea {
     font-size: 14px;
     line-height: 1.45;
   }
+  .category-overview-btn { min-height:30px; padding:5px 8px; font-size:9px; white-space:normal; max-width:48%; }
+  .category-subgroup-card { padding:10px 11px; }
   .cat-title {
     min-height: 44px;
     padding: 11px 13px;
@@ -7776,6 +7792,12 @@ body .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-text{
   word-break:normal!important;line-height:1.25!important;
   font-size:clamp(8.8px,.72vw,10.5px)!important;
   letter-spacing:-.12px!important
+}
+@keyframes latestTimestampBounce{0%,12%{text-indent:0}88%,100%{text-indent:calc(0px - var(--latest-overflow,0px))}}
+body #results .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-text.is-marquee{
+  overflow:hidden!important;text-overflow:clip!important;
+  animation:latestTimestampBounce 5.5s ease-in-out infinite alternate!important;
+  will-change:text-indent!important;
 }
 body.admin-mode .card .nguoi-ban-row.has-transaction{
   grid-template-columns:26px minmax(0,1fr) auto!important;
@@ -15341,6 +15363,18 @@ function showGroupInventoryDetail(key){
   currentGroupDetailKey=key;
   document.getElementById("groupDetailTitle").textContent=`📦 ${detail.label}`;
   document.getElementById("groupDetailSummary").innerHTML=`<span class="group-detail-stat"><b>${stats.count}</b><span>MỤC</span></span><span class="group-detail-stat"><b>${stats.stock.toLocaleString("vi-VN")}</b><span>TỔNG TỒN</span></span><span class="group-detail-stat is-low"><b>${stats.low}</b><span>SẮP HẾT</span></span><span class="group-detail-stat is-out"><b>${stats.out}</b><span>HẾT HÀNG</span></span>`;
+  if(detail.kind==="category"){
+    const subgroupCards=(detail.subgroups||[]).map((group,index)=>{
+      const subgroupStats=getGroupInventoryStats(group.items),negative=group.items.filter(item=>(Number(item.r?.[5])||0)<0).length;
+      const drillKey=`category-drill-${index}`;
+      currentGroupDetailSets[drillKey]={label:group.label,items:group.items};
+      return `<button type="button" class="category-subgroup-card" onclick="showGroupInventoryDetail('${drillKey}')"><span><span class="category-subgroup-name">${escapeHtml(group.label)}</span><span class="category-subgroup-metrics"><span>${subgroupStats.count} mã · ${subgroupStats.stock.toLocaleString("vi-VN")} tồn</span><span class="low">${subgroupStats.low} sắp hết</span><span class="out">${subgroupStats.out} hết hàng</span>${negative?`<span class="negative">${negative} tồn âm</span>`:""}</span></span><span aria-hidden="true">›</span></button>`;
+    }).join("");
+    document.getElementById("groupDetailTitle").textContent=`📊 XEM TẤT CẢ ${detail.label}`;
+    document.getElementById("groupDetailList").innerHTML=`<div class="category-subgroup-list">${subgroupCards||'<div class="empty">Danh mục này chưa có nhóm con.</div>'}</div>`;
+    document.getElementById("groupDetailOverlay").classList.add("open");
+    return;
+  }
   document.getElementById("groupDetailList").innerHTML=[renderGroupInventorySection(byState.HET,"HET","HẾT HÀNG"),renderGroupInventorySection(byState.SAP,"SAP","SẮP HẾT"),renderGroupInventorySection(byState.CON,"CON","CÒN HÀNG")].join("") || '<div class="empty">Nhóm này chưa có mặt hàng.</div>';
   document.getElementById("groupDetailOverlay").classList.add("open");
 }
@@ -16054,7 +16088,8 @@ function render(){
     const resolvedGroupLabel = resolveQuickGroupLabelFromRow(r, r[8] || "");
     if(!kwTokens.length && !matchesQuickGroupFilter(r, resolvedGroupLabel)) return false;
     if(!kwTokens.length) return true;
-    const hay = removeAccents([r[1],ten,th,ghi||"",r[8]||"",r[11]||"",SHEET_CFG[sh]?.label||""].join(" "));
+    const searchIndex=getProductSearchIndex(r);
+    const hay = `${searchIndex.main} ${getCachedSheetSearchLabel(sh)}`;
     return kwTokens.every(t => hay.includes(t));
   });
   if(activeKpiView){
@@ -16217,7 +16252,25 @@ function render(){
       ? order.filter(g=>g!==NO_GROUP)
       : visibleGroups;
     let html = "";
-    html += `<div class="cat-title" style="--c: ${cfg.c};">${cfg.label}</div>`;
+    html += `<div class="cat-title" style="--c: ${cfg.c};"><span>${cfg.label}</span><button type="button" class="category-overview-btn" onclick="showGroupInventoryDetail('category-current')">XEM TẤT CẢ ${escapeHtml(cfg.label)}</button></div>`;
+    currentGroupDetailSets = {};
+    // Tổng ở cấp danh mục cha (ví dụ toàn bộ MÁY TÍNH), cộng tất cả nhóm con.
+    // Dùng DATA làm nguồn chuẩn để tìm kiếm/lọc trạng thái không làm thiếu số.
+    const categoryMetricItems=[];
+    const categoryMetricSeen=new Set();
+    DATA.forEach((row,rowIndex)=>{
+      if(row[0]!==currentTab) return;
+      if(currentBranch!=="ALL" && (row[13]||"Q2")!==currentBranch) return;
+      const identity=`${String(row[13]||"Q2").toUpperCase()}|${normalizeProductCode(row[1]||"")||`ROW-${rowIndex}`}`;
+      if(categoryMetricSeen.has(identity)) return;
+      categoryMetricSeen.add(identity);
+      categoryMetricItems.push({r:row,i:rowIndex});
+    });
+    const categoryStats=getGroupInventoryStats(categoryMetricItems);
+    const categoryNegative=categoryMetricItems.filter(item=>(Number(item.r[5])||0)<0).length;
+    const categoryDetailKey="category-current";
+    const categoryGroups=order.filter(label=>label!==NO_GROUP).map(label=>({label,items:categoryMetricItems.filter(item=>getRowGroups(item.r[8]).some(raw=>groupCompareKey(raw)===groupCompareKey(label)))})).filter(group=>group.items.length);
+    currentGroupDetailSets[categoryDetailKey]={label:cfg.label,items:categoryMetricItems,subgroups:categoryGroups,kind:"category",negative:categoryNegative};
     if(navGroups.length>0){
       html += `<div class="quick-nav-wrap"><div class="quick-nav">` + navGroups.map((g,idx)=>{
         const groupCount = (buckets[g]||[]).length;
@@ -16228,24 +16281,40 @@ function render(){
         return `<button type="button" class="quick-nav-btn${isEmpty?' quick-nav-empty':''}" style="--c:${GROUP_COLORS[idx%GROUP_COLORS.length]};${isEmpty?'opacity:0.38;pointer-events:none;':''}" aria-label="${escapeHtml(publicGroupLabel)} · ${groupMetric}" onclick="jumpToGroup('grp-${idx}')">${escapeHtml(publicGroupLabel)} (${groupCount})</button>`;
       }).join("") + `</div><div class="quick-nav-scroll" aria-label="Kéo để xem thêm menu"><div class="quick-nav-scroll-track"><div class="quick-nav-scroll-thumb"></div></div></div></div>`;
     }
-    currentGroupDetailSets = {};
     html += navGroups.map((g,idx)=>{
       if(!buckets[g]||!buckets[g].length) return ""; // nhóm rỗng: không render section
       const groupColor = GROUP_COLORS[idx%GROUP_COLORS.length];
       const strongColor = GROUP_STRONG_COLORS[idx%GROUP_STRONG_COLORS.length];
-      const itemCount = buckets[g].length;
-      const groupStock = sumQuickStock(buckets[g]);
-      const groupStats = getGroupInventoryStats(buckets[g]);
+      // Số liệu trên đầu nhóm luôn dựa trên toàn bộ DATA của đúng danh mục,
+      // chi nhánh và nhóm. Tìm kiếm/trạng thái/KPI chỉ lọc danh sách đang xem,
+      // không được làm con số tồn kho của nhóm thay đổi.
+      const metricItems=[];
+      const metricSeen=new Set();
+      DATA.forEach((row,rowIndex)=>{
+        if(row[0]!==currentTab) return;
+        if(currentBranch!=="ALL" && (row[13]||"Q2")!==currentBranch) return;
+        const rawGroups=getRowGroups(row[8]);
+        const matchesGroup=g===NO_GROUP?!rawGroups.length:rawGroups.some(raw=>groupCompareKey(raw)==groupCompareKey(g));
+        if(!matchesGroup) return;
+        const identity=`${String(row[13]||"Q2").toUpperCase()}|${normalizeProductCode(row[1]||"")||`ROW-${rowIndex}`}`;
+        if(metricSeen.has(identity)) return;
+        metricSeen.add(identity);
+        metricItems.push({r:row,i:rowIndex});
+      });
+      const metricStats=getGroupInventoryStats(metricItems);
+      const itemCount=metricStats.count;
+      const groupStock=metricStats.stock;
+      const groupStats={low:metricStats.low,out:metricStats.out,negative:metricItems.filter(item=>(Number(item.r[5])||0)<0).length};
       const groupSummary = `${itemCount} mục · ${groupStock.toLocaleString("vi-VN")} tồn · ${groupStats.low} sắp hết · ${groupStats.out} hết hàng`;
       const detailKey = `group-${idx}`;
       const publicGroupLabel = getPublicGroupLabel(currentTab,g);
-      currentGroupDetailSets[detailKey] = {label:g,items:buckets[g].slice()};
+      currentGroupDetailSets[detailKey] = {label:g,items:metricItems};
       return `<section class="group-section" data-group-anchor="${escapeHtml(quickGroupLabelMatchKey(g))}" style="--group-strong: ${strongColor};">
         <div class="group-header" id="grp-${idx}" style="--group-bg: ${groupColor}; --group-strong: ${strongColor}; background: ${groupColor};">
           <div class="group-header-main">
             <span class="group-header-label"><span class="group-header-label-track">${escapeHtml(publicGroupLabel)}</span></span>
           </div>
-          <button type="button" class="group-header-count metric-tooltip-host" aria-label="Xem chi tiết ${groupSummary}" onclick="showGroupInventoryDetail('${detailKey}')"><span class="group-count-main">${itemCount} mục · ${groupStock.toLocaleString("vi-VN")} tồn</span><span class="group-count-alert is-low">${groupStats.low} sắp hết</span><span class="group-count-alert is-out">${groupStats.out} hết hàng</span><span class="inventory-metric-tooltip" aria-hidden="true">XEM CHI TIẾT TỒN KHO</span></button>
+          <button type="button" class="group-header-count metric-tooltip-host" aria-label="${escapeHtml(groupSummary)}${groupStats.negative?` · ${groupStats.negative} mã tồn âm cần kiểm kê`:""}" title="Thống kê toàn nhóm, không đổi theo bộ lọc hiện tại${groupStats.negative?` · Có ${groupStats.negative} mã tồn âm cần kiểm kê`:""}" onclick="showGroupInventoryDetail('${detailKey}')"><span class="group-count-main">${itemCount} mục · ${groupStock.toLocaleString("vi-VN")} tồn</span><span class="group-count-alert is-low">${groupStats.low} sắp hết</span><span class="group-count-alert is-out">${groupStats.out} hết hàng</span>${groupStats.negative?`<span class="group-count-alert is-out">${groupStats.negative} tồn âm</span>`:""}<span class="inventory-metric-tooltip" aria-hidden="true">XEM CHI TIẾT TỒN KHO</span></button>
         </div>
         ${renderQuickSummary(buckets[g], g)}
         ${sortProductItemsForView(buckets[g]).map((item,itemIdx)=>renderCard(item.r,item.i,itemIdx+1)).join("")}
@@ -16268,6 +16337,7 @@ function render(){
     return;
   }
   el.innerHTML = kpiWorkbar+results.map(({r,i},idx)=>renderCard(r,i,idx+1)).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(updateLatestTimestampMarquees));
   if(quickGroupFilter) focusFirstQuickMatch();
 }
 function updateBulkControls(){
@@ -17538,7 +17608,7 @@ async function loadPublicTransactionDetailsForProduct(index){
     if(TX_HISTORY_STATE.idx===index) TX_HISTORY_STABLE_ROWS=normalizedAll.slice();
     const byId=new Map(TX_DATA.map(t=>[String(t.id),t]));normalizedAll.forEach(t=>byId.set(String(t.id),t));TX_DATA=[...byId.values()];
     PUBLIC_TX_DETAILS_LOADED.add(key);
-    if(TX_HISTORY_STATE.idx===index) showToast(`Đã tải đủ ${normalizedAll.length} giao dịch của sản phẩm`);
+    if(TX_HISTORY_STATE.idx===index) showToast("Đã tải xong lịch sử giao dịch");
     return true;
   }catch(error){
     PUBLIC_TX_DETAILS_ERRORS.set(key,String(error));
@@ -18683,6 +18753,7 @@ function getStockStatusLabel(ton, lowLimit=2){
 }
 
 let TX_HISTORY_STATE = { idx: -1, date: "", nv: "", sort: "newest" };
+let TX_HISTORY_SHOW_ADJUSTMENTS = false;
 let TX_HISTORY_STABLE_ROWS = [];
 
 function parseTxDateKey(value){
@@ -18850,8 +18921,11 @@ function renderTxHistory(){
   const liveTxs = getTransactionsForProduct(r);
   if(liveTxs.length) TX_HISTORY_STABLE_ROWS=liveTxs.slice();
   const txs = liveTxs.length ? liveTxs : (TX_HISTORY_STABLE_ROWS||[]);
-  const filtered = sortTxHistoryRows(txHistoryFilteredRows(txs));
-  const nvOptions = [...new Set(txs.map(t=>t.nv).filter(Boolean))];
+  const stockAdminCount = txs.filter(t=>["IMPORT","ADJUST"].includes(getTransactionKind(t))).length;
+  const canViewAdjustments = isAdminMode() && TX_HISTORY_SHOW_ADJUSTMENTS;
+  const visibleTxs = txs.filter(t=>!["IMPORT","ADJUST"].includes(getTransactionKind(t)) || canViewAdjustments);
+  const filtered = sortTxHistoryRows(txHistoryFilteredRows(visibleTxs));
+  const nvOptions = [...new Set(visibleTxs.map(t=>t.nv).filter(Boolean))];
   document.getElementById("txModalTitle").innerHTML = `<span class="tx-title-icon">${txHistoryIcon("history","blue")}</span><span class="tx-title-text">${renderProductTitleWithCondition(r[2] || "Chưa có tên")}</span>`;
   const dateVal = TX_HISTORY_STATE.date || "";
   const dateDisplay = txHistoryDateDisplay(dateVal);
@@ -18880,6 +18954,7 @@ function renderTxHistory(){
         <option value="employee" ${sortVal==="employee"?"selected":""}>Tên nhân viên A → Z</option>
       </select>
     </div>
+    ${isAdminMode()?`<label class="tx-adjust-filter"><input type="checkbox" ${TX_HISTORY_SHOW_ADJUSTMENTS?"checked":""} onchange="setTxHistoryAdjustmentsVisible(this.checked)"><span>Hiện nhập hàng &amp; điều chỉnh kho (${stockAdminCount})</span></label>`:""}
     <button type="button" class="tx-clear-filter" onclick="clearTxHistoryFilters()">${txHistoryIcon("trash","red")}<span>Xóa lọc</span></button>
   </div>`;
   if(!txs.length){
@@ -18935,7 +19010,7 @@ function renderTxHistory(){
             ${t.warranty2?`<button type="button" class="prod-extra-image" data-url="${escapeHtml(t.warranty2)}" data-title="Bảo hành 2 - ${escapeHtml(t.ten||t.ma||'Giao dịch')}" onclick="openImageViewer(this.dataset.url,this.dataset.title)">Bảo hành 2</button>`:""}
           </div>`:""}
         </div>`;
-      }).join("") : `<div style="text-align: center; padding: 20px; color: #888;">Không có giao dịch phù hợp bộ lọc</div>`;
+      }).join("") : `<div style="text-align: center; padding: 20px; color: #888;">${isAdminMode()&&stockAdminCount&&!canViewAdjustments?"Lịch sử nhập hàng và điều chỉnh kho đang được ẩn. Bật tùy chọn phía trên nếu cần xem.":"Không có giao dịch phù hợp bộ lọc"}</div>`;
   document.getElementById("txModalBody").innerHTML = filterBar + loadingNotice + summary + rows;
 }
 
@@ -18960,6 +19035,11 @@ function applyTxHistoryFilters(){
   renderTxHistory();
 }
 
+function setTxHistoryAdjustmentsVisible(visible){
+  TX_HISTORY_SHOW_ADJUSTMENTS = !!visible;
+  renderTxHistory();
+}
+
 function clearTxHistoryFilters(){
   TX_HISTORY_STATE.date = "";
   TX_HISTORY_STATE.nv = "";
@@ -18972,6 +19052,7 @@ async function showTxHistory(idx){
   TX_HISTORY_STATE.date = "";
   TX_HISTORY_STATE.nv = "";
   TX_HISTORY_STATE.sort = "newest";
+  TX_HISTORY_SHOW_ADJUSTMENTS = false;
   // Giữ bản giao dịch đang có ngay khi người dùng bấm mở. Đồng bộ nền không
   // được phép làm cửa sổ đang xem nhảy thành “Chưa có giao dịch nào”.
   TX_HISTORY_STABLE_ROWS=DATA[idx]?getTransactionsForProduct(DATA[idx]).slice():[];
@@ -20348,7 +20429,7 @@ function showTabDropdown(button){
   document.querySelectorAll(".tab-btn.dropdown-open").forEach(btn=>btn.classList.remove("dropdown-open"));
   button.classList.add("dropdown-open");
   const color=(SHEET_CFG[tabCode]||SHEET_CFG.MT).c;
-  box.innerHTML=`<button type="button" class="tab-dropdown-item tab-dropdown-all" style="--c:${color}" data-tab="${escapeHtml(tabCode)}" onclick="event.stopPropagation();goToTab(this.dataset.tab);closeTabDropdown()">XEM TẤT CẢ ${(SHEET_CFG[tabCode]||SHEET_CFG.MT).label}</button>`+
+  box.innerHTML=
     groups.map(item=>`<button type="button" class="tab-dropdown-item" style="--c:${color}" data-tab="${escapeHtml(tabCode)}" data-group="${escapeHtml(item.label)}" onclick="event.stopPropagation();openProductGroupPath(this);closeTabDropdown()">${escapeHtml(cleanKpiPathLabel(getPublicGroupLabel(tabCode,item.label)))}</button>`).join("");
   box.classList.add("open");
   positionTabDropdown(button);
@@ -20475,7 +20556,7 @@ function applySearchExample(keyword){
   const sticky = document.querySelector(".sticky");
   if(sticky) window.scrollTo({top:Math.max(0,sticky.offsetTop),behavior:"smooth"});
 }
-function clearSearch(){ clearTimeout(searchRenderTimer); document.getElementById("search").value=""; searchQ=""; quickGroupFilter = null; if(activeKpiView) kpiWorkVisibleLimit=120; closeSearchSuggestions(); document.getElementById("clear-btn").style.display="none"; render(); document.getElementById("search").focus(); }
+function clearSearch(){ clearTimeout(searchRenderTimer); clearTimeout(searchSuggestionRenderTimer); document.getElementById("search").value=""; searchQ=""; quickGroupFilter = null; if(activeKpiView) kpiWorkVisibleLimit=120; closeSearchSuggestions(); document.getElementById("clear-btn").style.display="none"; render(); document.getElementById("search").focus(); }
 function filterByBrand(brand){
   const value = String(brand||"").trim();
   if(!value) return;
@@ -22046,7 +22127,35 @@ async function exportMonthlyAccountingPdf(){
     showToast("⚠️ Không tạo được PDF: "+String(e),5000);
   }
 }
+function updateLatestTimestampMarquees(){
+  const nodes=document.querySelectorAll("#results .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-text");
+  nodes.forEach(node=>{
+    node.classList.remove("is-marquee");
+    node.style.removeProperty("--latest-overflow");
+    const overflow=Math.ceil(node.scrollWidth-node.clientWidth);
+    if(overflow>4){
+      node.style.setProperty("--latest-overflow",overflow+"px");
+      node.classList.add("is-marquee");
+    }
+  });
+}
+function getProductSearchIndex(row){
+  if(!getProductSearchIndex.cache) getProductSearchIndex.cache=new WeakMap();
+  const signature=JSON.stringify([row?.[1],row?.[2],row?.[3],row?.[7],row?.[8],row?.[11],row?.[13]]);
+  const cached=getProductSearchIndex.cache.get(row);
+  if(cached?.signature===signature) return cached;
+  const values=[row?.[1]||"",row?.[2]||"",row?.[3]||"",row?.[7]||"",row?.[8]||"",row?.[11]||""];
+  const result={signature,code:removeAccents(String(row?.[1]||"")),name:removeAccents(String(row?.[2]||"")),brand:removeAccents(String(row?.[3]||"")),main:removeAccents(values.join(" ")),suggestion:removeAccents([...values,row?.[13]||"Q2"].join(" "))};
+  getProductSearchIndex.cache.set(row,result);
+  return result;
+}
+function getCachedSheetSearchLabel(sheetKey){
+  if(!getCachedSheetSearchLabel.cache) getCachedSheetSearchLabel.cache=new Map();
+  if(!getCachedSheetSearchLabel.cache.has(sheetKey)) getCachedSheetSearchLabel.cache.set(sheetKey,removeAccents(String(SHEET_CFG[sheetKey]?.label||"")));
+  return getCachedSheetSearchLabel.cache.get(sheetKey);
+}
 let searchRenderTimer = null;
+let searchSuggestionRenderTimer = null;
 let searchSuggestionItems = [];
 let searchSuggestionIndex = -1;
 function renderSearchResultsSmooth(){
@@ -22066,7 +22175,7 @@ function scheduleSearchResultsRender(){
   clearTimeout(searchRenderTimer);
   // Gợi ý phía trên đã cập nhật tức thì; chỉ dựng danh sách nặng một lần sau
   // khi người dùng ngừng gõ trong một nhịp ngắn.
-  searchRenderTimer=setTimeout(renderSearchResultsSmooth,220);
+  searchRenderTimer=setTimeout(renderSearchResultsSmooth,420);
 }
 const SEARCH_PLACEHOLDER_FALLBACK = [
   "SSD 128GB",
@@ -22260,6 +22369,15 @@ function closeSearchSuggestions(){
   if(box){ box.classList.remove("open"); box.innerHTML = ""; }
   document.querySelector(".sticky")?.classList.remove("suggestions-open");
 }
+function scheduleSearchSuggestionsRender(value){
+  clearTimeout(searchSuggestionRenderTimer);
+  const query=String(value||"");
+  if(!query.trim()){closeSearchSuggestions();return;}
+  searchSuggestionRenderTimer=setTimeout(()=>{
+    if(activeKpiView) closeSearchSuggestions();
+    else renderSearchSuggestions(query);
+  },140);
+}
 function renderSearchSuggestions(value){
   const box = document.getElementById("searchSuggestions");
   if(!box) return;
@@ -22267,12 +22385,10 @@ function renderSearchSuggestions(value){
   if(!query){ closeSearchSuggestions(); return; }
   const tokens = query.split(/\s+/).filter(Boolean);
   searchSuggestionItems = DATA.map((r,i)=>{
-    const code = removeAccents(String(r[1]||""));
-    const name = removeAccents(String(r[2]||""));
-    const brand = removeAccents(String(r[3]||""));
-    const hay = removeAccents([r[1],r[2],r[3],r[7],r[8],r[11],r[13]||"Q2"].join(" "));
+    const searchIndex=getProductSearchIndex(r);
+    const {code,name,brand}=searchIndex;
     if(currentBranch!=="ALL" && String(r[13]||"Q2")!==currentBranch) return null;
-    if(!tokens.every(token=>hay.includes(token))) return null;
+    if(!tokens.every(token=>searchIndex.suggestion.includes(token))) return null;
     let score = 5;
     if(code===query) score=0;
     else if(code.startsWith(query)) score=1;
@@ -22316,7 +22432,7 @@ function selectSearchSuggestion(idx){
 }
 document.getElementById("search").addEventListener("input", function(){
   searchQ=this.value;
-  if(activeKpiView) closeSearchSuggestions(); else renderSearchSuggestions(searchQ);
+  scheduleSearchSuggestionsRender(searchQ);
   if(searchQ.trim()){
     quickGroupFilter=null;
     totalStockView=false;
@@ -22347,7 +22463,7 @@ document.getElementById("search").addEventListener("blur", ()=>{
     const searchEl=document.getElementById("search");
     const mobileTouch=window.matchMedia("(hover:none), (pointer:coarse)").matches;
     if(mobileTouch && searchEl?.value.trim()){
-      renderSearchSuggestions(searchEl.value);
+      scheduleSearchSuggestionsRender(searchEl.value);
       return;
     }
     if(!active || !active.closest || !active.closest(".search-box")) closeSearchSuggestions();
