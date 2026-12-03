@@ -1752,12 +1752,16 @@ body.fab-menu-open .category-view-bar .view-mode-switch { pointer-events:none; }
 .group-header-count:hover { filter:brightness(1.12); transform:translateY(-1px); }
 .group-detail-modal { width:min(620px,100%); max-height:86dvh; overflow-y:auto; }
 #groupDetailOverlay { justify-content:center; align-items:center; padding:16px; }
-.group-detail-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:-5px 0 12px; padding:8px; border:1px solid #D6E8F3; border-radius:12px; background:linear-gradient(145deg,#F7FBFE,#EAF4FB); }
+.group-detail-freshness { display:flex; flex-wrap:wrap; align-items:center; gap:5px 10px; margin:-5px 0 10px; padding:7px 10px; border:1px solid #D6E8F3; border-radius:9px; background:#F7FBFE; color:#52677B; font-size:10px; font-weight:750; }
+.group-detail-freshness[data-state="synced"] { border-color:#B8E4CD; background:#EFFAF4; color:#18794E; }
+.group-detail-freshness[data-state="stale"],.group-detail-freshness[data-state="error"],.group-detail-freshness[data-state="pending"] { border-color:#F4D58D; background:#FFF9E9; color:#8A5A00; }
+.group-detail-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 12px; padding:8px; border:1px solid #D6E8F3; border-radius:12px; background:linear-gradient(145deg,#F7FBFE,#EAF4FB); }
 .group-detail-stat { min-width:0; padding:8px 7px; border:1px solid rgba(30,58,95,.1); border-radius:9px; background:#fff; text-align:center; box-shadow:0 2px 7px rgba(30,58,95,.06); }
 .group-detail-stat b { display:block; color:#1E3A5F; font-size:14px; font-weight:950; line-height:1.1; }
 .group-detail-stat span { display:block; margin-top:3px; color:#718096; font-size:9px; font-weight:800; white-space:nowrap; }
 .group-detail-stat.is-low b { color:#B9770E; }
 .group-detail-stat.is-out b { color:#C0392B; }
+.group-detail-stat.is-negative b { color:#8E24AA; }
 .group-detail-list { display:grid; gap:6px; }
 .category-subgroup-list { display:grid; gap:9px; }
 .category-subgroup-card { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid #d7e3ee; border-left:4px solid #16865b; border-radius:10px; background:#f8fbfd; color:#18344e; text-align:left; cursor:pointer; }
@@ -1773,6 +1777,7 @@ body.fab-menu-open .category-view-bar .view-mode-switch { pointer-events:none; }
 .group-detail-section:last-child { margin-bottom:0; }
 .group-detail-section-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; border-radius:8px; background:#EEF4F8; color:#52697B; font-size:10px; font-weight:950; letter-spacing:.025em; }
 .group-detail-section.is-out .group-detail-section-head { background:#FDEDEC; color:#B03A2E; }
+.group-detail-section.is-negative .group-detail-section-head { background:#F4EAFE; color:#7B1FA2; }
 .group-detail-section.is-low .group-detail-section-head { background:#FEF5E7; color:#A66B00; }
 .group-detail-section.is-ok .group-detail-section-head { background:#EAF8F1; color:#18794E; }
 .group-detail-item { width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center; padding:9px 10px; border:1px solid #D6E4EE; border-radius:10px; background:#fff; color:#263B4A; text-align:left; cursor:pointer; }
@@ -1782,6 +1787,8 @@ body.fab-menu-open .category-view-bar .view-mode-switch { pointer-events:none; }
 .group-detail-stock { min-width:54px; padding:5px 7px; border-radius:999px; background:#E8F8F0; color:#1E8449; font-size:11px; font-weight:950; text-align:center; }
 .group-detail-stock.is-out { background:#FDEDEC; color:#C0392B; }
 .group-detail-stock.is-low { background:#FEF5E7; color:#A66B00; }
+.group-detail-stock.is-negative { background:#F4EAFE; color:#7B1FA2; }
+.category-overlap-note { margin-top:9px; padding:9px 11px; border:1px solid #F1D69A; border-radius:9px; background:#FFF9E9; color:#765414; font-size:11px; line-height:1.45; }
 @media(max-width:600px){.group-header{align-items:stretch}.group-header-count{flex-wrap:wrap;min-height:38px;padding:7px 8px;white-space:normal;line-height:1.25;text-align:center}.group-count-main{flex:1 1 100%}.group-count-alert{font-size:8.5px}#groupDetailOverlay{align-items:flex-end;padding:0}.group-detail-modal{max-height:calc(100dvh - 20px);border-radius:20px 20px 0 0}.group-detail-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.group-detail-item{padding:9px 8px}.group-detail-name{font-size:11px}}
 .group-header.jump-alert { animation: groupJumpAlert 1.15s ease-out; }
 @keyframes groupJumpAlert {
@@ -2647,6 +2654,11 @@ html::-webkit-scrollbar-corner { background: #EAF2F8; }
   #txOverlay .tx-bill-card,
   #txOverlay .prod-media { grid-column:1 / -1; }
   #txOverlay .tx-bill-card { justify-self:start; }
+  #txOverlay .tx-header .tx-bill-card { align-self:stretch; width:100%; max-width:100%; grid-template-columns:52px minmax(0,1fr) 20px; min-height:64px; margin:0; padding:5px 6px; gap:7px; }
+  #txOverlay .tx-header .tx-bill-thumb { width:52px; height:52px; }
+  #txOverlay .tx-header .tx-bill-copy small { font-size:8px; }
+  #txOverlay .tx-header .tx-bill-copy b { font-size:10px; }
+  #txOverlay .tx-header .tx-bill-copy em { font-size:8px; }
 }
 @media (max-width:520px) {
   #txOverlay { padding:7px; align-items:flex-start; }
@@ -4745,6 +4757,12 @@ button:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.5)}
   .modal::before{margin-top:-8px}.fab-wrap{right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}
   .build-selection-tray{left:8px!important;right:8px!important;bottom:max(8px,env(safe-area-inset-bottom))!important}
 }
+/* Hiệu ứng ngày lễ chỉ chạy ở Trang chủ; lớp phủ không chặn thao tác và chỉ tạo vài hạt CSS nhẹ. */
+#homeSeasonalLayer{position:fixed;z-index:2;inset:0;overflow:hidden;pointer-events:none;contain:strict;}
+.home-seasonal-particle{position:absolute;top:-8vh;left:var(--holiday-x);color:var(--holiday-color,#D6A83D);font-size:var(--holiday-size,16px);line-height:1;opacity:0;text-shadow:0 1px 7px rgba(30,58,95,.16);animation:homeSeasonalFall var(--holiday-duration,13s) linear var(--holiday-delay,0s) infinite;will-change:transform,opacity;}
+@keyframes homeSeasonalFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}12%{opacity:.62}80%{opacity:.48}100%{transform:translate3d(var(--holiday-drift,22px),110vh,0) rotate(300deg);opacity:0}}
+@media(max-width:600px){.home-seasonal-particle{font-size:var(--holiday-size,13px);text-shadow:0 1px 5px rgba(30,58,95,.12)}}
+@media(prefers-reduced-motion:reduce){#homeSeasonalLayer{display:none!important}.home-seasonal-particle{animation:none!important}}
 /* Trang chủ mặc định đã có KPI tổng mặt hàng; ẩn số kết quả lặp lại để thanh lọc thấp hơn. */
 body.home-landing-mode #homeInventoryBar #count{display:none!important}
 @media(max-width:480px){
@@ -7793,12 +7811,10 @@ body .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-text{
   font-size:clamp(8.8px,.72vw,10.5px)!important;
   letter-spacing:-.12px!important
 }
-@keyframes latestTimestampBounce{0%,12%{text-indent:0}88%,100%{text-indent:calc(0px - var(--latest-overflow,0px))}}
-body #results .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-text.is-marquee{
-  overflow:hidden!important;text-overflow:clip!important;
-  animation:latestTimestampBounce 5.5s ease-in-out infinite alternate!important;
-  will-change:text-indent!important;
-}
+@keyframes latestTimestampBounce{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(calc(0px - var(--latest-overflow,0px)))}}
+body #results .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-viewport{display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;white-space:nowrap!important;}
+body #results .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-viewport .nguoi-ban-latest-text{display:inline-block!important;width:max-content!important;max-width:none!important;flex:none!important;overflow:visible!important;white-space:nowrap!important;text-overflow:clip!important;}
+body #results .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-viewport.is-marquee .nguoi-ban-latest-text{animation:nvNameShine 2.6s linear infinite,latestTimestampBounce 5.5s ease-in-out infinite alternate!important;will-change:transform,background-position!important;}
 body.admin-mode .card .nguoi-ban-row.has-transaction{
   grid-template-columns:26px minmax(0,1fr) auto!important;
 }
@@ -9861,6 +9877,7 @@ body.fab-menu-open #fabToggleBtn{background:linear-gradient(145deg,#267FF0,#0B62
         <button type="button" class="kpi-export-btn kpi-export-pdf" title="Xuất danh sách này ra PDF" aria-label="Xuất danh sách này ra PDF" onclick="exportGroupInventoryPdf()">PDF</button>
       </div>
     </div>
+    <div class="group-detail-freshness" id="groupDetailFreshness" aria-live="polite"></div>
     <div class="group-detail-summary" id="groupDetailSummary"></div>
     <div class="group-detail-list" id="groupDetailList"></div>
     <div class="simple-sticky-actions"><div class="edit-save-buttons">
@@ -11120,7 +11137,7 @@ async function checkAdminSession(){
 
 // Dòng URL duy nhất
 const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby6YH69F7sfO1ZoUJsDm4BeX6Luj2GrhUfYWWJWNvqjraAEhkBck16EphrPBBm1BT3YqA/exec";
-const REQUIRED_API_VERSION = "2026.09.03-reminder-cancel-kpi-collapse-25";
+const REQUIRED_API_VERSION = "2026.12.03-latest-sale-summary-26";
 // Apps Script có thể phải chờ khóa ghi khi nhiều thao tác diễn ra gần nhau.
 // 45 giây dài hơn thời gian chờ khóa phía máy chủ, tránh báo lỗi giả trong khi Sheet vẫn đang ghi.
 const SHEET_TIMEOUT_MS = 45000;
@@ -11496,6 +11513,7 @@ function setSyncBadge(state, detail){
   if(detail) lastSyncBadgeDetail=String(detail);
   if(state==="synced"||state==="empty") lastSyncBadgeDetail="";
   updateHeaderNetworkStatus(state || "unconfirmed");
+  if(typeof updateGroupDetailFreshness==="function") updateGroupDetailFreshness();
   armSyncBadgeWatchdog(state);
   const el = document.getElementById("syncBadge");
   if(!el) return;
@@ -15113,7 +15131,11 @@ function renderCard(r,i,displayNo){
   const productTransactions = getTransactionsForProduct(r);
   // Dòng nhỏ trên thẻ sản phẩm dùng để cho biết người BÁN gần nhất. Không lấy
   // giao dịch nhập hàng hoặc điều chỉnh tồn do Admin tạo khi sửa sản phẩm.
-  const latestTransaction = productTransactions.find(tx=>getTransactionKind(tx)==="SALE");
+  const latestCandidates=productTransactions.filter(tx=>getTransactionKind(tx)==="SALE");
+  const latestSummary=LATEST_SALE_BY_PRODUCT.get(publicTransactionDetailKey(r));
+  if(latestSummary) latestCandidates.push(latestSummary);
+  latestCandidates.sort((a,b)=>txTimeSortValue(b)-txTimeSortValue(a));
+  const latestTransaction=latestCandidates[0]||null;
   const latestTransactionText = latestTransaction
     ? `${latestTransaction.nv || "Chưa rõ nhân viên"} · ${formatTxTime(latestTransaction.time) || "Chưa rõ thời gian"}`
     : "Bấm để tải lịch sử";
@@ -15121,7 +15143,7 @@ function renderCard(r,i,displayNo){
     ? renderNVAvatar(latestTransaction.nv, "nv-avatar-latest")
     : "";
   const latestTransactionHtml = latestTransaction
-    ? `${renderNVRoleBadge(latestTransaction.nv)}<span class="nguoi-ban-latest-text">${escapeHtml(latestTransactionText)}</span>`
+    ? `${renderNVRoleBadge(latestTransaction.nv)}<span class="nguoi-ban-latest-viewport"><span class="nguoi-ban-latest-text">${escapeHtml(latestTransactionText)}</span></span>`
     : escapeHtml(latestTransactionText);
   const imgHtml = img
     ? `<img class="prod-img" src="${escapeHtml(img)}" alt="${escapeHtml(ten)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onclick="openImageViewer(this.src, this.alt)" onerror="this.outerHTML='<div class=\\'prod-img prod-img-ph\\' title=\\'Không tải được ảnh\\'>💻</div>';" />`
@@ -15318,11 +15340,13 @@ function jumpToGroup(id){
   scrollToMarkedTarget(target);
 }
 function getGroupInventoryStats(items){
-  const stats={items:Array.isArray(items)?items:[],count:0,stock:0,low:0,out:0,ok:0};
+  const stats={items:Array.isArray(items)?items:[],count:0,stock:0,low:0,out:0,ok:0,negative:0};
   stats.count=stats.items.length;
   stats.items.forEach(item=>{
-    const row=item.r||[],stock=Math.max(0,Number(row[5])||0),state=getStockState(stock,row[12]);
-    stats.stock+=stock;
+    const row=item.r||[],rawStock=Number(row[5])||0;
+    if(rawStock<0){stats.negative++;return;}
+    const state=getStockState(rawStock,row[12]);
+    stats.stock+=rawStock;
     if(state==="HET") stats.out++;
     else if(state==="SAP") stats.low++;
     else stats.ok++;
@@ -15339,44 +15363,59 @@ function getGroupPlainProductTitle(row){
 }
 function renderGroupInventorySection(items,state,label){
   if(!items.length) return "";
-  const stateClass=state==="HET"?"is-out":state==="SAP"?"is-low":"is-ok";
+  const stateClass=state==="NEG"?"is-negative":state==="HET"?"is-out":state==="SAP"?"is-low":"is-ok";
   const sorted=items.slice().sort((a,b)=>{
     const stockDiff=(Number(a.r?.[5])||0)-(Number(b.r?.[5])||0);
     if(stockDiff) return stockDiff;
     return getGroupPlainProductTitle(a.r).localeCompare(getGroupPlainProductTitle(b.r),"vi");
   });
   const rows=sorted.map(item=>{
-    const row=item.r||[],stock=Math.max(0,Number(row[5])||0);
-    const stockText=state==="HET"?"Hết hàng":state==="SAP"?`Còn ${stock}`:`Tồn ${stock}`;
-    const stockClass=state==="HET"?"is-out":state==="SAP"?"is-low":"";
+    const row=item.r||[],rawStock=Number(row[5])||0,stock=Math.max(0,rawStock);
+    const stockText=state==="NEG"?`Tồn âm ${rawStock}`:state==="HET"?"Hết hàng":state==="SAP"?`Còn ${stock}`:`Tồn ${stock}`;
+    const stockClass=state==="NEG"?"is-negative":state==="HET"?"is-out":state==="SAP"?"is-low":"";
     return `<button type="button" class="group-detail-item" onclick="openGroupDetailProduct(${item.i})"><span class="group-detail-name">${renderProductTitleWithCondition(row[2]||"Chưa có tên")}<span class="group-detail-meta">${escapeHtml(row[1]||"Chưa có mã")} · 📍 ${escapeHtml(row[13]||"Q2")}</span></span><span class="group-detail-stock ${stockClass}">${stockText}</span></button>`;
   }).join("");
   return `<section class="group-detail-section ${stateClass}"><div class="group-detail-section-head"><span>${escapeHtml(label)}</span><span>${items.length} mục</span></div>${rows}</section>`;
+}
+function updateGroupDetailFreshness(){
+  const el=document.getElementById("groupDetailFreshness");
+  if(!el||!document.getElementById("groupDetailOverlay")?.classList.contains("open")) return;
+  const state=headerServerSyncState||"unconfirmed";
+  const status={synced:"Đã xác nhận với máy chủ",empty:"Máy chủ xác nhận kho trống",pending:"Có thay đổi đang chờ đồng bộ",stale:"Đang dùng dữ liệu gần nhất",loading:"Đang tải dữ liệu kho",checking:"Đang xác nhận dữ liệu",syncing:"Đang đồng bộ dữ liệu",error:"Chưa xác nhận được dữ liệu",unconfirmed:"Chưa xác nhận trạng thái"}[state]||"Chưa xác nhận trạng thái";
+  const branch=currentBranch==="ALL"?"Q2 + Q5":String(currentBranch||"Q2");
+  let last="";
+  try{last=localStorage.getItem("kho_cntt_last_sync")||"";}catch(e){}
+  el.dataset.state=state;
+  el.innerHTML=`<span>📍 Kho: ${escapeHtml(branch)}</span><span>● ${escapeHtml(status)}</span>${last?`<span>Ghi nhận gần nhất: ${escapeHtml(last.replace(/^Đồng bộ:\s*/,""))}</span>`:""}${state==="pending"?`<span>· Cần chờ máy chủ xác nhận</span>`:""}`;
 }
 function showGroupInventoryDetail(key){
   const detail=currentGroupDetailSets[key];
   if(!detail) return;
   const items=Array.isArray(detail.items)?detail.items:[];
   const stats=getGroupInventoryStats(items);
-  const byState={HET:[],SAP:[],CON:[]};
-  items.forEach(item=>byState[getStockState(item.r?.[5],item.r?.[12])] .push(item));
+  const byState={NEG:[],HET:[],SAP:[],CON:[]};
+  items.forEach(item=>{const rawStock=Number(item.r?.[5])||0;if(rawStock<0)byState.NEG.push(item);else byState[getStockState(rawStock,item.r?.[12])].push(item);});
   currentGroupDetailKey=key;
   document.getElementById("groupDetailTitle").textContent=`📦 ${detail.label}`;
-  document.getElementById("groupDetailSummary").innerHTML=`<span class="group-detail-stat"><b>${stats.count}</b><span>MỤC</span></span><span class="group-detail-stat"><b>${stats.stock.toLocaleString("vi-VN")}</b><span>TỔNG TỒN</span></span><span class="group-detail-stat is-low"><b>${stats.low}</b><span>SẮP HẾT</span></span><span class="group-detail-stat is-out"><b>${stats.out}</b><span>HẾT HÀNG</span></span>`;
+  document.getElementById("groupDetailSummary").innerHTML=`<span class="group-detail-stat"><b>${stats.count}</b><span>MÃ HÀNG</span></span><span class="group-detail-stat"><b>${stats.stock.toLocaleString("vi-VN")}</b><span>TỔNG TỒN</span></span><span class="group-detail-stat"><b>${stats.ok}</b><span>CÒN HÀNG</span></span><span class="group-detail-stat is-low"><b>${stats.low}</b><span>SẮP HẾT</span></span><span class="group-detail-stat is-out"><b>${stats.out}</b><span>HẾT HÀNG</span></span><span class="group-detail-stat is-negative"><b>${stats.negative}</b><span>TỒN ÂM · KIỂM KÊ</span></span>`;
   if(detail.kind==="category"){
     const subgroupCards=(detail.subgroups||[]).map((group,index)=>{
-      const subgroupStats=getGroupInventoryStats(group.items),negative=group.items.filter(item=>(Number(item.r?.[5])||0)<0).length;
+      const subgroupStats=getGroupInventoryStats(group.items),negative=subgroupStats.negative;
       const drillKey=`category-drill-${index}`;
       currentGroupDetailSets[drillKey]={label:group.label,items:group.items};
-      return `<button type="button" class="category-subgroup-card" onclick="showGroupInventoryDetail('${drillKey}')"><span><span class="category-subgroup-name">${escapeHtml(group.label)}</span><span class="category-subgroup-metrics"><span>${subgroupStats.count} mã · ${subgroupStats.stock.toLocaleString("vi-VN")} tồn</span><span class="low">${subgroupStats.low} sắp hết</span><span class="out">${subgroupStats.out} hết hàng</span>${negative?`<span class="negative">${negative} tồn âm</span>`:""}</span></span><span aria-hidden="true">›</span></button>`;
+      return `<button type="button" class="category-subgroup-card" onclick="showGroupInventoryDetail('${drillKey}')"><span><span class="category-subgroup-name">${escapeHtml(group.label)}</span><span class="category-subgroup-metrics"><span>${subgroupStats.count} mã · ${subgroupStats.stock.toLocaleString("vi-VN")} tồn</span><span class="low">${subgroupStats.low} sắp hết</span><span class="out">${subgroupStats.out} hết hàng</span>${negative?`<span class="negative">${negative} tồn âm cần kiểm kê</span>`:""}</span></span><span aria-hidden="true">›</span></button>`;
     }).join("");
+    const overlapCount=items.filter(item=>new Set(getRowGroups(item.r?.[8]).map(groupCompareKey)).size>1).length;
+    const overlapNote=overlapCount?`<div class="category-overlap-note">ℹ️ Có ${overlapCount} mã hàng được xếp vào nhiều nhóm con nên số liệu từng nhóm có thể cộng trùng. Tổng danh mục phía trên đã tính mỗi mã một lần.</div>`:"";
     document.getElementById("groupDetailTitle").textContent=`📊 XEM TẤT CẢ ${detail.label}`;
-    document.getElementById("groupDetailList").innerHTML=`<div class="category-subgroup-list">${subgroupCards||'<div class="empty">Danh mục này chưa có nhóm con.</div>'}</div>`;
+    document.getElementById("groupDetailList").innerHTML=`<div class="category-subgroup-list">${subgroupCards||'<div class="empty">Danh mục này chưa có nhóm con.</div>'}</div>${overlapNote}`;
     document.getElementById("groupDetailOverlay").classList.add("open");
+    updateGroupDetailFreshness();
     return;
   }
-  document.getElementById("groupDetailList").innerHTML=[renderGroupInventorySection(byState.HET,"HET","HẾT HÀNG"),renderGroupInventorySection(byState.SAP,"SAP","SẮP HẾT"),renderGroupInventorySection(byState.CON,"CON","CÒN HÀNG")].join("") || '<div class="empty">Nhóm này chưa có mặt hàng.</div>';
+  document.getElementById("groupDetailList").innerHTML=[renderGroupInventorySection(byState.NEG,"NEG","CẦN KIỂM KÊ · TỒN ÂM"),renderGroupInventorySection(byState.HET,"HET","HẾT HÀNG"),renderGroupInventorySection(byState.SAP,"SAP","SẮP HẾT"),renderGroupInventorySection(byState.CON,"CON","CÒN HÀNG")].join("") || '<div class="empty">Nhóm này chưa có mặt hàng.</div>';
   document.getElementById("groupDetailOverlay").classList.add("open");
+  updateGroupDetailFreshness();
 }
 async function copyGroupInventoryDetail(){
   const detail=currentGroupDetailSets[currentGroupDetailKey];
@@ -15385,18 +15424,19 @@ async function copyGroupInventoryDetail(){
   const stats=getGroupInventoryStats(items);
   const cleanLabel=String(detail.label||"Nhóm hàng").replace(/^[^\p{L}\p{N}]+/u,"").trim();
   const sections=[
+    {state:"NEG",label:"CẦN KIỂM KÊ · TỒN ÂM"},
     {state:"HET",label:"HẾT HÀNG"},
     {state:"SAP",label:"SẮP HẾT"},
     {state:"CON",label:"CÒN HÀNG"}
   ];
-  const lines=[`${cleanLabel.toLocaleUpperCase("vi")}: ${stats.count} mục · ${stats.stock.toLocaleString("vi-VN")} tồn · ${stats.low} sắp hết · ${stats.out} hết hàng`];
+  const lines=[`${cleanLabel.toLocaleUpperCase("vi")}: ${stats.count} mã · ${stats.stock.toLocaleString("vi-VN")} tồn · ${stats.ok} còn hàng · ${stats.low} sắp hết · ${stats.out} hết hàng${stats.negative?` · ${stats.negative} tồn âm cần kiểm kê`:""}`];
   sections.forEach(section=>{
-    const sectionItems=items.filter(item=>getStockState(item.r?.[5],item.r?.[12])===section.state).sort((a,b)=>getGroupPlainProductTitle(a.r).localeCompare(getGroupPlainProductTitle(b.r),"vi"));
+    const sectionItems=items.filter(item=>{const raw=Number(item.r?.[5])||0;return section.state==="NEG"?raw<0:raw>=0&&getStockState(raw,item.r?.[12])===section.state;}).sort((a,b)=>getGroupPlainProductTitle(a.r).localeCompare(getGroupPlainProductTitle(b.r),"vi"));
     if(!sectionItems.length) return;
     lines.push("",`${section.label} (${sectionItems.length})`);
     sectionItems.forEach(item=>{
-      const row=item.r||[],stock=Math.max(0,Number(row[5])||0);
-      const status=section.state==="HET"?"Hết hàng":section.state==="SAP"?`Còn ${stock}`:`Tồn ${stock}`;
+      const row=item.r||[],rawStock=Number(row[5])||0,stock=Math.max(0,rawStock);
+      const status=section.state==="NEG"?`Tồn âm ${rawStock}`:section.state==="HET"?"Hết hàng":section.state==="SAP"?`Còn ${stock}`:`Tồn ${stock}`;
       const branch=currentBranch==="ALL"?` · ${row[13]||"Q2"}`:"";
       lines.push(`• ${getGroupPlainProductTitle(row)} — ${status}${branch}`);
     });
@@ -16032,6 +16072,127 @@ function renderRestockOverview(el){
   const defaultKey=actionableItems.length ? "restock-actionable" : "restock-monitor";
   toggleSummaryProductList(defaultKey,actionableItems.length?`Mặt hàng cần nhập · ${scopeLabel}`:`Mặt hàng cần theo dõi · ${scopeLabel}`,false);
 }
+const HOME_HOLIDAY_MEMORY=new Set();
+const HOME_HOLIDAYS=[
+  {id:"new-year",name:"Tết Dương lịch",solar:[1,1],greeting:"Chúc mừng năm mới! Kính chúc Quý khách một năm an khang, thuận lợi.",particles:["✦","✨","🎊","✧"],theme:"new-year"},
+  {id:"lunar-new-year",name:"Tết Nguyên đán",lunar:[1,1,5],greeting:"Chúc mừng năm mới! Kính chúc Quý khách và gia đình năm mới bình an, may mắn.",particles:["🌼","🌸","🟡","✨"],theme:"tet"},
+  {id:"party-day",name:"Ngày thành lập Đảng",solar:[2,3],greeting:"Kỷ niệm Ngày thành lập Đảng Cộng sản Việt Nam.",particles:["⭐","✦","✨"],theme:"red-gold"},
+  {id:"valentine",name:"Valentine",solar:[2,14],greeting:"Chúc mừng ngày Valentine! Chúc Quý khách luôn ngập tràn yêu thương.",particles:["💗","💕","💖","❤️"],theme:"valentine"},
+  {id:"doctor-day",name:"Ngày Thầy thuốc Việt Nam",solar:[2,27],greeting:"Chúc mừng Ngày Thầy thuốc Việt Nam. Trân trọng tri ân những người chăm sóc sức khỏe cộng đồng.",particles:["💚","✚","✨"],theme:"care"},
+  {id:"women-day",name:"Ngày Quốc tế Phụ nữ",solar:[3,8],greeting:"Chúc mừng Ngày Quốc tế Phụ nữ 8/3! Kính chúc Quý khách nhiều niềm vui và hạnh phúc.",particles:["🌷","🌸","💐","✨"],theme:"flowers"},
+  {id:"hung-kings",name:"Giỗ Tổ Hùng Vương",lunar:[3,10,10],greeting:"Thành kính tưởng nhớ các Vua Hùng nhân ngày Giỗ Tổ Hùng Vương.",particles:["⭐","🌿","✨"],theme:"heritage"},
+  {id:"reunification-day",name:"Ngày Giải phóng miền Nam",solar:[4,30],greeting:"Kỷ niệm Ngày Giải phóng miền Nam, thống nhất đất nước 30/4.",particles:["⭐","🇻🇳","✨"],theme:"national"},
+  {id:"labor-day",name:"Ngày Quốc tế Lao động",solar:[5,1],greeting:"Chúc mừng Ngày Quốc tế Lao động 1/5. Kính chúc Quý khách nhiều sức khỏe và thành công.",particles:["✦","🟡","✨"],theme:"gold"},
+  {id:"hochiminh-birthday",name:"Ngày sinh Chủ tịch Hồ Chí Minh",solar:[5,19],greeting:"Thành kính kỷ niệm Ngày sinh Chủ tịch Hồ Chí Minh 19/5.",particles:["🌼","⭐","✨"],theme:"lotus"},
+  {id:"children-day",name:"Ngày Quốc tế Thiếu nhi",solar:[6,1],greeting:"Chúc mừng Quốc tế Thiếu nhi 1/6! Chúc các em nhỏ luôn vui tươi và khỏe mạnh.",particles:["🎈","🌟","🫧","✨"],theme:"playful"},
+  {id:"family-day",name:"Ngày Gia đình Việt Nam",solar:[6,28],greeting:"Chúc mừng Ngày Gia đình Việt Nam 28/6. Chúc mọi gia đình luôn bình an, hạnh phúc.",particles:["💛","🏡","✨","💕"],theme:"family"},
+  {id:"remembrance-day",name:"Ngày Thương binh - Liệt sĩ",solar:[7,27],greeting:"Thành kính tri ân các thương binh, liệt sĩ nhân ngày 27/7.",particles:["🌼","🕯️","⭐"],theme:"remembrance"},
+  {id:"vu-lan",name:"Lễ Vu Lan",lunar:[7,15,15],greeting:"Mùa Vu Lan báo hiếu. Kính chúc Quý khách và gia đình nhiều bình an, sức khỏe.",particles:["🪷","🌸","✨"],theme:"lotus"},
+  {id:"mid-autumn",name:"Tết Trung thu",lunar:[8,15,15],greeting:"Chúc mừng Tết Trung thu! Chúc Quý khách và gia đình một mùa đoàn viên ấm áp.",particles:["🏮","🌕","✨","⭐"],theme:"lantern"},
+  {id:"national-day",name:"Quốc khánh Việt Nam",solar:[9,2],greeting:"Chúc mừng Quốc khánh nước Cộng hòa Xã hội Chủ nghĩa Việt Nam 2/9.",particles:["🇻🇳","⭐","✨"],theme:"national"},
+  {id:"vietnamese-women-day",name:"Ngày Phụ nữ Việt Nam",solar:[10,20],greeting:"Chúc mừng Ngày Phụ nữ Việt Nam 20/10! Kính chúc Quý khách luôn rạng rỡ và hạnh phúc.",particles:["🌷","🌼","💐","✨"],theme:"flowers"},
+  {id:"teachers-day",name:"Ngày Nhà giáo Việt Nam",solar:[11,20],greeting:"Chúc mừng Ngày Nhà giáo Việt Nam 20/11. Kính chúc các thầy cô luôn mạnh khỏe, hạnh phúc.",particles:["🌻","📚","✨"],theme:"flowers"},
+  {id:"culture-day",name:"Ngày Văn hóa Việt Nam",solar:[11,24],greeting:"Chúc mừng Ngày Văn hóa Việt Nam 24/11. Cùng gìn giữ và lan tỏa những giá trị văn hóa Việt.",particles:["🎨","🌺","✨"],theme:"culture"},
+  {id:"army-day",name:"Ngày thành lập Quân đội Nhân dân Việt Nam",solar:[12,22],greeting:"Chúc mừng Ngày thành lập Quân đội Nhân dân Việt Nam 22/12. Trân trọng tri ân những người lính Việt Nam.",particles:["⭐","🇻🇳","✨"],theme:"national"},
+  {id:"christmas",name:"Giáng sinh",solar:[12,25],greeting:"Chúc mừng Giáng sinh! Kính chúc Quý khách và gia đình mùa lễ an lành, ấm áp.",particles:["❄️","❄","✳","✨"],theme:"snow"}
+];
+function getVietnamTodayParts(date=new Date()){
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+  const value=Object.fromEntries(parts.map(part=>[part.type,part.value]));
+  return {year:Number(value.year),month:Number(value.month),day:Number(value.day)};
+}
+function lunarJulianDay(day,month,year){
+  const a=Math.floor((14-month)/12),y=year+4800-a,m=month+12*a-3;
+  let jd=day+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045;
+  if(jd<2299161)jd=day+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-32083;
+  return jd;
+}
+function lunarNewMoonDay(k){
+  const T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;
+  let jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;
+  jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+  const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;
+  const Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;
+  const F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+  let C1=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr);
+  C1-=0.4068*Math.sin(Mpr*dr)+0.0161*Math.sin(2*Mpr*dr)+0.0004*Math.sin(3*Mpr*dr);
+  C1+=0.0104*Math.sin(2*F*dr)-0.0051*Math.sin((M+Mpr)*dr)-0.0074*Math.sin((M-Mpr)*dr);
+  C1+=0.0004*Math.sin((2*F+M)*dr)-0.0004*Math.sin((2*F-M)*dr)-0.0006*Math.sin((2*F+Mpr)*dr)+0.0010*Math.sin((2*F-Mpr)*dr)+0.0005*Math.sin((2*Mpr+M)*dr);
+  const deltaT=T< -11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;
+  return Math.floor(jd1+C1-deltaT+0.5+7/24);
+}
+function lunarSunLongitude(dayNumber){
+  const T=(dayNumber-2451545.5)/36525,T2=T*T,dr=Math.PI/180;
+  const M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
+  const L0=280.46645+36000.76983*T+0.0003032*T2;
+  let deltaL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M);
+  deltaL+=(0.019993-0.000101*T)*Math.sin(2*dr*M)+0.000290*Math.sin(3*dr*M);
+  let L=(L0+deltaL)*dr;L-=Math.PI*2*Math.floor(L/(Math.PI*2));
+  return Math.floor(L/Math.PI*6);
+}
+function lunarMonth11(year){
+  const off=lunarJulianDay(31,12,year)-2415021,k=Math.floor(off/29.530588853);
+  let monthStart=lunarNewMoonDay(k);
+  if(lunarSunLongitude(monthStart)>=9)monthStart=lunarNewMoonDay(k-1);
+  return monthStart;
+}
+function lunarLeapMonthOffset(a11){
+  const k=Math.floor(0.5+(a11-2415021.076998695)/29.530588853);
+  let last=0,i=1,arc=lunarSunLongitude(lunarNewMoonDay(k+i));
+  do{last=arc;i++;arc=lunarSunLongitude(lunarNewMoonDay(k+i));}while(arc!==last&&i<14);
+  return i-1;
+}
+function solarToVietnameseLunar(day,month,year){
+  const dayNumber=lunarJulianDay(day,month,year),k=Math.floor((dayNumber-2415021.076998695)/29.530588853);
+  let monthStart=lunarNewMoonDay(k+1);
+  if(monthStart>dayNumber)monthStart=lunarNewMoonDay(k);
+  let a11=lunarMonth11(year),b11=a11,lunarYear;
+  if(a11>=monthStart){lunarYear=year;a11=lunarMonth11(year-1);}else{lunarYear=year+1;b11=lunarMonth11(year+1);}
+  const lunarDay=dayNumber-monthStart+1,diff=Math.floor((monthStart-a11)/29),lunarLeap=0;
+  let lunarMonth=diff+11,leap=lunarLeap;
+  if(b11-a11>365){const leapMonthDiff=lunarLeapMonthOffset(a11);if(diff>=leapMonthDiff){lunarMonth=diff+10;if(diff===leapMonthDiff)leap=1;}}
+  if(lunarMonth>12)lunarMonth-=12;
+  if(lunarMonth>=11&&diff<4)lunarYear-=1;
+  return {day:lunarDay,month:lunarMonth,year:lunarYear,leap};
+}
+function getHomeHolidayMatches(today){
+  const lunar=solarToVietnameseLunar(today.day,today.month,today.year);
+  return HOME_HOLIDAYS.filter(item=>item.solar
+    ? item.solar[0]===today.month&&item.solar[1]===today.day
+    : item.lunar&&item.lunar[0]===lunar.month&&item.lunar[1]<=lunar.day&&lunar.day<=item.lunar[2]);
+}
+function updateSeasonalHomeEffects(isHome){
+  const existing=document.getElementById("homeSeasonalLayer");
+  if(!isHome){existing?.remove();return;}
+  const today=getVietnamTodayParts(),holidays=getHomeHolidayMatches(today);
+  const symbols=holidays.length?[...new Set(holidays.flatMap(item=>item.particles))]:["✦","✧","·","◦"];
+  const theme=holidays.map(item=>item.theme).join("-")||"normal";
+  const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  let layer=existing;
+  if(!reduceMotion){
+    if(!layer){layer=document.createElement("div");layer.id="homeSeasonalLayer";layer.setAttribute("aria-hidden","true");document.body.appendChild(layer);}
+    if(layer.dataset.theme!==theme){
+      layer.dataset.theme=theme;
+      const count=window.matchMedia?.("(max-width:600px)").matches?5:8;
+      layer.replaceChildren(...Array.from({length:count},(_,index)=>{
+        const particle=document.createElement("span");particle.className="home-seasonal-particle";particle.textContent=symbols[index%symbols.length];
+        particle.style.setProperty("--holiday-x",`${(index*37+8)%96}%`);
+        particle.style.setProperty("--holiday-drift",`${((index%2)?1:-1)*(14+(index%4)*9)}px`);
+        particle.style.setProperty("--holiday-delay",`${-((index*1.7)%12)}s`);
+        particle.style.setProperty("--holiday-duration",`${11+(index%5)*2}s`);
+        particle.style.setProperty("--holiday-size",`${12+(index%4)*4}px`);
+        return particle;
+      }));
+    }
+  }else layer?.remove();
+  if(!holidays.length)return;
+  const storageYear=today.year;
+  const unseen=holidays.filter(item=>{
+    const key=`hgc-home-holiday-${storageYear}-${item.id}`;
+    try{if(localStorage.getItem(key))return false;localStorage.setItem(key,"1");return true;}catch(e){if(HOME_HOLIDAY_MEMORY.has(key))return false;HOME_HOLIDAY_MEMORY.add(key);return true;}
+  });
+  if(unseen.length)showToast(`${unseen.map(item=>item.greeting).join(" · ")}`,7000);
+}
 function render(){
   hideRelatedProductTooltip(true);
   restoreBuildDraftFromStorage();
@@ -16049,6 +16210,7 @@ function render(){
   const auditContext=currentStatus==="AUDIT"&&!kwTokens.length ? buildInventoryAuditContext() : null;
   const homeLandingMode = !bulkSelectMode && !kw && currentTab==="ALL" && currentStatus==="ALL" && !restockOnly && !totalStockView && !activeKpiView;
   document.body.classList.toggle("home-landing-mode", homeLandingMode);
+  updateSeasonalHomeEffects(homeLandingMode);
   // Giữ nguyên vị trí cụm tiện ích trong lúc tải: chỉ bỏ trạng thái loading
   // sau khi trạng thái Trang chủ đã được xác định, tránh nhảy từ trên xuống khi F5.
   document.body.classList.remove("loading-layout-mode");
@@ -17465,6 +17627,7 @@ function refreshNVSelect(selectId="saleNV"){
 
 let TX_DATA = [];
 let TRANSFER_DATA = [];
+let LATEST_SALE_BY_PRODUCT = new Map();
 function clearAdminOperationalView(){
   if(typeof analytics26Data!=="undefined")analytics26Data=null;const a26=document.getElementById("analytics26");if(a26)a26.hidden=true;const body26=document.getElementById("a26body");if(body26)body26.textContent="";
   loadPublicRecentCache();
@@ -17537,6 +17700,17 @@ function applyPublicRecentActivity(data){
       unitDetails:details.unitDetails.length?details.unitDetails:(Array.isArray(tx.unitDetails)?tx.unitDetails:[])
     } : tx;
   });
+  const latestSales=Array.isArray(data?.latestSales)?data.latestSales:TX_DATA.filter(tx=>getTransactionKind(tx)==="SALE");
+  LATEST_SALE_BY_PRODUCT=new Map();
+  latestSales.forEach(tx=>{
+    const code=String(tx?.ma||"").trim();
+    if(!code) return;
+    const branch=String(tx?.branch||"Q2").trim().toUpperCase()==="Q5"?"Q5":"Q2";
+    const key=branch+"|"+normalizeProductCode(code);
+    const summary={id:String(tx?.id||""),ma:code,nv:String(tx?.nv||""),time:String(tx?.time||""),branch,kind:"SALE"};
+    const prior=LATEST_SALE_BY_PRODUCT.get(key);
+    if(!prior||txTimeSortValue(summary)>=txTimeSortValue(prior)) LATEST_SALE_BY_PRODUCT.set(key,summary);
+  });
   TRANSFER_DATA=(Array.isArray(data?.transfers)?data.transfers:[]).map(toPublicRecentTransferItem).filter(item=>item && item.id && item.status==="COMPLETED");
   NV_LIST=(Array.isArray(data?.nv)?data.nv:[]).map(toPublicRecentEmployee).filter(Boolean);
   // Giữ lịch sử đầy đủ đã tải trong suốt phiên. Giao dịch mới từ đồng bộ nền
@@ -17548,7 +17722,7 @@ function loadPublicRecentCache(){
   try{
     applyPublicRecentActivity(JSON.parse(localStorage.getItem(PUBLIC_RECENT_ACTIVITY_CACHE_KEY)||"{}"));
     // Chỉ lưu phần tóm tắt nhẹ và URL ảnh nhỏ; ảnh base64 vẫn tải theo yêu cầu trong phiên hiện tại.
-    safeLocalStorageSet(PUBLIC_RECENT_ACTIVITY_CACHE_KEY,JSON.stringify({tx:TX_DATA.map(toPublicRecentTxItem).filter(Boolean),transfers:TRANSFER_DATA,nv:NV_LIST}));
+    safeLocalStorageSet(PUBLIC_RECENT_ACTIVITY_CACHE_KEY,JSON.stringify({tx:TX_DATA.map(toPublicRecentTxItem).filter(Boolean),latestSales:[...LATEST_SALE_BY_PRODUCT.values()],transfers:TRANSFER_DATA,nv:NV_LIST}));
   }
   catch(_){TX_DATA=[];TRANSFER_DATA=[];NV_LIST=[];}
 }
@@ -17561,11 +17735,13 @@ async function loadPublicRecentActivityFromSheet(){
       : await fetchSheetJson(sheetUrl({type:"recent_activity",_ts:Date.now()}),{},35000);
     const snapshot={
       tx:(Array.isArray(json.tx)?json.tx:[]).map(toPublicRecentTxItem).filter(Boolean),
+      latestSales:Array.isArray(json.latestSales)?json.latestSales:[],
       transfers:(Array.isArray(json.transfers)?json.transfers:[]).map(toPublicRecentTransferItem).filter(item=>item && item.id && item.status==="COMPLETED"),
       nv:(Array.isArray(json.nv)?json.nv:[]).map(toPublicRecentEmployee).filter(Boolean)
     };
     applyPublicRecentActivity(snapshot);
     if(!canReadPrivate) safeLocalStorageSet(PUBLIC_RECENT_ACTIVITY_CACHE_KEY,JSON.stringify(snapshot));
+    render();
   }catch(error){console.warn("Chưa tải được giao dịch gần đây dùng chung:",error);}
 }
 const PUBLIC_TX_DETAILS_LOADED=new Set();
@@ -17618,7 +17794,7 @@ async function loadPublicTransactionDetailsForProduct(index){
   }finally{
     PUBLIC_TX_DETAILS_LOADING.delete(key);
     setProductHistoryLoading(index,false);
-    if(TX_HISTORY_STATE.idx===index) renderTxHistory();
+    if(TX_HISTORY_STATE.idx===index){render();renderTxHistory();}
   }
 }
 let recentActivityRefreshRunning=false;
@@ -18985,6 +19161,14 @@ function renderTxHistory(){
               <span class="tx-time">${txHistoryIcon("clock","blue")}<span>${formatTxTime(t.time)}</span></span>
               ${hasEmployeePermission("TRANSACTION_EDIT")?`<button class="tx-action tx-edit" title="Sửa ngày giờ và thông tin giao dịch" onclick="event.stopPropagation(); editTX('${escapeHtml(t.id)}')">${txHistoryIcon("edit","blue")}<span class="tx-action-label">Sửa ngày giờ</span></button>`:""}${isAdminMode()&&getTransactionKind(t)==="ADJUST"?`<button class="tx-action" title="${t.hidden?"Cho mọi người xem lại":"Ẩn lịch sử này với mọi người"}" aria-label="${t.hidden?"Hiện lịch sử điều chỉnh":"Ẩn lịch sử điều chỉnh"}" onclick="event.stopPropagation(); toggleAdjustmentVisibility('${escapeHtml(t.id)}',${t.hidden?"false":"true"})">${txHistoryIcon(t.hidden?"eye":"eyeOff",t.hidden?"green":"purple")}<span class="tx-action-label">${t.hidden?"Hiện":"Ẩn"}</span></button>`:""}${isAdminMode()?`<button class="tx-action tx-delete" title="Admin: Xóa lịch sử và hoàn tác tồn kho" aria-label="Xóa giao dịch và hoàn tác tồn kho" onclick="event.stopPropagation(); deleteTX('${escapeHtml(t.id)}')">${txHistoryIcon("trash","red")}</button>`:""}
             </div>
+          ${t.img?`<button type="button" class="tx-bill-card" data-url="${escapeHtml(t.img)}" data-title="Ảnh bill - ${escapeHtml(t.ten||t.ma||'Giao dịch')}" aria-label="Xem ảnh bill giao dịch" onclick="openImageViewer(this.dataset.url,this.dataset.title)">
+            <span class="tx-bill-thumb">
+              <img class="tx-bill-image" src="${escapeHtml(t.img)}" alt="" loading="eager" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('is-error');this.style.display='none';">
+              <span class="tx-bill-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 5 5M10.5 8v5M8 10.5h5"></path></svg></span>
+            </span>
+            <span class="tx-bill-copy"><small>ẢNH BILL</small><b>Hóa đơn giao dịch</b><em>Bấm để xem ảnh lớn</em></span>
+            <span class="tx-bill-open" aria-hidden="true">›</span>
+          </button>`:""}
           </div>
 	          <div class="tx-detail-grid">
 	            <div><span class="tx-detail-label">${txHistoryIcon("box","blue")}<span>Sản phẩm</span></span><b>${escapeHtml(productDisplay.currentName)}${productDisplay.changed?`<small class="tx-historical-name">Tên lúc giao dịch: ${escapeHtml(productDisplay.historicalName)}</small>`:""}</b></div>
@@ -18997,14 +19181,7 @@ function renderTxHistory(){
 	          </div>
           ${t.ghi?`<span class="tx-note">${txHistoryIcon("note","orange")}<span>${escapeHtml(t.ghi)}</span></span>`:""}
           ${renderSameDayEmployeeLinks(t, r)}
-          ${t.img?`<button type="button" class="tx-bill-card" data-url="${escapeHtml(t.img)}" data-title="Ảnh bill - ${escapeHtml(t.ten||t.ma||'Giao dịch')}" aria-label="Xem ảnh bill giao dịch" onclick="openImageViewer(this.dataset.url,this.dataset.title)">
-            <span class="tx-bill-thumb">
-              <img class="tx-bill-image" src="${escapeHtml(t.img)}" alt="" loading="eager" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('is-error');this.style.display='none';">
-              <span class="tx-bill-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 5 5M10.5 8v5M8 10.5h5"></path></svg></span>
-            </span>
-            <span class="tx-bill-copy"><small>ẢNH BILL</small><b>Hóa đơn giao dịch</b><em>Bấm để xem ảnh lớn</em></span>
-            <span class="tx-bill-open" aria-hidden="true">›</span>
-          </button>`:""}
+
           ${(t.warranty1||t.warranty2)?`<div class="prod-media">
             ${t.warranty1?`<button type="button" class="prod-extra-image" data-url="${escapeHtml(t.warranty1)}" data-title="Bảo hành 1 - ${escapeHtml(t.ten||t.ma||'Giao dịch')}" onclick="openImageViewer(this.dataset.url,this.dataset.title)">Bảo hành 1</button>`:""}
             ${t.warranty2?`<button type="button" class="prod-extra-image" data-url="${escapeHtml(t.warranty2)}" data-title="Bảo hành 2 - ${escapeHtml(t.ten||t.ma||'Giao dịch')}" onclick="openImageViewer(this.dataset.url,this.dataset.title)">Bảo hành 2</button>`:""}
@@ -22128,14 +22305,15 @@ async function exportMonthlyAccountingPdf(){
   }
 }
 function updateLatestTimestampMarquees(){
-  const nodes=document.querySelectorAll("#results .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-text");
-  nodes.forEach(node=>{
-    node.classList.remove("is-marquee");
-    node.style.removeProperty("--latest-overflow");
-    const overflow=Math.ceil(node.scrollWidth-node.clientWidth);
+  document.querySelectorAll("#results .card .nguoi-ban-row.has-transaction .nguoi-ban-latest-viewport").forEach(viewport=>{
+    const text=viewport.querySelector(".nguoi-ban-latest-text");
+    if(!text) return;
+    viewport.classList.remove("is-marquee");
+    text.style.removeProperty("--latest-overflow");
+    const overflow=Math.ceil(text.scrollWidth-viewport.clientWidth);
     if(overflow>4){
-      node.style.setProperty("--latest-overflow",overflow+"px");
-      node.classList.add("is-marquee");
+      text.style.setProperty("--latest-overflow",overflow+"px");
+      viewport.classList.add("is-marquee");
     }
   });
 }
