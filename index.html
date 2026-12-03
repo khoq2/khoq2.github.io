@@ -1752,7 +1752,7 @@ body.fab-menu-open .category-view-bar .view-mode-switch { pointer-events:none; }
 .group-header-count:hover { filter:brightness(1.12); transform:translateY(-1px); }
 .group-detail-modal { width:min(620px,100%); max-height:86dvh; overflow-y:auto; }
 #groupDetailOverlay { justify-content:center; align-items:center; padding:16px; }
-.group-detail-freshness { display:flex; flex-wrap:wrap; align-items:center; gap:5px 10px; margin:-5px 0 10px; padding:7px 10px; border:1px solid #D6E8F3; border-radius:9px; background:#F7FBFE; color:#52677B; font-size:10px; font-weight:750; }
+.group-detail-freshness { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:5px 10px; margin:-5px 0 10px; padding:7px 10px; border:1px solid #D6E8F3; border-radius:9px; background:#F7FBFE; color:#52677B; font-size:10px; font-weight:750; text-align:center; }
 .group-detail-freshness[data-state="synced"] { border-color:#B8E4CD; background:#EFFAF4; color:#18794E; }
 .group-detail-freshness[data-state="stale"],.group-detail-freshness[data-state="error"],.group-detail-freshness[data-state="pending"] { border-color:#F4D58D; background:#FFF9E9; color:#8A5A00; }
 .group-detail-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 12px; padding:8px; border:1px solid #D6E8F3; border-radius:12px; background:linear-gradient(145deg,#F7FBFE,#EAF4FB); }
@@ -1768,6 +1768,7 @@ body.fab-menu-open .category-view-bar .view-mode-switch { pointer-events:none; }
 .category-subgroup-card:hover,.category-subgroup-card:focus-visible { background:#edf7f2; border-color:#86c5a8; outline:2px solid transparent; }
 .category-subgroup-name { display:block; font-weight:800; }
 .category-subgroup-metrics { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:5px; color:#52677b; font-size:12px; }
+.category-subgroup-metrics .ok { color:#18794E; font-weight:700; }
 .category-subgroup-metrics .low { color:#a66a00; font-weight:700; }
 .category-subgroup-metrics .out { color:#c62828; font-weight:700; }
 .category-subgroup-metrics .negative { color:#8e24aa; font-weight:700; }
@@ -1776,10 +1777,10 @@ body.fab-menu-open .category-view-bar .view-mode-switch { pointer-events:none; }
 .group-detail-section { display:grid; gap:5px; margin-bottom:8px; }
 .group-detail-section:last-child { margin-bottom:0; }
 .group-detail-section-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; border-radius:8px; background:#EEF4F8; color:#52697B; font-size:10px; font-weight:950; letter-spacing:.025em; }
-.group-detail-section.is-out .group-detail-section-head { background:#FDEDEC; color:#B03A2E; }
+.group-detail-section.is-out .group-detail-section-head { border-left:3px solid #D64541; background:#F8D9D7; color:#8F211E; }
 .group-detail-section.is-negative .group-detail-section-head { background:#F4EAFE; color:#7B1FA2; }
-.group-detail-section.is-low .group-detail-section-head { background:#FEF5E7; color:#A66B00; }
-.group-detail-section.is-ok .group-detail-section-head { background:#EAF8F1; color:#18794E; }
+.group-detail-section.is-low .group-detail-section-head { border-left:3px solid #D99A17; background:#F9E6BE; color:#805500; }
+.group-detail-section.is-ok .group-detail-section-head { border-left:3px solid #24945F; background:#D8F0E2; color:#12663F; }
 .group-detail-item { width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center; padding:9px 10px; border:1px solid #D6E4EE; border-radius:10px; background:#fff; color:#263B4A; text-align:left; cursor:pointer; }
 .group-detail-item:hover { border-color:#5DADE2; background:#F5FBFF; }
 .group-detail-name { min-width:0; font-size:12px; font-weight:850; line-height:1.3; overflow-wrap:anywhere; }
@@ -4759,7 +4760,7 @@ button:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.5)}
 }
 /* Hiệu ứng ngày lễ chỉ chạy ở Trang chủ; lớp phủ không chặn thao tác và chỉ tạo vài hạt CSS nhẹ. */
 #homeSeasonalLayer{position:fixed;z-index:2;inset:0;overflow:hidden;pointer-events:none;contain:strict;}
-.home-seasonal-particle{position:absolute;top:-8vh;left:var(--holiday-x);color:var(--holiday-color,#D6A83D);font-size:var(--holiday-size,16px);line-height:1;opacity:0;text-shadow:0 1px 7px rgba(30,58,95,.16);animation:homeSeasonalFall var(--holiday-duration,13s) linear var(--holiday-delay,0s) infinite;will-change:transform,opacity;}
+.home-seasonal-particle{position:absolute;top:-8vh;left:var(--holiday-x);color:var(--holiday-color,#D6A83D);font-size:var(--holiday-size,16px);line-height:1;opacity:0;text-shadow:0 1px 7px rgba(30,58,95,.16);animation:homeSeasonalFall var(--holiday-duration,20s) linear var(--holiday-delay,0s) infinite;}
 @keyframes homeSeasonalFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}12%{opacity:.62}80%{opacity:.48}100%{transform:translate3d(var(--holiday-drift,22px),110vh,0) rotate(300deg);opacity:0}}
 @media(max-width:600px){.home-seasonal-particle{font-size:var(--holiday-size,13px);text-shadow:0 1px 5px rgba(30,58,95,.12)}}
 @media(prefers-reduced-motion:reduce){#homeSeasonalLayer{display:none!important}.home-seasonal-particle{animation:none!important}}
@@ -15403,9 +15404,9 @@ function showGroupInventoryDetail(key){
       const subgroupStats=getGroupInventoryStats(group.items),negative=subgroupStats.negative;
       const drillKey=`category-drill-${index}`;
       currentGroupDetailSets[drillKey]={label:group.label,items:group.items};
-      return `<button type="button" class="category-subgroup-card" onclick="showGroupInventoryDetail('${drillKey}')"><span><span class="category-subgroup-name">${escapeHtml(group.label)}</span><span class="category-subgroup-metrics"><span>${subgroupStats.count} mã · ${subgroupStats.stock.toLocaleString("vi-VN")} tồn</span><span class="low">${subgroupStats.low} sắp hết</span><span class="out">${subgroupStats.out} hết hàng</span>${negative?`<span class="negative">${negative} tồn âm cần kiểm kê</span>`:""}</span></span><span aria-hidden="true">›</span></button>`;
+      return `<button type="button" class="category-subgroup-card" onclick="showGroupInventoryDetail('${drillKey}')"><span><span class="category-subgroup-name">${escapeHtml(group.label)}</span><span class="category-subgroup-metrics"><span>${subgroupStats.count} mã · ${subgroupStats.stock.toLocaleString("vi-VN")} tồn</span><span class="ok">${subgroupStats.ok} còn hàng</span><span class="low">${subgroupStats.low} sắp hết</span><span class="out">${subgroupStats.out} hết hàng</span>${negative?`<span class="negative">${negative} tồn âm cần kiểm kê</span>`:""}</span></span><span aria-hidden="true">›</span></button>`;
     }).join("");
-    const overlapCount=items.filter(item=>new Set(getRowGroups(item.r?.[8]).map(groupCompareKey)).size>1).length;
+    const overlapCount=items.filter(item=>getRowGroups(item.r?.[8]).length>1).length;
     const overlapNote=overlapCount?`<div class="category-overlap-note">ℹ️ Có ${overlapCount} mã hàng được xếp vào nhiều nhóm con nên số liệu từng nhóm có thể cộng trùng. Tổng danh mục phía trên đã tính mỗi mã một lần.</div>`:"";
     document.getElementById("groupDetailTitle").textContent=`📊 XEM TẤT CẢ ${detail.label}`;
     document.getElementById("groupDetailList").innerHTML=`<div class="category-subgroup-list">${subgroupCards||'<div class="empty">Danh mục này chưa có nhóm con.</div>'}</div>${overlapNote}`;
@@ -15638,7 +15639,7 @@ async function captureGroupInventoryDetailCanvas(){
     ctx.fillStyle="#1E3A5F"; ctx.fillRect(0,0,width,137);
     ctx.fillStyle="#fff"; ctx.font="900 34px Arial"; ctx.fillText(report.title.toLocaleUpperCase("vi"),38,51);
     ctx.font="600 18px Arial"; ctx.fillText(`Kho ${report.branch} · ${report.generatedAt}`,38,84);
-    ctx.font="800 19px Arial"; ctx.fillText(`${report.stats.count} mục · ${report.stats.stock.toLocaleString("vi-VN")} tồn · ${report.stats.low} sắp hết · ${report.stats.out} hết hàng`,38,115);
+    ctx.font="800 19px Arial"; ctx.fillText(`${report.stats.count} mã · ${report.stats.stock.toLocaleString("vi-VN")} tồn · ${report.stats.ok} còn hàng · ${report.stats.low} sắp hết · ${report.stats.out} hết hàng`,38,115);
     const cols=[{x:34,w:58,t:"#"},{x:92,w:155,t:"MÃ HÀNG"},{x:247,w:590,t:"TÊN SẢN PHẨM"},{x:837,w:85,t:"KHO"},{x:922,w:82,t:"TỒN"},{x:1004,w:162,t:"TRẠNG THÁI"}];
     ctx.fillStyle="#DCEAF4"; ctx.fillRect(24,151,width-48,42); ctx.fillStyle="#1E3A5F"; ctx.font="800 16px Arial"; cols.forEach(col=>ctx.fillText(col.t,col.x,178));
     const fit=(text,maxWidth)=>{let value=String(text??"");if(ctx.measureText(value).width<=maxWidth)return value;while(value.length>1&&ctx.measureText(value+"…").width>maxWidth)value=value.slice(0,-1);return value+"…";};
@@ -15662,7 +15663,7 @@ function exportGroupInventoryExcel(){
   const report=getCurrentGroupDetailExport();
   if(!report){ showToast("⚠️ Chưa có danh sách nhóm để xuất.",3500); return; }
   if(typeof XLSX==="undefined"){ showToast("⚠️ Chưa tải được công cụ Excel.",4000); return; }
-  const summary=[["BÁO CÁO TỒN KHO NHÓM",report.title],["Kho",report.branch],["Thời điểm xuất",report.generatedAt],["Số mục",report.stats.count],["Tổng tồn",report.stats.stock],["Sắp hết",report.stats.low],["Hết hàng",report.stats.out]];
+  const summary=[["BÁO CÁO TỒN KHO NHÓM",report.title],["Kho",report.branch],["Thời điểm xuất",report.generatedAt],["Số mã hàng",report.stats.count],["Tổng tồn",report.stats.stock],["Còn hàng",report.stats.ok],["Sắp hết",report.stats.low],["Hết hàng",report.stats.out]];
   const rows=[["STT","Chi nhánh","Mã hàng","Tên sản phẩm","Tồn hiện tại","Ngưỡng sắp hết","Trạng thái"],...report.inventory.map((item,index)=>[index+1,item.branch,item.code,item.name,item.qty,item.low,item.status])];
   const wb=XLSX.utils.book_new(),wsSummary=XLSX.utils.aoa_to_sheet(summary),wsList=XLSX.utils.aoa_to_sheet(rows);
   wsSummary["!cols"]=[{wch:24},{wch:48}]; wsList["!cols"]=[{wch:7},{wch:12},{wch:17},{wch:52},{wch:13},{wch:16},{wch:16}]; wsList["!autofilter"]={ref:`A1:G${rows.length}`};
@@ -15674,7 +15675,7 @@ function exportGroupInventoryPdf(){
   if(!report){ showToast("⚠️ Chưa có danh sách nhóm để xuất.",3500); return; }
   if(typeof pdfMake==="undefined"){ showToast("⚠️ Chưa tải được công cụ PDF.",4000); return; }
   const body=[["STT","Kho","Mã hàng","Tên sản phẩm","Tồn","Ngưỡng","Trạng thái"],...report.inventory.map((item,index)=>[String(index+1),item.branch,item.code,item.name,String(item.qty),String(item.low),item.status])];
-  const doc={pageSize:"A4",pageMargins:[28,30,28,32],defaultStyle:{font:"Roboto",fontSize:8},styles:{title:{fontSize:17,bold:true,alignment:"center",color:"#1E3A5F"},summary:{fontSize:9,bold:true,alignment:"center",color:"#52697B"}},content:[{text:report.title.toLocaleUpperCase("vi"),style:"title"},{text:`Kho ${report.branch} · ${report.generatedAt}`,alignment:"center",margin:[0,4,0,3]},{text:`${report.stats.count} mục · ${report.stats.stock.toLocaleString("vi-VN")} tồn · ${report.stats.low} sắp hết · ${report.stats.out} hết hàng`,style:"summary",margin:[0,0,0,12]},{table:{headerRows:1,widths:[25,30,58,"*",30,38,52],body},layout:"lightHorizontalLines"}],footer:(page,pages)=>({text:`Trang ${page}/${pages}`,alignment:"right",fontSize:8,margin:[0,6,28,0]})};
+  const doc={pageSize:"A4",pageMargins:[28,30,28,32],defaultStyle:{font:"Roboto",fontSize:8},styles:{title:{fontSize:17,bold:true,alignment:"center",color:"#1E3A5F"},summary:{fontSize:9,bold:true,alignment:"center",color:"#52697B"}},content:[{text:report.title.toLocaleUpperCase("vi"),style:"title"},{text:`Kho ${report.branch} · ${report.generatedAt}`,alignment:"center",margin:[0,4,0,3]},{text:`${report.stats.count} mã · ${report.stats.stock.toLocaleString("vi-VN")} tồn · ${report.stats.ok} còn hàng · ${report.stats.low} sắp hết · ${report.stats.out} hết hàng`,style:"summary",margin:[0,0,0,12]},{table:{headerRows:1,widths:[25,30,58,"*",30,38,52],body},layout:"lightHorizontalLines"}],footer:(page,pages)=>({text:`Trang ${page}/${pages}`,alignment:"right",fontSize:8,margin:[0,6,28,0]})};
   pdfMake.createPdf(doc).download(groupInventoryExportName(report,"pdf")); showToast(`✅ Đã xuất PDF ${report.title}`,3500);
 }
 function openGroupDetailProduct(index){
@@ -16096,8 +16097,9 @@ const HOME_HOLIDAYS=[
   {id:"army-day",name:"Ngày thành lập Quân đội Nhân dân Việt Nam",solar:[12,22],greeting:"Chúc mừng Ngày thành lập Quân đội Nhân dân Việt Nam 22/12. Trân trọng tri ân những người lính Việt Nam.",particles:["⭐","🇻🇳","✨"],theme:"national"},
   {id:"christmas",name:"Giáng sinh",solar:[12,25],greeting:"Chúc mừng Giáng sinh! Kính chúc Quý khách và gia đình mùa lễ an lành, ấm áp.",particles:["❄️","❄","✳","✨"],theme:"snow"}
 ];
+const HOME_VI_DATE_FORMATTER=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"});
 function getVietnamTodayParts(date=new Date()){
-  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+  const parts=HOME_VI_DATE_FORMATTER.formatToParts(date);
   const value=Object.fromEntries(parts.map(part=>[part.type,part.value]));
   return {year:Number(value.year),month:Number(value.month),day:Number(value.day)};
 }
@@ -16155,11 +16157,16 @@ function solarToVietnameseLunar(day,month,year){
   if(lunarMonth>=11&&diff<4)lunarYear-=1;
   return {day:lunarDay,month:lunarMonth,year:lunarYear,leap};
 }
+let HOME_HOLIDAY_DATE_CACHE="",HOME_HOLIDAY_MATCH_CACHE=[];
 function getHomeHolidayMatches(today){
+  const cacheKey=`${today.year}-${today.month}-${today.day}`;
+  if(cacheKey===HOME_HOLIDAY_DATE_CACHE)return HOME_HOLIDAY_MATCH_CACHE;
   const lunar=solarToVietnameseLunar(today.day,today.month,today.year);
-  return HOME_HOLIDAYS.filter(item=>item.solar
+  HOME_HOLIDAY_MATCH_CACHE=HOME_HOLIDAYS.filter(item=>item.solar
     ? item.solar[0]===today.month&&item.solar[1]===today.day
     : item.lunar&&item.lunar[0]===lunar.month&&item.lunar[1]<=lunar.day&&lunar.day<=item.lunar[2]);
+  HOME_HOLIDAY_DATE_CACHE=cacheKey;
+  return HOME_HOLIDAY_MATCH_CACHE;
 }
 function updateSeasonalHomeEffects(isHome){
   const existing=document.getElementById("homeSeasonalLayer");
@@ -16173,14 +16180,15 @@ function updateSeasonalHomeEffects(isHome){
     if(!layer){layer=document.createElement("div");layer.id="homeSeasonalLayer";layer.setAttribute("aria-hidden","true");document.body.appendChild(layer);}
     if(layer.dataset.theme!==theme){
       layer.dataset.theme=theme;
-      const count=window.matchMedia?.("(max-width:600px)").matches?5:8;
+      const isSmallScreen=window.matchMedia?.("(max-width:600px)").matches;
+      const count=holidays.length?(isSmallScreen?3:4):(isSmallScreen?2:3);
       layer.replaceChildren(...Array.from({length:count},(_,index)=>{
         const particle=document.createElement("span");particle.className="home-seasonal-particle";particle.textContent=symbols[index%symbols.length];
         particle.style.setProperty("--holiday-x",`${(index*37+8)%96}%`);
         particle.style.setProperty("--holiday-drift",`${((index%2)?1:-1)*(14+(index%4)*9)}px`);
         particle.style.setProperty("--holiday-delay",`${-((index*1.7)%12)}s`);
-        particle.style.setProperty("--holiday-duration",`${11+(index%5)*2}s`);
-        particle.style.setProperty("--holiday-size",`${12+(index%4)*4}px`);
+        particle.style.setProperty("--holiday-duration",`${18+(index%4)*3}s`);
+        particle.style.setProperty("--holiday-size",`${11+(index%4)*3}px`);
         return particle;
       }));
     }
@@ -16428,11 +16436,19 @@ function render(){
       categoryMetricSeen.add(identity);
       categoryMetricItems.push({r:row,i:rowIndex});
     });
-    const categoryStats=getGroupInventoryStats(categoryMetricItems);
-    const categoryNegative=categoryMetricItems.filter(item=>(Number(item.r[5])||0)<0).length;
+    // Lập danh sách theo nhóm trong một lượt; tránh quét toàn bộ DATA lặp lại cho từng nhóm.
+    const categoryGroupMetrics=new Map();
+    categoryMetricItems.forEach(item=>{
+      const rawGroups=getRowGroups(item.r[8]);
+      const keys=rawGroups.length?rawGroups.map(raw=>groupCompareKey(canonMap[groupCompareKey(raw)]||raw)):[groupCompareKey(NO_GROUP)];
+      keys.forEach(key=>{
+        if(!categoryGroupMetrics.has(key))categoryGroupMetrics.set(key,[]);
+        categoryGroupMetrics.get(key).push(item);
+      });
+    });
     const categoryDetailKey="category-current";
-    const categoryGroups=order.filter(label=>label!==NO_GROUP).map(label=>({label,items:categoryMetricItems.filter(item=>getRowGroups(item.r[8]).some(raw=>groupCompareKey(raw)===groupCompareKey(label)))})).filter(group=>group.items.length);
-    currentGroupDetailSets[categoryDetailKey]={label:cfg.label,items:categoryMetricItems,subgroups:categoryGroups,kind:"category",negative:categoryNegative};
+    const categoryGroups=order.filter(label=>label!==NO_GROUP).map(label=>({label,items:categoryGroupMetrics.get(groupCompareKey(label))||[]})).filter(group=>group.items.length);
+    currentGroupDetailSets[categoryDetailKey]={label:cfg.label,items:categoryMetricItems,subgroups:categoryGroups,kind:"category"};
     if(navGroups.length>0){
       html += `<div class="quick-nav-wrap"><div class="quick-nav">` + navGroups.map((g,idx)=>{
         const groupCount = (buckets[g]||[]).length;
@@ -16450,23 +16466,11 @@ function render(){
       // Số liệu trên đầu nhóm luôn dựa trên toàn bộ DATA của đúng danh mục,
       // chi nhánh và nhóm. Tìm kiếm/trạng thái/KPI chỉ lọc danh sách đang xem,
       // không được làm con số tồn kho của nhóm thay đổi.
-      const metricItems=[];
-      const metricSeen=new Set();
-      DATA.forEach((row,rowIndex)=>{
-        if(row[0]!==currentTab) return;
-        if(currentBranch!=="ALL" && (row[13]||"Q2")!==currentBranch) return;
-        const rawGroups=getRowGroups(row[8]);
-        const matchesGroup=g===NO_GROUP?!rawGroups.length:rawGroups.some(raw=>groupCompareKey(raw)==groupCompareKey(g));
-        if(!matchesGroup) return;
-        const identity=`${String(row[13]||"Q2").toUpperCase()}|${normalizeProductCode(row[1]||"")||`ROW-${rowIndex}`}`;
-        if(metricSeen.has(identity)) return;
-        metricSeen.add(identity);
-        metricItems.push({r:row,i:rowIndex});
-      });
+      const metricItems=categoryGroupMetrics.get(groupCompareKey(g))||[];
       const metricStats=getGroupInventoryStats(metricItems);
       const itemCount=metricStats.count;
       const groupStock=metricStats.stock;
-      const groupStats={low:metricStats.low,out:metricStats.out,negative:metricItems.filter(item=>(Number(item.r[5])||0)<0).length};
+      const groupStats={low:metricStats.low,out:metricStats.out,negative:metricStats.negative};
       const groupSummary = `${itemCount} mục · ${groupStock.toLocaleString("vi-VN")} tồn · ${groupStats.low} sắp hết · ${groupStats.out} hết hàng`;
       const detailKey = `group-${idx}`;
       const publicGroupLabel = getPublicGroupLabel(currentTab,g);
