@@ -3663,7 +3663,15 @@ body {
 .reminder-form-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;gap:8px}.reminder-form-actions button{min-height:40px;border:0;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer}.reminder-cancel{background:#E9E9ED;color:#555}.reminder-save{background:#FFB000;color:#fff}
 .reminder-toolbar{display:flex;gap:6px;padding:9px 12px;background:#F5F5F7}.reminder-filter{border:0;border-radius:999px;padding:7px 11px;background:#E5E5EA;color:#555;font-size:10px;font-weight:850;cursor:pointer}.reminder-filter.active{background:#1C1C1E;color:#fff}.reminder-list{display:grid;gap:8px;max-height:52dvh;padding:2px 12px 14px;overflow:auto;overscroll-behavior:contain}
 .reminder-empty{padding:44px 15px;color:#8E8E93;text-align:center;font-size:13px}.reminder-item{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:8px;padding:11px;border:1px solid #E0E0E5;border-radius:14px;background:#fff;box-shadow:0 2px 7px rgba(30,58,95,.06)}.reminder-item.overdue{border-color:#FFAAA5;background:#FFF8F7}.reminder-item.done{opacity:.62}.reminder-check{width:23px;height:23px;margin-top:1px;border:2px solid #C7C7CC;border-radius:50%;background:#fff;color:#fff;cursor:pointer}.reminder-item.done .reminder-check{border-color:#34C759;background:#34C759}.reminder-item-copy{min-width:0}.reminder-item-title{display:flex;align-items:center;gap:5px;color:#1C1C1E;font-size:13px;font-weight:900}.reminder-priority{width:7px;height:7px;border-radius:50%;background:#8E8E93}.reminder-priority.HIGH{background:#FF3B30}.reminder-priority.LOW{background:#34C759}.reminder-item-note{margin-top:4px;color:#48484A;font-size:12px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.reminder-item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:7px;color:#77777E;font-size:9px}.reminder-date-chip,.reminder-time-chip{display:inline-flex;align-items:center;padding:3px 6px;border-radius:999px;background:#EFEFF4;color:#505057;font-weight:900}.reminder-time-chip{background:#FFF1CC;color:#9A6200}.reminder-state-chip{font-weight:950}.reminder-item.overdue .reminder-state-chip{color:#D22E24}.reminder-item.done .reminder-state-chip{color:#248A3D}.reminder-item-actions{display:flex;flex-direction:column;gap:4px}.reminder-item-actions button{width:29px;height:29px;border:0;border-radius:8px;background:#EFEFF4;color:#5B5B60;cursor:pointer}.reminder-loading{padding:45px 15px;color:#777;text-align:center;font-size:12px}
-.reminder-item.cancelled{border-color:#D7D7DC;background:#F7F7F9;opacity:.72}.reminder-item.cancelled .reminder-check{display:grid;place-items:center;border-color:#8E8E93;background:#8E8E93;color:#fff;cursor:default}.reminder-item.cancelled .reminder-state-chip{color:#6E6E73}.reminder-item-actions .reminder-cancel-action{width:auto;min-width:44px;padding:0 8px;background:#FFF0EF;color:#C9342D;font-size:9px;font-weight:950;white-space:nowrap}.reminder-item-actions .reminder-cancel-action:hover,.reminder-item-actions .reminder-cancel-action:focus-visible{background:#FFDCD9;outline:2px solid #FF9D96;outline-offset:1px}
+.reminder-hover-preview{position:fixed;z-index:1400;display:flex;width:min(330px,calc(100vw - 72px));max-height:min(62dvh,430px);flex-direction:column;overflow:visible;border:1px solid #D8E6EF;border-radius:15px;background:rgba(255,255,255,.98);color:#1E3447;box-shadow:0 14px 38px rgba(14,45,68,.22);opacity:0;transform:translateX(-5px);transition:opacity .14s ease,transform .14s ease}
+.reminder-hover-preview[hidden]{display:none!important}.reminder-hover-preview.is-open{opacity:1;transform:translateX(0)}
+.reminder-hover-preview:before{content:"";position:absolute;left:-8px;top:var(--reminder-arrow-y,50%);transform:translateY(-50%);border-top:8px solid transparent;border-right:8px solid #fff;border-bottom:8px solid transparent;filter:drop-shadow(-1px 0 0 #D8E6EF)}
+.reminder-hover-head{display:flex;align-items:center;gap:8px;padding:10px 12px 8px;border-bottom:1px solid #E8EFF4;border-radius:15px 15px 0 0;background:linear-gradient(135deg,#F4FAFE,#F4FBF7)}.reminder-hover-head b{flex:1;color:#173B5E;font-size:11px;font-weight:950}.reminder-hover-head span{color:#718396;font-size:9px;font-weight:800}
+.reminder-hover-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px 9px 3px}.reminder-hover-stat{padding:5px 3px;border:1px solid #E4ECF1;border-radius:8px;background:#F9FBFC;text-align:center;font-size:8px;font-weight:850;color:#607487}.reminder-hover-stat b{display:block;font-size:13px;line-height:1.1}.reminder-hover-stat.overdue{border-color:#F3D1CE;background:#FFF5F4;color:#B8322A}.reminder-hover-stat.today{border-color:#F2DEB4;background:#FFFAED;color:#966000}.reminder-hover-stat.upcoming{border-color:#CDE4F1;background:#F1F9FE;color:#176C99}
+.reminder-hover-list{display:grid;gap:5px;max-height:calc(min(62dvh,430px) - 132px);padding:6px 9px 8px;overflow:auto;overscroll-behavior:contain}.reminder-hover-item{padding:7px 8px;border:1px solid #E5EDF2;border-left:3px solid #6CA8C7;border-radius:9px;background:#fff}.reminder-hover-item.overdue{border-left-color:#D6453D}.reminder-hover-item.today{border-left-color:#D99A17}.reminder-hover-item b{display:block;overflow:hidden;color:#263B4A;font-size:10px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}.reminder-hover-item p{display:-webkit-box;margin:2px 0 3px;overflow:hidden;color:#5D6E7C;font-size:9px;line-height:1.3;-webkit-box-orient:vertical;-webkit-line-clamp:2}.reminder-hover-item small{color:#738596;font-size:8px;font-weight:800}
+.reminder-hover-empty{padding:18px 12px;color:#718396;font-size:10px;text-align:center}.reminder-hover-footer{padding:7px 9px 9px;border-top:1px solid #EDF2F5}.reminder-hover-footer button{width:100%;min-height:32px;border:1px solid #146E9C;border-radius:9px;background:linear-gradient(135deg,#176C99,#16865D);color:#fff;font-size:9px;font-weight:900;cursor:pointer}
+@media(max-width:600px){.reminder-hover-preview{width:min(310px,calc(100vw - 60px));max-height:58dvh}.reminder-hover-list{max-height:calc(58dvh - 125px)}}
+@media(prefers-reduced-motion:reduce){.reminder-hover-preview{transition:none}}.reminder-item.cancelled{border-color:#D7D7DC;background:#F7F7F9;opacity:.72}.reminder-item.cancelled .reminder-check{display:grid;place-items:center;border-color:#8E8E93;background:#8E8E93;color:#fff;cursor:default}.reminder-item.cancelled .reminder-state-chip{color:#6E6E73}.reminder-item-actions .reminder-cancel-action{width:auto;min-width:44px;padding:0 8px;background:#FFF0EF;color:#C9342D;font-size:9px;font-weight:950;white-space:nowrap}.reminder-item-actions .reminder-cancel-action:hover,.reminder-item-actions .reminder-cancel-action:focus-visible{background:#FFDCD9;outline:2px solid #FF9D96;outline-offset:1px}
 .receipt-edge-btn{position:fixed!important;z-index:326;left:max(3px,env(safe-area-inset-left));bottom:max(140px,calc(env(safe-area-inset-bottom) + 132px))!important;display:flex;width:45px;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px;border:0!important;border-radius:0;background:transparent!important;color:#087F5B;box-shadow:none!important;cursor:pointer}.receipt-edge-btn[hidden]{display:none!important}.receipt-edge-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.receipt-edge-label{font-size:9px;font-weight:950;letter-spacing:.5px;line-height:1;writing-mode:vertical-rl;transform:rotate(180deg)}
 .quote-edge-btn{position:fixed!important;z-index:326;left:max(3px,env(safe-area-inset-left));bottom:max(260px,calc(env(safe-area-inset-bottom) + 252px))!important;display:flex;width:45px;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px;border:0!important;border-radius:0;background:transparent!important;color:#C62828;box-shadow:none!important;cursor:pointer}.quote-edge-btn:hover{color:#A51616}.quote-edge-btn[hidden]{display:none!important}.quote-edge-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.quote-edge-label{font-size:9px;font-weight:950;letter-spacing:.5px;line-height:1;writing-mode:vertical-rl;transform:rotate(180deg)}
 .receipt-overlay{position:fixed;z-index:1300;inset:0;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(19,35,52,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.receipt-overlay.open{display:flex}.receipt-dialog{width:min(1180px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid rgba(255,255,255,.82);border-radius:22px;background:#F5F7FA;box-shadow:0 28px 90px rgba(15,31,48,.4)}.receipt-dialog-head{position:sticky;z-index:3;top:0;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #D9E2EA;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}.receipt-dialog-head h2{flex:1;margin:0;color:#132A43;font-size:18px;text-align:center}.receipt-close{width:34px;height:34px;border:0;border-radius:50%;background:#E5E9EE;color:#394B5F;font-size:20px;font-weight:900}.receipt-workspace{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:12px;padding:12px}.receipt-editor{align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1px solid #D8E4ED;border-radius:16px;background:#fff}.receipt-editor-title{grid-column:1/-1;color:#174D6E;font-size:12px;font-weight:950}.receipt-field{display:grid;gap:4px;min-width:0}.receipt-field.wide{grid-column:1/-1}.receipt-field span{color:#455B6E;font-size:10px;font-weight:900}.receipt-field input,.receipt-field textarea,.receipt-field select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #C7D7E5;border-radius:9px;background:#FBFDFF;color:#172B3D;font:inherit;font-size:12px;outline:none}.receipt-field textarea{min-height:62px;resize:vertical}.receipt-field input:focus,.receipt-field textarea:focus,.receipt-field select:focus{border-color:#1496C7;box-shadow:0 0 0 3px rgba(20,150,199,.13)}.receipt-editor-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;gap:8px}.receipt-editor-actions button{min-height:42px;border:0;border-radius:10px;font-size:11px;font-weight:950}.receipt-reset{background:#FFF0EF;color:#B52B24}.receipt-capture{background:linear-gradient(135deg,#087F5B,#15966F);color:#fff}.receipt-capture:disabled{opacity:.65;cursor:wait}
@@ -9277,7 +9285,7 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
   </section>
 </div>
 
-<button class="reminder-edge-btn" id="reminderEdgeButton" type="button" aria-label="Tạo ghi chú nhắc hẹn" aria-haspopup="dialog" data-edge-tooltip="TẠO GHI CHÚ NHẮC HẸN" onmouseenter="showEdgeActionTooltip(this)" onmouseleave="hideEdgeActionTooltip()" onfocus="showEdgeActionTooltip(this)" onblur="hideEdgeActionTooltip()" onclick="requestEdgeToolAccess('reminder')">
+<button class="reminder-edge-btn" id="reminderEdgeButton" type="button" aria-label="Tạo ghi chú nhắc hẹn" aria-haspopup="dialog" data-edge-tooltip="TẠO GHI CHÚ NHẮC HẸN" onmouseenter="showReminderHoverPreview(this)" onmouseleave="scheduleHideReminderHoverPreview()" onfocus="showReminderHoverPreview(this)" onblur="scheduleHideReminderHoverPreview()" onclick="requestEdgeToolAccess('reminder')">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"></path><path d="M15 3v4h4M9 11h6M9 15h6"></path></svg>
   <span class="reminder-edge-label">GHI CHÚ</span><span class="reminder-edge-count" id="reminderEdgeCount">0</span>
 </button>
@@ -9297,6 +9305,7 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
     <div class="reminder-list" id="reminderList"><div class="reminder-loading">Đang tải ghi chú…</div></div>
   </section>
 </div>
+<div class="reminder-hover-preview" id="reminderHoverPreview" role="region" aria-label="Xem nhanh ghi chú nhắc hẹn" hidden onmouseenter="clearReminderHoverHide()" onmouseleave="scheduleHideReminderHoverPreview()" onfocusin="clearReminderHoverHide()" onfocusout="scheduleHideReminderHoverPreview()"></div>
 
 <div class="latest-items-ticker" id="latestItemsTicker" aria-live="polite" aria-label="Thiết bị mới thêm, bấm để mở" role="button" tabindex="0" onclick="openLatestItemFromTicker()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLatestItemFromTicker();}">
   <span class="latest-items-line"><span class="latest-items-label">Cập nhật mới:</span><span class="latest-items-title" id="latestItemsTitle"></span></span>
@@ -24000,13 +24009,13 @@ function hideEdgeActionTooltip(){
   tooltip.classList.remove("show");
   tooltip.setAttribute("aria-hidden","true");
 }
-window.addEventListener("scroll",hideEdgeActionTooltip,true);
-window.addEventListener("resize",hideEdgeActionTooltip);
+window.addEventListener("scroll",()=>{hideEdgeActionTooltip();hideReminderHoverPreview();},true);
+window.addEventListener("resize",()=>{hideEdgeActionTooltip();hideReminderHoverPreview();});
 let pendingEdgeTool="",edgeToolAutoUnlockTimer=0;
 function requestEdgeToolAccess(tool){
   const names={quote:"TẠO BÁO GIÁ",receipt:"TẠO PHIẾU NHẬN",reminder:"TẠO GHI CHÚ NHẮC HẸN"};
   if(!names[tool])return;
-  pendingEdgeTool=tool;hideEdgeActionTooltip();
+  pendingEdgeTool=tool;hideEdgeActionTooltip();if(tool==="reminder")hideReminderHoverPreview();
   const lock=document.getElementById("edgeToolLock"),input=document.getElementById("edgeToolPassword"),email=document.getElementById("edgeToolEmail"),error=document.getElementById("edgeToolLockError"),title=document.getElementById("edgeToolLockTitle");
   if(title)title.textContent=names[tool];if(email)email.value="chuongit.com@gmail.com";if(input){input.value="";input.disabled=false;input.type="password";}if(error)error.textContent="";
   document.getElementById("edgeToolPasswordToggle")?.classList.remove("password-visible");hideCapsLockHint("edgeToolCapsLock");
@@ -24352,7 +24361,7 @@ async function captureReceiptImage(button){
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.getElementById("receiptOverlay")?.classList.contains("open")){event.preventDefault();closeReceiptPanel();}},true);
 initReceiptDraft();
 
-let REMINDER_DATA=[];
+let REMINDER_DATA=[],reminderLoadPromise=null,reminderDataLoaded=false;
 let reminderFilter="ACTIVE";
 const REMINDER_ALERTED=new Set();
 let reminderClock=0;
@@ -24363,15 +24372,57 @@ function updateReminderBadge(){
   const now=Date.now(),due=REMINDER_DATA.filter(item=>item.status==="ACTIVE"&&reminderDateValue(item.remindAt)<=now).length;
   const badge=document.getElementById("reminderEdgeCount");if(!badge)return;badge.textContent=due>99?"99+":String(due);badge.classList.toggle("show",due>0);
 }
+let reminderHoverOpen=false,reminderHoverHideTimer=0,reminderHoverAnchor=null;
+function positionReminderHoverPreview(anchor){
+  const box=document.getElementById("reminderHoverPreview");if(!box||!anchor)return;
+  const rect=anchor.getBoundingClientRect();box.hidden=false;box.classList.remove("is-open");
+  const width=box.offsetWidth||330,height=box.offsetHeight||240;
+  const left=Math.max(8,Math.min(window.innerWidth-width-8,rect.right+9));
+  const top=Math.max(8,Math.min(window.innerHeight-height-8,rect.top+rect.height/2-height/2));
+  box.style.left=`${Math.round(left)}px`;box.style.top=`${Math.round(top)}px`;
+  box.style.setProperty("--reminder-arrow-y",`${Math.max(18,Math.min(height-18,rect.top+rect.height/2-top))}px`);
+  requestAnimationFrame(()=>box.classList.add("is-open"));
+}
+function renderReminderHoverPreview(){
+  const box=document.getElementById("reminderHoverPreview");if(!box||!reminderHoverOpen)return;
+  const now=Date.now(),todayStart=new Date();todayStart.setHours(0,0,0,0);const todayEnd=todayStart.getTime()+86400000;
+  const active=REMINDER_DATA.filter(item=>item.status==="ACTIVE"&&Number.isFinite(reminderDateValue(item.remindAt))).sort((a,b)=>reminderDateValue(a.remindAt)-reminderDateValue(b.remindAt));
+  const overdue=active.filter(item=>reminderDateValue(item.remindAt)<=now),today=active.filter(item=>reminderDateValue(item.remindAt)>now&&reminderDateValue(item.remindAt)<todayEnd),upcoming=active.filter(item=>reminderDateValue(item.remindAt)>=todayEnd);
+  const items=active.slice(0,4).map(item=>{const time=reminderDateValue(item.remindAt),state=time<=now?"overdue":time<todayEnd?"today":"upcoming",label=state==="overdue"?"QUÁ HẠN":state==="today"?"HÔM NAY":"SẮP TỚI",parts=reminderDateParts(item.remindAt);return `<article class="reminder-hover-item ${state}"><b>${escapeHtml(item.customerName||"Khách hàng")}${item.phone?` · ${escapeHtml(item.phone)}`:""}</b><p>${escapeHtml(item.content||"Ghi chú nhắc hẹn")}</p><small>${label} · ${escapeHtml(parts.date)} · ${escapeHtml(parts.time)}</small></article>`;}).join("");
+  const body=active.length?`<div class="reminder-hover-stats"><div class="reminder-hover-stat overdue"><b>${overdue.length}</b>QUÁ HẠN</div><div class="reminder-hover-stat today"><b>${today.length}</b>HÔM NAY</div><div class="reminder-hover-stat upcoming"><b>${upcoming.length}</b>SẮP TỚI</div></div><div class="reminder-hover-list">${items}</div>`:`<div class="reminder-hover-empty">Chưa có ghi chú nhắc hẹn đang hoạt động.</div>`;
+  box.innerHTML=`<div class="reminder-hover-head"><b>GHI CHÚ NHẮC HẸN</b><span>${active.length} mục</span></div>${body}<div class="reminder-hover-footer"><button type="button" onclick="hideReminderHoverPreview();requestEdgeToolAccess('reminder')">MỞ DANH SÁCH GHI CHÚ</button></div>`;
+  positionReminderHoverPreview(reminderHoverAnchor);
+}
+function showReminderHoverPreview(anchor){
+  if(!document.body.classList.contains("home-landing-mode"))return;
+  clearReminderHoverHide();hideEdgeActionTooltip();reminderHoverAnchor=anchor;reminderHoverOpen=true;
+  const box=document.getElementById("reminderHoverPreview");if(!box)return;
+  if(reminderDataLoaded)renderReminderHoverPreview();else{box.innerHTML='<div class="reminder-hover-head"><b>GHI CHÚ NHẮC HẸN</b><span>Đang tải…</span></div><div class="reminder-hover-empty">Đang lấy lịch nhắc hẹn</div>';positionReminderHoverPreview(anchor);loadReminders(true);}
+}
+function clearReminderHoverHide(){if(reminderHoverHideTimer){clearTimeout(reminderHoverHideTimer);reminderHoverHideTimer=0;}}
+function scheduleHideReminderHoverPreview(){clearReminderHoverHide();reminderHoverHideTimer=setTimeout(hideReminderHoverPreview,260);}
+function hideReminderHoverPreview(){clearReminderHoverHide();reminderHoverOpen=false;const box=document.getElementById("reminderHoverPreview");if(!box)return;box.classList.remove("is-open");box.hidden=true;}
 async function openReminderPanel(){
+  hideReminderHoverPreview();
   const overlay=document.getElementById("reminderOverlay");overlay?.classList.add("open");overlay?.setAttribute("aria-hidden","false");document.body.classList.add("private-panel-open");
-  await loadReminders();
+  await loadReminders();startReminderClock();
 }
 function closeReminderPanel(){document.getElementById("reminderOverlay")?.classList.remove("open");document.getElementById("reminderOverlay")?.setAttribute("aria-hidden","true");closeReminderForm();if(!document.querySelector(".overlay.open,.qr-showcase-overlay:not([hidden]),.receipt-overlay.open"))document.body.classList.remove("private-panel-open");}
 async function loadReminders(background=false){
-  const list=document.getElementById("reminderList");if(list)list.innerHTML='<div class="reminder-loading">Đang tải ghi chú…</div>';
-  try{const result=await privateSheet("private_reminders",{},30000);REMINDER_DATA=Array.isArray(result.reminders)?result.reminders:[];renderReminders();updateReminderBadge();startReminderClock();checkDueReminders();}
-  catch(error){if(!background&&list)list.innerHTML=`<div class="reminder-empty">Không tải được ghi chú.<br>${escapeHtml(privateErrorText(error))}</div>`;}
+  if(reminderLoadPromise){await reminderLoadPromise;if(reminderHoverOpen)renderReminderHoverPreview();return;}
+  if(reminderDataLoaded){if(reminderHoverOpen)renderReminderHoverPreview();return;}
+  const list=document.getElementById("reminderList");if(!background&&list)list.innerHTML='<div class="reminder-loading">Đang tải ghi chú…</div>';
+  const task=(async()=>{
+    try{
+      const result=await privateSheet("private_reminders",{},30000);
+      REMINDER_DATA=Array.isArray(result.reminders)?result.reminders:[];reminderDataLoaded=true;
+      renderReminders();updateReminderBadge();
+      if(background){if(reminderHoverOpen)renderReminderHoverPreview();}else startReminderClock();
+      checkDueReminders();
+    }catch(error){if(!background&&list)list.innerHTML=`<div class="reminder-empty">Không tải được ghi chú.<br>${escapeHtml(privateErrorText(error))}</div>`;if(background&&reminderHoverOpen){const box=document.getElementById("reminderHoverPreview");if(box){box.innerHTML=`<div class="reminder-hover-head"><b>GHI CHÚ NHẮC HẸN</b></div><div class="reminder-hover-empty">Không tải được ghi chú lúc này.</div>`;positionReminderHoverPreview(reminderHoverAnchor);}}}
+  })();
+  reminderLoadPromise=task;
+  try{await task;}finally{if(reminderLoadPromise===task)reminderLoadPromise=null;}
 }
 function reminderCountdownText(value,now=Date.now()){
   const target=reminderDateValue(value);if(!Number.isFinite(target))return "KHÔNG XÁC ĐỊNH";
