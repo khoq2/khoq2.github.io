@@ -3661,7 +3661,7 @@ body {
 .reminder-head{display:flex;align-items:center;gap:10px;padding:14px 16px 11px;border-bottom:1px solid #D9D9DE;background:rgba(255,255,255,.86)}.reminder-head-copy{min-width:0;flex:1}.reminder-head h2{margin:0;color:#1C1C1E;font-size:18px}.reminder-head p{margin:3px 0 0;color:#74747A;font-size:10px}.reminder-close,.reminder-add{width:32px;height:32px;border:0;border-radius:50%;font-size:20px;font-weight:700;cursor:pointer}.reminder-close{background:#E5E5EA;color:#3A3A3C}.reminder-add{background:#FFB000;color:#fff}
 .reminder-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px;border-bottom:1px solid #D9D9DE;background:#fff}.reminder-form[hidden]{display:none}.reminder-field{display:grid;gap:4px}.reminder-field.wide{grid-column:1/-1}.reminder-field span{color:#55545B;font-size:10px;font-weight:850}.reminder-field input,.reminder-field textarea,.reminder-field select{width:100%;min-height:40px;padding:9px 11px;border:1px solid #D1D1D6;border-radius:10px;background:#FAFAFC;color:#1C1C1E;font:inherit;font-size:13px;outline:none}.reminder-field textarea{min-height:72px;resize:vertical}.reminder-field input:focus,.reminder-field textarea:focus,.reminder-field select:focus{border-color:#FFB000;box-shadow:0 0 0 3px rgba(255,176,0,.16)}
 .reminder-form-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;gap:8px}.reminder-form-actions button{min-height:40px;border:0;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer}.reminder-cancel{background:#E9E9ED;color:#555}.reminder-save{background:#FFB000;color:#fff}
-.reminder-toolbar{display:flex;gap:6px;padding:9px 12px;background:#F5F5F7}.reminder-filter{border:0;border-radius:999px;padding:7px 11px;background:#E5E5EA;color:#555;font-size:10px;font-weight:850;cursor:pointer}.reminder-filter.active{background:#1C1C1E;color:#fff}.reminder-list{display:grid;gap:8px;max-height:52dvh;padding:2px 12px 14px;overflow:auto;overscroll-behavior:contain}
+.reminder-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;background:#F5F5F7}.reminder-filter{border:0;border-radius:999px;padding:7px 11px;background:#E5E5EA;color:#555;font-size:10px;font-weight:850;cursor:pointer}.reminder-filter.active{background:#1C1C1E;color:#fff}.reminder-list{display:grid;gap:8px;max-height:52dvh;padding:2px 12px 14px;overflow:auto;overscroll-behavior:contain}
 .reminder-empty{padding:44px 15px;color:#8E8E93;text-align:center;font-size:13px}.reminder-item{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:8px;padding:11px;border:1px solid #E0E0E5;border-radius:14px;background:#fff;box-shadow:0 2px 7px rgba(30,58,95,.06)}.reminder-item.overdue{border-color:#FFAAA5;background:#FFF8F7}.reminder-item.done{opacity:.62}.reminder-check{width:23px;height:23px;margin-top:1px;border:2px solid #C7C7CC;border-radius:50%;background:#fff;color:#fff;cursor:pointer}.reminder-item.done .reminder-check{border-color:#34C759;background:#34C759}.reminder-item-copy{min-width:0}.reminder-item-title{display:flex;align-items:center;gap:5px;color:#1C1C1E;font-size:13px;font-weight:900}.reminder-priority{width:7px;height:7px;border-radius:50%;background:#8E8E93}.reminder-priority.HIGH{background:#FF3B30}.reminder-priority.LOW{background:#34C759}.reminder-item-note{margin-top:4px;color:#48484A;font-size:12px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.reminder-item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:7px;color:#77777E;font-size:9px}.reminder-date-chip,.reminder-time-chip{display:inline-flex;align-items:center;padding:3px 6px;border-radius:999px;background:#EFEFF4;color:#505057;font-weight:900}.reminder-time-chip{background:#FFF1CC;color:#9A6200}.reminder-state-chip{font-weight:950}.reminder-item.overdue .reminder-state-chip{color:#D22E24}.reminder-item.done .reminder-state-chip{color:#248A3D}.reminder-item-actions{display:flex;flex-direction:column;gap:4px}.reminder-item-actions button{width:29px;height:29px;border:0;border-radius:8px;background:#EFEFF4;color:#5B5B60;cursor:pointer}.reminder-loading{padding:45px 15px;color:#777;text-align:center;font-size:12px}
 .reminder-hover-preview{position:fixed;z-index:1400;display:flex;width:min(330px,calc(100vw - 72px));max-height:min(62dvh,430px);flex-direction:column;overflow:visible;border:1px solid #D8E6EF;border-radius:15px;background:rgba(255,255,255,.98);color:#1E3447;box-shadow:0 14px 38px rgba(14,45,68,.22);opacity:0;transform:translateX(-5px);transition:opacity .14s ease,transform .14s ease}
 .reminder-hover-preview[hidden]{display:none!important}.reminder-hover-preview.is-open{opacity:1;transform:translateX(0)}
@@ -9095,6 +9095,8 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
 .preview-tools .preview-print-button{border-color:#B7DCC6;background:#EAF6EE;color:#087F5B}.preview-tools .preview-print-button:hover{border-color:#087F5B;background:#DDF1E4}.preview-tools .preview-print-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media print{html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}body.print-preview-quote>:not(#quickQuoteOverlay),body.print-preview-receipt>:not(#receiptOverlay){display:none!important}body.print-preview-quote #quickQuoteOverlay,body.print-preview-receipt #receiptOverlay{position:static!important;inset:auto!important;display:block!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;backdrop-filter:none!important}body.print-preview-quote .quick-quote-dialog,body.print-preview-receipt .receipt-dialog{position:static!important;display:block!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}body.print-preview-quote .quick-quote-head,body.print-preview-receipt .receipt-dialog-head,body.print-preview-quote .quick-quote-editor,body.print-preview-receipt .receipt-editor,body.print-preview-quote .preview-tools,body.print-preview-receipt .preview-tools{display:none!important}body.print-preview-quote .quick-quote-workspace,body.print-preview-receipt .receipt-workspace{display:block!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}body.print-preview-quote .quick-quote-preview-wrap,body.print-preview-receipt .receipt-preview-wrap{display:block!important;position:static!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:#fff!important;box-shadow:none!important}body.print-preview-quote #quickQuotePaper,body.print-preview-receipt #receiptPaper{display:block!important;position:static!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;zoom:1!important;transform:none!important;overflow:visible!important;box-shadow:none!important;outline:none!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;break-inside:auto!important}body.print-preview-quote #quickQuotePaper tr,body.print-preview-receipt #receiptPaper tr{break-inside:avoid!important}}
 </style>
+<style>.reminder-item-actions button{display:flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:44px;padding:0 7px;font-size:10px;font-weight:800}.reminder-item.cancelled button.reminder-check{cursor:pointer}.reminder-item.done,.reminder-item.cancelled{opacity:1}</style>
+<style>body:not(.admin-mode) #adminBtn{display:none!important}body.admin-mode #adminBtn{display:flex!important}</style>
 </head>
 <body class="home-landing-mode">
 <div class="sticky">
@@ -9329,7 +9331,7 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
 </button>
 <div class="reminder-overlay" id="reminderOverlay" aria-hidden="true" onclick="if(event.target===this)closeReminderPanel()">
   <section class="reminder-dialog" role="dialog" aria-modal="true" aria-labelledby="reminderTitle">
-    <header class="reminder-head"><div class="reminder-head-copy"><h2 id="reminderTitle">GHI CHÚ KHÁCH HÀNG</h2></div><button class="reminder-add" type="button" aria-label="Thêm ghi chú" onclick="openReminderForm()">+</button><button class="reminder-close" type="button" aria-label="Đóng" onclick="closeReminderPanel()">×</button></header>
+    <header class="reminder-head"><div class="reminder-head-copy"><h2 id="reminderTitle">GHI CHÚ KHÁCH HÀNG</h2></div><button class="reminder-filter" type="button" title="Tải lại ghi chú" onclick="loadReminders(false,true)">Tải lại</button><button class="reminder-add" type="button" aria-label="Thêm ghi chú" onclick="openReminderForm()">+</button><button class="reminder-close" type="button" aria-label="Đóng" onclick="closeReminderPanel()">×</button></header>
     <form class="reminder-form" id="reminderForm" hidden onsubmit="saveReminder(event)">
       <input type="hidden" id="reminderId"><input type="hidden" id="reminderVersion">
       <label class="reminder-field"><span>Tên khách hàng *</span><input id="reminderCustomerName" maxlength="120" required autocomplete="name"></label>
@@ -9339,12 +9341,12 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
       <label class="reminder-field"><span>Mức ưu tiên</span><select id="reminderPriority"><option value="NORMAL">Bình thường</option><option value="HIGH">Quan trọng</option><option value="LOW">Ít quan trọng</option></select></label>
       <div class="reminder-form-actions"><button class="reminder-cancel" type="button" onclick="closeReminderForm()">Hủy</button><button class="reminder-save" id="reminderSaveButton" type="submit">LƯU GHI CHÚ</button></div>
     </form>
-    <div class="reminder-toolbar" role="group" aria-label="Lọc ghi chú"><button class="reminder-filter active" type="button" data-reminder-filter="ACTIVE" onclick="setReminderFilter('ACTIVE',this)">NHẮC HẸN</button><button class="reminder-filter" type="button" data-reminder-filter="OVERDUE" onclick="setReminderFilter('OVERDUE',this)">Quá hạn</button><button class="reminder-filter" type="button" data-reminder-filter="DONE" onclick="setReminderFilter('DONE',this)">Đã xong</button><button class="reminder-filter" type="button" data-reminder-filter="CANCELLED" onclick="setReminderFilter('CANCELLED',this)">Đã hủy</button></div>
+    <div class="reminder-toolbar" role="group" aria-label="Lọc ghi chú"><button class="reminder-filter active" type="button" data-reminder-filter="ALL" onclick="setReminderFilter('ALL',this)">Tất cả</button><button class="reminder-filter" type="button" data-reminder-filter="ACTIVE" onclick="setReminderFilter('ACTIVE',this)">Nhắc hẹn</button><button class="reminder-filter" type="button" data-reminder-filter="OVERDUE" onclick="setReminderFilter('OVERDUE',this)">Quá hạn</button><button class="reminder-filter" type="button" data-reminder-filter="DONE" onclick="setReminderFilter('DONE',this)">Đã xong</button><button class="reminder-filter" type="button" data-reminder-filter="CANCELLED" onclick="setReminderFilter('CANCELLED',this)">Đã hủy</button></div>
     <div class="reminder-list" id="reminderList"><div class="reminder-loading">Đang tải ghi chú…</div></div>
   </section>
 </div>
 <div class="reminder-hover-preview" id="reminderHoverPreview" role="region" aria-label="Xem nhanh ghi chú nhắc hẹn" hidden onmouseenter="clearReminderHoverHide()" onmouseleave="scheduleHideReminderHoverPreview()" onfocusin="clearReminderHoverHide()" onfocusout="scheduleHideReminderHoverPreview()"></div>
-<div class="reminder-entry-notice" id="reminderEntryNotice" role="status" aria-live="polite" hidden></div>
+
 
 <div class="latest-items-ticker" id="latestItemsTicker" aria-live="polite" aria-label="Thiết bị mới thêm, bấm để mở" role="button" tabindex="0" onclick="openLatestItemFromTicker()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLatestItemFromTicker();}">
   <span class="latest-items-line"><span class="latest-items-label">Cập nhật mới:</span><span class="latest-items-title" id="latestItemsTitle"></span></span>
@@ -10806,7 +10808,7 @@ function activateEmployeePrivateArea(area,token){
   employeePrivateAreaSessions[normalized]=String(token);
   saveEmployeePrivateAreaSessions();
   rememberEmployeePrivateArea(normalized);
-  if(normalized==="customer") setTimeout(()=>{if(typeof loadReminders==="function")loadReminders(true);},0);
+
   return true;
 }
 function getEmployeePrivateAreaToken(area){
@@ -11000,27 +11002,24 @@ function requireAdmin(){
   return false;
 }
 
-function revealAdminEntry(openLogin){
-  document.body.classList.add("admin-entry-visible");
-  if(openLogin && !isAdminMode()) onAdminBtnClick();
-}
-
-function handleOwnerTap(){
-  ownerTapCount++;
+function resetOwnerTaps(){
+  ownerTapCount=0;
   clearTimeout(ownerTapTimer);
-  // Chờ người dùng ngừng chạm rồi mới quyết định. Hồ sơ khách hàng chỉ mở từ Dock.
-  ownerTapTimer = setTimeout(()=>{
-    const taps = ownerTapCount;
-    ownerTapCount = 0;
-    if(taps >= 7) revealAdminEntry(true);
-    else if(taps >= 3) openSyncErrorLog();
-  }, 320);
+  ownerTapTimer=null;
 }
-
+function revealAdminEntry(openLogin){
+  if(isAdminMode()) document.body.classList.add("admin-entry-visible");
+  if(openLogin&&!isAdminMode()&&!document.getElementById("adminOverlay")?.classList.contains("open"))onAdminBtnClick();
+}
+function handleOwnerTap(event){
+  if(!event.target.closest(".title-text,.title-logo-slot")||isAdminMode()||document.querySelector(".overlay.open"))return;
+  clearTimeout(ownerTapTimer);
+  ownerTapCount++;
+  if(ownerTapCount===7){resetOwnerTaps();revealAdminEntry(true);return;}
+  ownerTapTimer=setTimeout(resetOwnerTaps,1500);
+}
 function setupAdminEntry(){
-  if(new URLSearchParams(location.search).get("admin")==="1"){
-    revealAdminEntry(false);
-  }
+  if(new URLSearchParams(location.search).get("admin")==="1")revealAdminEntry(true);
 }
 
 function setAdminMode(on){
@@ -11041,15 +11040,15 @@ function setAdminMode(on){
     sessionStorage.removeItem("kho_admin_session_token");
     try{ localStorage.removeItem("kho_cntt_admin"); localStorage.removeItem("kho_admin_session_token"); }catch(_){}
     PRIVATE_PRODUCT_DATA_READY=false;
+    REMINDER_DATA=[];reminderDataLoaded=false;reminderLoadGeneration++;reminderLoadPromise=null;REMINDER_ALERTED.clear();hideReminderHoverPreview();closeReminderPanel();
     document.body.classList.remove("admin-mode");
     document.body.classList.remove("fab-menu-open");
     const fabMenu = document.getElementById("fabMenuItems");
     const fabBtn = document.getElementById("fabToggleBtn");
     if(fabMenu){ fabMenu.style.maxHeight = "0"; fabMenu.style.opacity = "0"; }
     if(fabBtn) fabBtn.textContent = "⚙️ Quản trị";
-    if(new URLSearchParams(location.search).get("admin")!=="1"){
-      document.body.classList.remove("admin-entry-visible");
-    }
+    document.body.classList.remove("admin-entry-visible");
+    resetOwnerTaps();
     updateAdminProfileButton(false);
     sessionStorage.removeItem("kho_cntt_tx");sessionStorage.removeItem("kho_cntt_nv");sessionStorage.removeItem("kho_cntt_transfers");
     if(!hasPrivateProductDataAccess()){sessionStorage.removeItem(PRIVATE_PRODUCT_CACHE_KEY);sessionStorage.removeItem(SYNC_OUTBOX_KEY);sessionStorage.removeItem("kho_cntt_tx");sessionStorage.removeItem("kho_cntt_nv");sessionStorage.removeItem("kho_cntt_transfers");}
@@ -11098,6 +11097,7 @@ function onAdminBtnClick(){
     requestAnimationFrame(()=>adminPass.focus({preventScroll:true}));
   }
 }
+let openRemindersAfterAdminLogin=false;
 async function submitAdminPass(){
   const emailInput = document.getElementById("adminEmail");
   const input = document.getElementById("adminPass");
@@ -11131,13 +11131,15 @@ async function submitAdminPass(){
     sessionStorage.setItem("kho_admin_session_token", result.token);
     setAdminMode(true);
     completed=true;
+    const openNotes=openRemindersAfterAdminLogin;
     closeOverlay("adminOverlay");
     showToast("✅ Đã mở quyền chỉnh sửa");
+    if(openNotes)void openReminderPanel();
   }catch(e){
     // Xác thực thất bại phải đóng cả quyền lẫn trạng thái hiển thị. Trước đây
     // chỉ xóa token nên nút hồ sơ vẫn có thể ghi sai "Admin · đang mở".
     setAdminMode(false);
-    document.body.classList.add("admin-entry-visible");
+    document.body.classList.remove("admin-entry-visible");
     const message=String(e?.message||e);
     if(errorBox) errorBox.textContent=message.includes("ADMIN_LOGIN_FAILED") ? "Mật khẩu quản trị không chính xác." : message.includes("SETUP_REQUIRED")||message.includes("SECURITY_NOT_CONFIGURED")||message.includes("API đang chạy") ? message.replace(/^Error:\s*/,"").replace(/^SETUP_REQUIRED:\s*/,"") : message.includes("RATE_LIMIT") ? "Đăng nhập đang bị tạm khóa do thử sai quá nhiều. Vui lòng chờ một phút rồi thử lại." : "Không thể xác thực API. Vui lòng kiểm tra kết nối hoặc mục triển khai.";
     input.select();
@@ -11186,7 +11188,7 @@ async function checkAdminSession(){
 
 // Dòng URL duy nhất
 const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby6YH69F7sfO1ZoUJsDm4BeX6Luj2GrhUfYWWJWNvqjraAEhkBck16EphrPBBm1BT3YqA/exec";
-const REQUIRED_API_VERSION = "2026.12.03-latest-sale-summary-26";
+const REQUIRED_API_VERSION = "2026.12.28-reporting-1";
 // Apps Script có thể phải chờ khóa ghi khi nhiều thao tác diễn ra gần nhau.
 // 45 giây dài hơn thời gian chờ khóa phía máy chủ, tránh báo lỗi giả trong khi Sheet vẫn đang ghi.
 const SHEET_TIMEOUT_MS = 45000;
@@ -12175,7 +12177,7 @@ async function saveProductRow(row, oldCode="", oldBranch="Q2", originalRow=null,
     const safeRow = normalizeSheetRows([row])[0];
     let result;
     try{
-      result=await resilientMutationPost("upsert_product", {row:safeRow,oldCode,oldBranch,baseFingerprint:SERVER_DATA_FINGERPRINT,requestId:requestId||makeSyncRequestId("upsert_product")}, 45000);
+      result=await resilientMutationPost("upsert_product", {row:safeRow,oldCode,oldBranch,createOnly:!oldCode,baseFingerprint:SERVER_DATA_FINGERPRINT,requestId:requestId||makeSyncRequestId("upsert_product")}, 45000);
     }catch(firstError){
       if(!String(firstError).includes("SYNC_CONFLICT")) throw firstError;
       // Dấu vân tay toàn kho có thể cũ vì một thiết bị khác vừa sửa sản phẩm khác.
@@ -12212,7 +12214,7 @@ async function saveProductRow(row, oldCode="", oldBranch="Q2", originalRow=null,
         }else if(originalRow||serverNewRow){
           throw firstError;
         }
-        result=await resilientMutationPost("upsert_product", {row:safeRow,oldCode,oldBranch,baseFingerprint:SERVER_DATA_FINGERPRINT,requestId:requestId||makeSyncRequestId("upsert_product")},45000);
+        result=await resilientMutationPost("upsert_product", {row:safeRow,oldCode,oldBranch,createOnly:!oldCode,baseFingerprint:SERVER_DATA_FINGERPRINT,requestId:requestId||makeSyncRequestId("upsert_product")},45000);
       }
     }
     if(result.fingerprint) SERVER_DATA_FINGERPRINT=result.fingerprint;
@@ -15546,12 +15548,13 @@ async function captureGroupDetailElementExact(element,options={}){
   const captureToken=`capture-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const previousCaptureToken=element.getAttribute("data-exact-capture");
   element.setAttribute("data-exact-capture",captureToken);
+  try{
   if(document.fonts?.ready) await document.fonts.ready;
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   // Các huy hiệu Mới/Cũ là ảnh Google Drive. Chuyển chúng thành data URL trước
   // khi sao chép DOM để ảnh xuất luôn có icon, kể cả khi tải từ file://.
-  const embeddedImages=new Map();
-  await Promise.all([...element.querySelectorAll("img")].map(async image=>{
+  const embeddedImages=options?.embeddedImages instanceof Map?options.embeddedImages:new Map();
+  if(!options?.documentCapture)await Promise.all([...element.querySelectorAll("img")].map(async image=>{
     const src=String(image.currentSrc||image.src||"");
     if(!src || src.startsWith("data:") || embeddedImages.has(src))return;
     try{
@@ -15563,14 +15566,17 @@ async function captureGroupDetailElementExact(element,options={}){
     }catch(error){ console.warn("Không nhúng được icon khi chụp:",src,error); }
   }));
   const width=Math.max(320,Math.ceil(element.getBoundingClientRect().width||element.clientWidth));
-  const height=Math.max(260,Math.ceil(element.scrollHeight));
-  const maxScaleByArea=Math.sqrt(72000000/(width*height));
+  const height=Math.max(260,Math.ceil(options?.documentCapture?Math.max(element.scrollHeight,element.offsetHeight):element.scrollHeight));
+  const areaLimit=options?.documentCapture?(Number(options.maxPixels)||32000000):72000000;
+  const dimensionLimit=options?.documentCapture?(Number(options.maxDimension)||12000):16000;
+  const maxScaleByArea=Math.sqrt(areaLimit/(width*height));
   const optionMaxScale=Number(options?.maxScale);
   const scaleLimit=options?.highResolution===true?5:4;
   const scaleCeiling=Number.isFinite(optionMaxScale)&&optionMaxScale>0?Math.min(scaleLimit,optionMaxScale):3;
-  const automaticScale=Math.max(1,Math.min(scaleCeiling,16000/width,16000/height,maxScaleByArea));
+  const minimum=options?.documentCapture?0:1;
+  const automaticScale=Math.max(minimum,Math.min(scaleCeiling,dimensionLimit/width,dimensionLimit/height,maxScaleByArea));
   const requestedScale=Number(options?.scale);
-  const scale=Number.isFinite(requestedScale)&&requestedScale>0?Math.max(1,Math.min(requestedScale,automaticScale)):automaticScale;
+  const scale=Number.isFinite(requestedScale)&&requestedScale>0?Math.max(minimum,Math.min(requestedScale,automaticScale)):automaticScale;
   // Chromium đổi color-mix() thành color(srgb ...). html2canvas 1.4.1 chưa
   // đọc được cú pháp này, vì vậy chỉ trong lúc chụp ta đổi các giá trị đó về
   // rgba() tương đương rồi khôi phục nguyên trạng ngay sau khi hoàn tất.
@@ -15582,8 +15588,9 @@ async function captureGroupDetailElementExact(element,options={}){
   });
   [element,...element.querySelectorAll("*")].forEach(node=>{
     const computed=getComputedStyle(node);
-    for(let i=0;i<computed.length;i++){
-      const property=computed[i],value=computed.getPropertyValue(property);
+    const properties=options?.documentCapture?["color","background-color","background-image","border-top-color","border-right-color","border-bottom-color","border-left-color","outline-color","text-decoration-color","box-shadow","fill","stroke"]:Array.from(computed);
+    for(const property of properties){
+      const value=computed.getPropertyValue(property);
       if(!/color\(/i.test(value))continue;
       const safe=safeColorValue(value);
       if(safe===value || /color\(/i.test(safe))continue;
@@ -15606,7 +15613,7 @@ async function captureGroupDetailElementExact(element,options={}){
           if(dataUrl)image.src=dataUrl;
           image.removeAttribute("srcset");
         });
-        await Promise.all(clonedImages.map(image=>image.complete&&image.naturalWidth?Promise.resolve():new Promise(resolve=>{image.onload=resolve;image.onerror=resolve;setTimeout(resolve,2500);}))); 
+        await Promise.all(clonedImages.filter(image=>!options?.documentCapture||image.getClientRects().length).map(image=>image.complete&&image.naturalWidth?Promise.resolve():new Promise(resolve=>{image.onload=resolve;image.onerror=resolve;setTimeout(resolve,2500);}))); 
         const footer=cloned.querySelector(".simple-sticky-actions");
         if(footer)footer.style.cssText+=";position:static!important;margin-top:12px!important";
         if(cloned.classList.contains("build-summary-modal")){
@@ -15651,12 +15658,16 @@ async function captureGroupDetailElementExact(element,options={}){
         cloned.querySelectorAll("*").forEach(node=>{node.style.animation="none";node.style.transition="none";node.style.caretColor="transparent";});
       }
     });
-    return canvas.toDataURL("image/png",1);
+    const result=canvas.toDataURL("image/png",1);
+    if(options?.documentCapture&&!result.startsWith("data:image/png"))throw new Error("Ảnh xuất vượt giới hạn thiết bị. Hãy giảm nội dung rồi thử lại.");
+    return result;
   }finally{
     restore.forEach(([node,property,value,priority])=>{
       if(value)node.style.setProperty(property,value,priority);
       else node.style.removeProperty(property);
     });
+  }
+  }finally{
     if(previousCaptureToken==null)element.removeAttribute("data-exact-capture");
     else element.setAttribute("data-exact-capture",previousCaptureToken);
   }
@@ -16267,7 +16278,7 @@ function render(){
   const auditContext=currentStatus==="AUDIT"&&!kwTokens.length ? buildInventoryAuditContext() : null;
   const homeLandingMode = !bulkSelectMode && !kw && currentTab==="ALL" && currentStatus==="ALL" && !restockOnly && !totalStockView && !activeKpiView;
   document.body.classList.toggle("home-landing-mode", homeLandingMode);
-  if(homeLandingMode&&window.__hgcReminderDataReady)showReminderEntryNotice();
+
   updateSeasonalHomeEffects(homeLandingMode);
   // Giữ nguyên vị trí cụm tiện ích trong lúc tải: chỉ bỏ trạng thái loading
   // sau khi trạng thái Trang chủ đã được xác định, tránh nhảy từ trên xuống khi F5.
@@ -17306,25 +17317,55 @@ async function deleteAllItems(){
   }
 }
 
-async function changeTon(idx, delta){
+// Giữ cùng mã giao dịch khi máy chủ chưa xác nhận điều chỉnh.
+const adjustmentBusy=new Set();
+const adjustmentPendingKey="kho_adjustment_pending_v1";
+let adjustmentMemory={};
+function readAdjustmentPending(){
+  try{const stored=sessionStorage.getItem(adjustmentPendingKey);return stored?JSON.parse(stored):adjustmentMemory;}catch(_){return adjustmentMemory;}
+}
+function writeAdjustmentPending(items){
+  adjustmentMemory=items;
+  try{sessionStorage.setItem(adjustmentPendingKey,JSON.stringify(items));}catch(_){}
+}
+function forgetAdjustment(key,id){
+  const current=readAdjustmentPending();
+  if(current[key]?.tx?.id===id){delete current[key];writeAdjustmentPending(current);}
+}
+async function changeTon(idx,delta){
   if(!requireActionPermission("STOCK_ADJUST","điều chỉnh tồn kho")) return;
-  const r = DATA[idx];
-  const reason = prompt("Lý do điều chỉnh tồn kho:", "Nhập thêm hàng");
-  if(reason === null) return;
-  const newTon = Math.max(0, r[5] + delta);
-  const actualDelta = newTon - r[5];
-  if(!actualDelta) return;
-  const adjustmentActor=employeeSessionValidated&&employeeAccessProfile?.name ? employeeAccessProfile.name : "Điều chỉnh kho";
-  const tx = { id: Date.now(), ma:r[1], ten:r[2], sh:r[0], nv:adjustmentActor, kind:"ADJUST",qty:-actualDelta, gia:0, ghi:`[ĐIỀU CHỈNH] ${reason.trim() || "Không ghi lý do"}`, img:"", time:formatTxTime(new Date()), branch:r[13]||"Q2" };
+  const r=DATA[idx];if(!r)return;
+  const actor=employeeSessionValidated&&employeeAccessProfile?.name ? employeeAccessProfile.name : "Điều chỉnh kho";
+  const key=JSON.stringify([actor,r[13]||"Q2",normalizeProductCode(r[1])]);
+  if(adjustmentBusy.has(key))return;
+  const pending=readAdjustmentPending();
+  let operation=pending[key],wasPending=!!operation;
+  if(operation){
+    if(!confirm("Lần điều chỉnh trước chưa được xác nhận. Kiểm tra lại bằng cùng mã giao dịch?"))return;
+  }else{
+    const reason=prompt("Lý do điều chỉnh tồn kho:","Nhập thêm hàng");
+    if(reason===null)return;
+    const actualDelta=Math.max(0,Number(r[5])+Number(delta))-Number(r[5]);
+    if(!actualDelta)return;
+    operation={delta:actualDelta,tx:{id:newTransactionId(),ma:r[1],ten:r[2],sh:r[0],nv:actor,
+      kind:"ADJUST",qty:-actualDelta,gia:0,ghi:"[ĐIỀU CHỈNH] "+(reason.trim()||"Không ghi lý do"),
+      img:"",time:formatTxTime(new Date()),branch:r[13]||"Q2"}};
+    pending[key]=operation;writeAdjustmentPending(pending);
+  }
+  adjustmentBusy.add(key);
   try{
-    const result = await commitInventoryTransaction("ADJUST",r,tx,{delta:actualDelta});
-    DATA[idx][5] = Number(result.stock);
-    DATA[idx][6] = getStockStatusValue(DATA[idx][5],DATA[idx][12]);
-    TX_DATA.unshift(tx);
-    cacheAtomicInventoryState();
-    render();
-    showToast(`✅ ${actualDelta > 0 ? "+" : ""}${actualDelta} tồn kho: ${r[2]}`);
-  }catch(e){ setSyncBadge("error",String(e)); showToast("⚠️ Không điều chỉnh tồn: "+String(e),5000); }
+    const result=await commitInventoryTransaction("ADJUST",r,operation.tx,{delta:operation.delta});
+    const index=DATA.findIndex(row=>normalizeProductCode(row[1])===normalizeProductCode(r[1])&&String(row[13]||"Q2")===String(r[13]||"Q2"));
+    if(index>=0){DATA[index][5]=Number(result.stock);DATA[index][6]=getStockStatusValue(DATA[index][5],DATA[index][12]);}
+    if(!TX_DATA.some(t=>String(t.id)===String(operation.tx.id)))TX_DATA.unshift(operation.tx);
+    forgetAdjustment(key,operation.tx.id);
+    cacheAtomicInventoryState();render();
+    showToast("✅ Đã xác nhận điều chỉnh tồn: "+r[2]);
+  }catch(error){
+    if(!wasPending&&!isRetryableSyncError(error))forgetAdjustment(key,operation.tx.id);
+    setSyncBadge("error",String(error));
+    showToast("⚠️ Chưa xác nhận điều chỉnh: "+String(error),6000);
+  }finally{adjustmentBusy.delete(key);}
 }
 
 async function deleteItem(idx){
@@ -20309,8 +20350,8 @@ async function saveItem(){
   }
   const oldRow = savingExisting && idxNum >= 0 ? DATA[idxNum] : null;
   const editIndex=document.getElementById("editIdx");
-	  const oldCode = idxNum >= 0 ? String(editIndex.dataset.originalCode || oldRow?.[1] || "") : "";
-	  const oldBranch = idxNum >= 0 ? String(editIndex.dataset.originalBranch || oldRow?.[13] || "Q2") : String(document.getElementById("fBranch").value || "Q2");
+	  const oldCode = !isCreating && idxNum >= 0 ? String(editIndex.dataset.originalCode || oldRow?.[1] || "") : "";
+	  const oldBranch = !isCreating && idxNum >= 0 ? String(editIndex.dataset.originalBranch || oldRow?.[13] || "Q2") : String(document.getElementById("fBranch").value || "Q2");
 	  const newBranch=String(document.getElementById("fBranch").value||"Q2");
 	  if(savingExisting&&oldBranch!==newBranch&&!confirm(`Chuyển TOÀN BỘ sản phẩm "${oldCode}" từ ${oldBranch} sang ${newBranch}?\n\nHệ thống sẽ chuyển cả tồn kho, serial, liên kết và lịch sử giao dịch của sản phẩm này. Nếu chỉ chuyển một phần số lượng, hãy dùng chức năng Chuyển kho.`)) return;
 	  const relatedTargets=parseRelatedTargets(document.getElementById("fRelatedCodes").value,newBranch)
@@ -22131,6 +22172,7 @@ async function restoreTrashItem(id){
   }catch(e){ showToast("⚠️ Không khôi phục được: "+String(e),4500); }
 }
 function closeOverlay(id){
+  if(id==="adminOverlay")openRemindersAfterAdminLogin=false;
   if(id==="customerOverlay"){ closeCustomerPanel(); return; }
   if(id==="partnerOverlay"){ closePartnerPanel(); return; }
   if(id==="partnerJobOverlay"){ closePartnerJobs(); return; }
@@ -22712,6 +22754,8 @@ document.addEventListener("pointerdown", function(e){
 document.addEventListener("click", function(e){ if(!e.target.closest(".search-box")) closeSearchSuggestions(); });
 document.getElementById("adminPass").addEventListener("keydown", function(e){ if(e.key==="Enter") submitAdminPass(); });
 document.querySelector(".title").addEventListener("click", handleOwnerTap);
+document.addEventListener("pointerdown",event=>{if(!event.target.closest(".title-text,.title-logo-slot"))resetOwnerTaps();},true);
+document.addEventListener("visibilitychange",resetOwnerTaps);
 function installAdminWindowTraffic(){
   const selectors=[
     "#editOverlay .modal","#groupOrderOverlay .modal","#quickOrderOverlay .modal",
@@ -24067,6 +24111,11 @@ window.addEventListener("scroll",()=>{hideEdgeActionTooltip();hideReminderHoverP
 window.addEventListener("resize",()=>{hideEdgeActionTooltip();hideReminderHoverPreview();});
 let pendingEdgeTool="",edgeToolAutoUnlockTimer=0;
 function requestEdgeToolAccess(tool){
+  if(tool==="reminder"){
+    hideReminderHoverPreview();
+    if(!isReminderAdmin()){openRemindersAfterAdminLogin=true;showToast("Đăng nhập Admin để quản lý ghi chú.",4000);onAdminBtnClick();return;}
+    openReminderPanel();return;
+  }
   const names={quote:"TẠO BÁO GIÁ",receipt:"TẠO PHIẾU NHẬN",reminder:"TẠO GHI CHÚ NHẮC HẸN"};
   if(!names[tool])return;
   pendingEdgeTool=tool;hideEdgeActionTooltip();if(tool==="reminder")hideReminderHoverPreview();
@@ -24120,16 +24169,38 @@ function setQuickQuotePaperSize(value){quickQuotePaperSize=value==="A5"?"A5":"A4
 function setQuickQuotePaperOrientation(value){quickQuotePaperOrientation=value==="portrait"?"portrait":"landscape";try{localStorage.setItem("kho_quick_quote_paper_orientation_v1",quickQuotePaperOrientation);}catch(_){}const select=document.getElementById("quickQuotePaperOrientation");if(select)select.value=quickQuotePaperOrientation;applyQuickQuotePaperSizeClass();requestAnimationFrame(()=>{updateQuickQuoteFit();syncPreviewScroll("quote");});}function quickQuoteToday(){const p=receiptVietnamParts();return `${p.year}-${p.month}-${p.day}`;}
 function defaultQuickQuoteData(){return {title:"",date:quickQuoteToday(),invoiceCustomer:"",invoicePhone:"",invoiceCompany:"",invoiceAddress:"",invoiceTaxCode:"",invoiceContactNote:"MỌI THẮC MẮC VỀ VIỆC XUẤT HÓA ĐƠN GTGT VUI LÒNG LIÊN HỆ KẾ TOÁN ( MS. THÚY: 0948 300 735 )",thankYouNote:"Rất hân hạnh được đồng hành và phục vụ Quý Khách",customer:"",phone:"",items:[{name:"",unit:"Cái",unitManual:false,qty:1,price:"",image:"",imageScale:100,imageX:0,imageY:0}]};}
 function readQuickQuoteFields(){const data={};document.querySelectorAll("[data-quick-quote]").forEach(input=>data[input.dataset.quickQuote]=input.value||"");data.items=quickQuoteItems.map(item=>({...item}));return data;}
-function saveQuickQuoteDraft(){try{const data=readQuickQuoteFields();data.items=data.items.map(item=>({...item,image:String(item.image||"").startsWith("data:")?"":item.image,imageName:""}));localStorage.setItem(QUICK_QUOTE_DRAFT_KEY,JSON.stringify(data));}catch(_error){}}
-function fillQuickQuoteFields(data){document.querySelectorAll("[data-quick-quote]").forEach(input=>{const key=input.dataset.quickQuote;input.value=String(data?.[key]??"");});quickQuoteItems=Array.isArray(data?.items)&&data.items.length?data.items.map(item=>({name:String(item.name||""),unit:String(item.unit||"Cái"),unitManual:Boolean(item.unitManual),qty:Math.max(1,Number(item.qty)||1),price:formatReceiptMoney(item.price),image:String(item.image||""),imageScale:Math.max(50,Math.min(200,Number(item.imageScale)||100)),imageX:Math.max(-50,Math.min(50,Number(item.imageX)||0)),imageY:Math.max(-50,Math.min(50,Number(item.imageY)||0))})):defaultQuickQuoteData().items;renderQuickQuoteItemEditors();updateQuickQuotePreview(false);}
+let quickQuoteDraftStorageWarning=false,quickQuoteDraftTimer=0;
+function saveQuickQuoteDraft(){
+  clearTimeout(quickQuoteDraftTimer);quickQuoteDraftTimer=0;
+  if(quickQuoteItems.some(item=>String(item.image||"").startsWith("data:"))){
+    quickQuoteDraftTimer=setTimeout(flushQuickQuoteDraft,450);return;
+  }
+  flushQuickQuoteDraft();
+}
+function flushQuickQuoteDraft(){
+  clearTimeout(quickQuoteDraftTimer);quickQuoteDraftTimer=0;
+  const data=readQuickQuoteFields();
+  try{
+    localStorage.setItem(QUICK_QUOTE_DRAFT_KEY,JSON.stringify(data));
+    quickQuoteDraftStorageWarning=false;
+  }catch(_error){
+    const fallback={...data,items:data.items.map(item=>String(item.image||"").startsWith("data:")?{...item,image:"",imageName:""}:item)};
+    try{localStorage.setItem(QUICK_QUOTE_DRAFT_KEY,JSON.stringify(fallback));}catch(_ignored){}
+    if(!quickQuoteDraftStorageWarning){
+      quickQuoteDraftStorageWarning=true;showToast("Bộ nhớ trình duyệt không đủ hoặc bị chặn. Ảnh sản phẩm có thể không được giữ khi tải lại trang. Hãy xuất trước khi đóng.",7500);
+    }
+  }
+}
+function fillQuickQuoteFields(data){document.querySelectorAll("[data-quick-quote]").forEach(input=>{const key=input.dataset.quickQuote;input.value=String(data?.[key]??"");});quickQuoteItems=Array.isArray(data?.items)&&data.items.length?data.items.map(item=>({name:String(item.name||""),unit:String(item.unit||"Cái"),unitManual:Boolean(item.unitManual),qty:Math.max(1,Number(item.qty)||1),price:formatReceiptMoney(item.price),image:String(item.image||""),imageName:String(item.imageName||""),imageScale:Math.max(50,Math.min(200,Number(item.imageScale)||100)),imageX:Math.max(-50,Math.min(50,Number(item.imageX)||0)),imageY:Math.max(-50,Math.min(50,Number(item.imageY)||0))})):defaultQuickQuoteData().items;renderQuickQuoteItemEditors();updateQuickQuotePreview(false);}
 function toggleQuickQuoteInvoiceEditing(enabled){
   document.querySelectorAll("[data-invoice-editable]").forEach(field=>{field.disabled=!enabled;});
   const state=document.getElementById("quickQuoteInvoiceEditState");if(state)state.textContent=enabled?"ON":"OFF";
   if(enabled)document.querySelector("[data-invoice-editable]")?.focus();
 }
+window.addEventListener("beforeunload",()=>{if(quickQuoteDraftTimer)flushQuickQuoteDraft();});
 function initQuickQuote(){if(quickQuoteLoaded)return;quickQuoteLoaded=true;loadQuickQuoteDisplaySettings();let data=defaultQuickQuoteData();try{const saved=JSON.parse(localStorage.getItem(QUICK_QUOTE_DRAFT_KEY)||"null");if(saved&&typeof saved==="object")data={...data,...saved};}catch(_error){}if(String(data.title||"").trim().toUpperCase()==="BÁO GIÁ")data.title="";fillQuickQuoteFields(data);const editor=document.getElementById("quickQuoteEditor");editor?.addEventListener("input",event=>{const key=event.target?.dataset?.quickQuote;if(key==="phone"||key==="invoicePhone")event.target.value=formatReceiptPhone(event.target.value);updateQuickQuotePreview(true);});editor?.addEventListener("change",()=>updateQuickQuotePreview(true));}
 function openQuickQuotePanel(){initQuickQuote();const overlay=document.getElementById("quickQuoteOverlay");if(!overlay)return;const editToggle=document.getElementById("quickQuoteInvoiceEditToggle");if(editToggle)editToggle.checked=false;toggleQuickQuoteInvoiceEditing(false);overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.classList.add("private-panel-open");updateQuickQuotePreview(false);setTimeout(()=>{document.querySelector('[data-quick-quote="title"]')?.focus();syncPreviewScroll("quote");},80);}
-function closeQuickQuotePanel(){const overlay=document.getElementById("quickQuoteOverlay");overlay?.classList.remove("open");overlay?.setAttribute("aria-hidden","true");if(!document.querySelector(".overlay.open,.qr-showcase-overlay:not([hidden]),.reminder-overlay.open,.receipt-overlay.open,.quick-quote-overlay.open"))document.body.classList.remove("private-panel-open");}
+function closeQuickQuotePanel(){flushQuickQuoteDraft();const overlay=document.getElementById("quickQuoteOverlay");overlay?.classList.remove("open");overlay?.setAttribute("aria-hidden","true");if(!document.querySelector(".overlay.open,.qr-showcase-overlay:not([hidden]),.reminder-overlay.open,.receipt-overlay.open,.quick-quote-overlay.open"))document.body.classList.remove("private-panel-open");}
 function inferQuickQuoteUnit(name){
   const text=removeAccents(String(name||"")).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
   if(!text)return "Cái";
@@ -24182,8 +24253,14 @@ async function handleQuickQuoteImage(index,input){
   if(!/^image\/(?:png|jpeg|webp)$/i.test(file.type)){showToast("⚠️ Chỉ hỗ trợ ảnh PNG, JPG hoặc WEBP",3600);input.value="";return;}
   if(file.size>10*1024*1024){showToast("⚠️ Ảnh vượt quá 10 MB",3600);input.value="";return;}
   input.disabled=true;showToast("Đang căn chỉnh ảnh đúng tỷ lệ…",1800);
-  try{item.image=await normalizeQuickQuoteImage(file);item.imageName=file.name;renderQuickQuoteItemEditors();updateQuickQuotePreview(false);showToast("✅ Đã thêm Hình Ảnh đúng tỷ lệ",2600);}
-  catch(error){console.error("Không chuẩn hóa được ảnh báo giá:",error);showToast(`⚠️ ${error?.message||"Không đọc được ảnh đã chọn"}`,3600);input.disabled=false;input.value="";}
+  const job=normalizeQuickQuoteImage(file);quickQuoteImageJobs.add(job);
+  try{
+    const image=await job;
+    if(!quickQuoteItems.includes(item))return;
+    item.image=image;item.imageName=file.name;renderQuickQuoteItemEditors();updateQuickQuotePreview(true);
+    showToast("✅ Đã thêm ảnh sản phẩm",2600);
+  }catch(error){console.error("Không chuẩn hóa được ảnh báo giá:",error);showToast("⚠️ "+(error?.message||"Không đọc được ảnh đã chọn"),3600);}
+  finally{quickQuoteImageJobs.delete(job);input.disabled=false;input.value="";}
 }
 function addQuickQuoteItem(){quickQuoteItems.push({name:"",unit:"Cái",unitManual:false,qty:1,price:"",image:"",imageScale:100,imageX:0,imageY:0});renderQuickQuoteItemEditors();updateQuickQuotePreview(true);requestAnimationFrame(()=>document.querySelector(".quick-quote-item-editor:last-child [data-quote-name]")?.focus());}
 function removeQuickQuoteItem(index){if(quickQuoteItems.length===1){quickQuoteItems[0]={name:"",unit:"Cái",unitManual:false,qty:1,price:"",image:""};}else quickQuoteItems.splice(index,1);renderQuickQuoteItemEditors();updateQuickQuotePreview(true);}
@@ -24208,9 +24285,200 @@ function updateQuickQuotePreview(save=true){
 }
 function updateQuickQuoteFit(){const paper=document.getElementById("quickQuotePaper");if(!paper)return {overflow:false,height:0,maxHeight:0};const landscape=quickQuotePaperOrientation==="landscape",maxHeight=Math.ceil((paper.offsetWidth||920)*(landscape?210/297:297/210));const height=Math.ceil(paper.scrollHeight);paper.classList.remove("quick-quote-overflow");return {overflow:height>maxHeight+3,height,maxHeight};}
 function resetQuickQuote(){if(!confirm("Làm mới toàn bộ nội dung báo giá đang nhập?"))return;try{localStorage.removeItem(QUICK_QUOTE_DRAFT_KEY);}catch(_error){}fillQuickQuoteFields(defaultQuickQuoteData());saveQuickQuoteDraft();}
-async function makeQuickQuoteImage(){updateQuickQuotePreview(true);await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));updateQuickQuoteFit();return capturePreviewAtOriginalZoom(document.getElementById("quickQuotePaper"),{scale:5,maxScale:5,highResolution:true,foreignObjectRendering:false});}
-async function captureQuickQuote(button){const old=button?.textContent||"CHỤP BÁO GIÁ";try{if(button){button.disabled=true;button.textContent="ĐANG CHỤP…";}const imageUrl=await makeQuickQuoteImage();const stamp=quickInventoryFileStamp();openImageViewer(imageUrl,`Bao-gia-${stamp}`);showImageSaveButton();showToast("✅ Đã chụp báo giá — kiểm tra rồi lưu ảnh",4200);}catch(error){showToast(`⚠️ ${error?.message||error}`,5200);}finally{if(button){button.disabled=false;button.textContent=old;}}}
-async function exportQuickQuotePdf(button){const old=button?.textContent||"XUẤT PDF",name=`Bao-gia-${quickInventoryFileStamp()}.pdf`;let fileHandle=null;try{if(typeof window.pdfMake==="undefined")throw new Error("Chưa tải được công cụ PDF");if(typeof window.showSaveFilePicker==="function"){try{fileHandle=await window.showSaveFilePicker({suggestedName:name,types:[{description:"Tệp PDF",accept:{"application/pdf":[".pdf"]}}]});}catch(error){if(error?.name==="AbortError")return;throw error;}}if(button){button.disabled=true;button.textContent="ĐANG TẠO…";}const imageUrl=await makeQuickQuoteImage();const landscape=quickQuotePaperOrientation==="landscape",pageWidth=quickQuotePaperSize==="A4"?(landscape?841.89:595.28):(landscape?595.28:419.53),pageHeight=quickQuotePaperSize==="A4"?(landscape?595.28:841.89):(landscape?419.53:595.28);const pdf=window.pdfMake.createPdf({pageSize:quickQuotePaperSize,pageOrientation:quickQuotePaperOrientation,pageMargins:[0,0,0,0],content:[{image:imageUrl,fit:[pageWidth,pageHeight],alignment:"center"}],compress:false});if(fileHandle){const blob=await new Promise((resolve,reject)=>pdf.getBlob(blob=>blob?resolve(blob):reject(new Error("Không tạo được dữ liệu PDF"))));const writable=await fileHandle.createWritable();await writable.write(blob);await writable.close();}else pdf.download(name);showToast("✅ Đã xuất PDF báo giá",3800);}catch(error){showToast(`⚠️ ${error?.message||error}`,5200);}finally{if(button){button.disabled=false;button.textContent=old;}}}
+// Helpers for quote and receipt capture. Other screenshot workflows keep their defaults.
+let documentCaptureBusy=false;
+const documentCaptureFrames=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+function documentCaptureTimeout(promise,ms,message){
+  let timer;
+  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})]).finally(()=>clearTimeout(timer));
+}
+function documentImageDataUrl(blob){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result||""));
+    reader.onerror=()=>reject(new Error("Không đọc được dữ liệu ảnh"));
+    reader.readAsDataURL(blob);
+  });
+}
+async function prepareDocumentImages(paper){
+  if(paper.querySelector(".quote-image-empty") && [...paper.querySelectorAll(".quote-image-empty")].some(node=>node.textContent.includes("Không tải được ảnh") && node.getClientRects().length)){
+    throw new Error("Có ảnh sản phẩm không tải được. Hãy chọn lại ảnh rồi thử chụp.");
+  }
+  const images=[...paper.querySelectorAll("img")].filter(img=>img.getClientRects().length && getComputedStyle(img).visibility!=="hidden");
+  const embedded=new Map(),jobs=new Map();
+  const load=async src=>{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(src,{mode:"cors",cache:"force-cache",signal:controller.signal});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const blob=await response.blob();
+      if(!blob.size)throw new Error("Ảnh trống");
+      const data=await documentImageDataUrl(blob);
+      await documentCaptureTimeout(new Promise((resolve,reject)=>{
+        const decoded=new Image();
+        decoded.onload=resolve;
+        decoded.onerror=()=>reject(new Error("Dữ liệu không phải ảnh hợp lệ"));
+        decoded.src=data;
+      }),12000,"Ảnh chưa tải xong.");
+      return data;
+    }finally{clearTimeout(timer);}
+  };
+  // Limit simultaneous requests on phones and avoid downloading duplicate images.
+  const sources=[];
+  for(const img of images){
+    const src=String(img.currentSrc||img.src||"");
+    if(!src)throw new Error("Có ảnh chưa được tải. Hãy chọn lại ảnh.");
+    if(src.startsWith("data:")){
+      if(!img.complete || !img.naturalWidth){
+        await documentCaptureTimeout(img.decode(),12000,"Ảnh chưa tải xong. Hãy thử lại.");
+      }
+      continue;
+    }
+    if(!jobs.has(src)){jobs.set(src,[]);sources.push(src);}
+    jobs.get(src).push(String(img.src||src));
+  }
+  let next=0;
+  const worker=async()=>{
+    while(next<sources.length){
+      const src=sources[next++];
+      let data;
+      try{data=await load(src);}catch(_error){
+        throw new Error("Không tải được ảnh hoặc logo để xuất. Kiểm tra kết nối và quyền chia sẻ ảnh rồi thử lại.");
+      }
+      embedded.set(src,data);
+      for(const alias of jobs.get(src))embedded.set(alias,data);
+    }
+  };
+  // Wait for every worker to stop before releasing the capture lock.
+  const results=await Promise.allSettled(Array.from({length:Math.min(4,sources.length)},worker));
+  const failure=results.find(result=>result.status==="rejected");
+  if(failure)throw failure.reason;
+  return embedded;
+}
+async function captureDocumentPaper(paper,options={}){
+  if(!paper)throw new Error("Không tìm thấy bản xem trước");
+  if(documentCaptureBusy)throw new Error("Đang chụp một tài liệu khác. Vui lòng đợi.");
+  documentCaptureBusy=true;
+  const overlay=paper.closest(".quick-quote-overlay,.receipt-overlay");
+  const previousInert=overlay?.inert,previousZoom=paper.style.zoom;
+  try{
+    if(overlay)overlay.inert=true;
+    paper.style.zoom="1";
+    await documentCaptureFrames();
+    if(document.fonts?.ready)await documentCaptureTimeout(document.fonts.ready,10000,"Phông chữ chưa tải xong. Vui lòng thử lại.");
+    const embeddedImages=await prepareDocumentImages(paper);
+    if(paper.id==="receiptPaper"){
+      const barcode=paper.querySelector("#receiptBarcode");
+      if(barcode && barcode.getClientRects().length && !barcode.querySelector("rect,path,polygon")){
+        throw new Error("Mã vạch chưa tạo được. Kiểm tra mạng và tải lại trang trước khi chụp bill.");
+      }
+    }
+    const mobile=isMobileExportDevice();
+    return await captureGroupDetailElementExact(paper,{
+      ...options,documentCapture:true,embeddedImages,
+      maxPixels:mobile?16000000:32000000,maxDimension:mobile?8192:12000,
+      scale:mobile?2.5:4,maxScale:4,highResolution:true,foreignObjectRendering:false
+    });
+  }finally{
+    paper.style.zoom=previousZoom;
+    if(overlay)overlay.inert=previousInert;
+    documentCaptureBusy=false;
+    requestAnimationFrame(()=>{syncPreviewScroll("quote");syncPreviewScroll("receipt");});
+  }
+}
+function documentPageSize(size,orientation){
+  const landscape=orientation==="landscape";
+  return size==="A4"
+    ? (landscape?[841.89,595.28]:[595.28,841.89])
+    : (landscape?[595.28,419.53]:[419.53,595.28]);
+}
+async function quotePdfPages(imageUrl,pageWidth,pageHeight,paper){
+  const image=await documentCaptureTimeout(new Promise((resolve,reject)=>{
+    const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Không đọc được ảnh báo giá"));img.src=imageUrl;
+  }),15000,"Đọc ảnh báo giá quá lâu. Vui lòng thử lại.");
+  const width=image.naturalWidth,height=image.naturalHeight;
+  if(!width||!height)throw new Error("Ảnh báo giá không hợp lệ");
+  const pagePixels=Math.max(1,Math.floor(width*pageHeight/pageWidth));
+  if(height<=pagePixels+2)return [{image:imageUrl,fit:[pageWidth,pageHeight],alignment:"center"}];
+  // Prefer boundaries between rows and sections, so text is rarely split across pages.
+  const rect=paper.getBoundingClientRect();
+  const boundaries=[...paper.querySelectorAll("tr,.quick-quote-financials,.quick-quote-footer-notes")]
+    .map(node=>Math.round((node.getBoundingClientRect().bottom-rect.top)/Math.max(1,rect.width)*width))
+    .filter(y=>y>0&&y<height).sort((a,b)=>a-b);
+  const pages=[];
+  for(let start=0;start<height;){
+    const target=Math.min(height,start+pagePixels);
+    let end=target;
+    if(target<height){
+      const candidates=boundaries.filter(y=>y>=start+pagePixels*.55&&y<=target);
+      if(candidates.length)end=candidates[candidates.length-1];
+    }
+    const canvas=document.createElement("canvas");
+    canvas.width=width;canvas.height=end-start;
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw new Error("Thiết bị không hỗ trợ tạo trang PDF");
+    ctx.drawImage(image,0,start,width,end-start,0,0,width,end-start);
+    const page={image:canvas.toDataURL("image/png"),width:pageWidth};
+    if(pages.length)page.pageBreak="before";
+    pages.push(page);
+    canvas.width=canvas.height=0;
+    start=end;
+  }
+  return pages;
+}
+let quickQuoteImageJobs=new Set();
+async function makeQuickQuoteImage(){
+  if(quickQuoteImageJobs.size){
+    const results=await Promise.allSettled([...quickQuoteImageJobs]);
+    if(results.some(result=>result.status==="rejected"))throw new Error("Có ảnh chưa xử lý được. Hãy chọn lại ảnh trước khi chụp.");
+  }
+  updateQuickQuotePreview(true);
+  await documentCaptureFrames();
+  updateQuickQuoteFit();
+  return captureDocumentPaper(document.getElementById("quickQuotePaper"));
+}
+async function captureQuickQuote(button){
+  const old=button?.textContent||"CHỤP BÁO GIÁ";
+  try{
+    if(button){button.disabled=true;button.textContent="ĐANG CHỤP…";}
+    const imageUrl=await makeQuickQuoteImage();
+    openImageViewer(imageUrl,"Bao-gia-"+quickInventoryFileStamp());
+    showImageSaveButton();showToast("✅ Đã chụp báo giá — kiểm tra rồi lưu ảnh",4200);
+  }catch(error){console.error("Không chụp được báo giá:",error);showToast("⚠️ "+(error?.message||error),6000);}
+  finally{if(button){button.disabled=false;button.textContent=old;}}
+}
+async function chooseDocumentPdfHandle(name){
+  if(typeof window.showSaveFilePicker!=="function")return null;
+  try{return await window.showSaveFilePicker({suggestedName:name,types:[{description:"Tệp PDF",accept:{"application/pdf":[".pdf"]}}]});}
+  catch(error){
+    if(error?.name==="AbortError")return false;
+    if(error?.name==="SecurityError"||error?.name==="NotAllowedError")return null;
+    throw error;
+  }
+}
+async function saveDocumentPdf(pdf,handle,name){
+  if(!handle){pdf.download(name);return;}
+  const blob=await new Promise((resolve,reject)=>pdf.getBlob(blob=>blob?resolve(blob):reject(new Error("Không dựng được tệp PDF"))));
+  const writable=await handle.createWritable();
+  try{await writable.write(blob);await writable.close();}
+  catch(error){try{await writable.abort();}catch(_ignored){}throw error;}
+}
+async function exportQuickQuotePdf(button){
+  const old=button?.textContent||"XUẤT PDF",name="Bao-gia-"+quickInventoryFileStamp()+".pdf";
+  try{
+    if(typeof window.pdfMake==="undefined")throw new Error("Chưa tải được công cụ PDF");
+    const handle=await chooseDocumentPdfHandle(name);if(handle===false)return;
+    if(button){button.disabled=true;button.textContent="ĐANG TẠO…";}
+    const imageUrl=await makeQuickQuoteImage();
+    const [pageWidth,pageHeight]=documentPageSize(quickQuotePaperSize,quickQuotePaperOrientation);
+    const content=await quotePdfPages(imageUrl,pageWidth,pageHeight,document.getElementById("quickQuotePaper"));
+    const pdf=window.pdfMake.createPdf({pageSize:quickQuotePaperSize,pageOrientation:quickQuotePaperOrientation,pageMargins:[0,0,0,0],content});
+    await saveDocumentPdf(pdf,handle,name);
+    showToast("✅ Đã xuất PDF báo giá",3800);
+  }catch(error){console.error("Không xuất được PDF báo giá:",error);showToast("⚠️ "+(error?.message||error),6000);}
+  finally{if(button){button.disabled=false;button.textContent=old;}}
+}
+
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.getElementById("quickQuoteOverlay")?.classList.contains("open")){event.preventDefault();closeQuickQuotePanel();}},true);
 
 const RECEIPT_DRAFT_KEY="kho_cntt_receipt_draft_v1";
@@ -24300,34 +24568,31 @@ async function downloadReceiptPdf(button){
   loadReceiptDisplaySettings();
   const paper=document.getElementById("receiptPaper");if(!paper)return;
   const oldHtml=button?.innerHTML||"";
-  try{
-    if(typeof window.pdfMake==="undefined")throw new Error("Chưa tải được công cụ PDF; hãy kiểm tra mạng và tải lại trang");
-    const number=readReceiptForm().number||"phieu-nhan-may";
-    const safeName=removeAccents(number).replace(/[^a-z0-9_-]+/gi,"-").replace(/^-+|-+$/g,"")||"phieu-nhan-may";
-    let saveHandle=null;
-    if(typeof window.showSaveFilePicker==="function"){
-      try{saveHandle=await window.showSaveFilePicker({suggestedName:`${safeName}.pdf`,types:[{description:"Tệp PDF",accept:{"application/pdf":[".pdf"]}}]});}
-      catch(error){if(error?.name==="AbortError")return;throw error;}
-    }
-    if(button){button.disabled=true;button.innerHTML='<span class="receipt-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span>ĐANG TẠO…</span>';}
-    updateReceiptPreview(true);
-    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const checkFit=()=>{
     const fit=updateReceiptA5FitState();
-    if(fit.overflow){document.querySelector(".receipt-preview-wrap")?.scrollIntoView({behavior:"smooth",block:"start"});showToast(`⚠️ Bill đang vượt khổ ${receiptPaperSize} (${fit.height}px/${fit.maxHeight}px). Hãy rút gọn nội dung trước khi tải PDF.`,6500);return;}
-    showToast(`Đang tạo file PDF ${receiptPaperSize}…`,2200);
-    const imageUrl=await capturePreviewAtOriginalZoom(paper,{scale:3});
-    const landscape=receiptPaperOrientation==="landscape",pageWidth=receiptPaperSize==="A4"?(landscape?841.89:595.28):(landscape?595.28:419.53),pageHeight=receiptPaperSize==="A4"?(landscape?595.28:841.89):(landscape?419.53:595.28);
-    const documentDefinition={pageSize:receiptPaperSize,pageOrientation:receiptPaperOrientation,pageMargins:[0,0,0,0],content:[{image:imageUrl,width:pageWidth,height:pageHeight}]};
-    const pdf=window.pdfMake.createPdf(documentDefinition);
-    if(saveHandle){
-      const blob=await new Promise((resolve,reject)=>pdf.getBlob(blob=>blob?resolve(blob):reject(new Error("Không dựng được tệp PDF"))));
-      const writable=await saveHandle.createWritable();await writable.write(blob);await writable.close();
-      showToast("✅ Đã lưu file PDF vào vị trí đã chọn",4200);
-    }else{
-      pdf.download(`${safeName}.pdf`);
-      showToast("✅ Đã tạo file PDF — kiểm tra thư mục Tải xuống",4200);
-    }
-  }catch(error){console.error("Không tạo được PDF bill:",error);showToast(`⚠️ Không tạo được PDF: ${error?.message||error}`,5200);}
+    if(!fit.overflow)return true;
+    document.querySelector(".receipt-preview-wrap")?.scrollIntoView({behavior:"smooth",block:"start"});
+    showToast("⚠️ Bill vượt khổ "+receiptPaperSize+". Hãy rút gọn nội dung hoặc chọn khổ giấy lớn hơn.",6500);
+    return false;
+  };
+  try{
+    if(typeof window.pdfMake==="undefined")throw new Error("Chưa tải được công cụ PDF. Kiểm tra mạng và tải lại trang.");
+    updateReceiptPreview(true);
+    if(!checkFit())return;
+    const number=readReceiptForm().number||"phieu-nhan-may";
+    const name=(removeAccents(number).replace(/[^a-z0-9_-]+/gi,"-").replace(/^-+|-+$/g,"")||"phieu-nhan-may")+".pdf";
+    const handle=await chooseDocumentPdfHandle(name);if(handle===false)return;
+    if(button){button.disabled=true;const label=button.querySelector("span:last-child");if(label)label.textContent="ĐANG TẠO…";}
+    updateReceiptPreview(true);
+    await documentCaptureFrames();
+    if(!checkFit())return;
+    const imageUrl=await captureDocumentPaper(paper);
+    const [pageWidth,pageHeight]=documentPageSize(receiptPaperSize,receiptPaperOrientation);
+    const pdf=window.pdfMake.createPdf({pageSize:receiptPaperSize,pageOrientation:receiptPaperOrientation,pageMargins:[0,0,0,0],
+      content:[{image:imageUrl,fit:[pageWidth,pageHeight],alignment:"center"}]});
+    await saveDocumentPdf(pdf,handle,name);
+    showToast("✅ Đã xuất PDF bill",4200);
+  }catch(error){console.error("Không tạo được PDF bill:",error);showToast("⚠️ Không tạo được PDF: "+(error?.message||error),6000);}
   finally{if(button){button.disabled=false;button.innerHTML=oldHtml;}}
 }
 function updateReceiptPreview(save=true){
@@ -24433,7 +24698,7 @@ async function captureReceiptImage(button){
     }
     showToast(`Bắt đầu chụp phiếu nhận máy chuẩn ${receiptPaperSize} ${receiptPaperOrientation==="landscape"?"ngang":"dọc"}`,2200);
     // Bill giữ nguyên tỷ lệ A5 ngang; 3x chỉ tăng số pixel để chữ, mã vạch và đường kẻ sắc nét hơn.
-    const imageUrl=await capturePreviewAtOriginalZoom(paper,{scale:3});
+    const imageUrl=await captureDocumentPaper(paper);
     const number=readReceiptForm().number||"phieu-nhan-may";
     const safeName=removeAccents(number).replace(/[^a-z0-9_-]+/gi,"-").replace(/^-+|-+$/g,"")||"phieu-nhan-may";
     openImageViewer(imageUrl,safeName);showImageSaveButton();showToast("✅ Đã chụp bill — kiểm tra rồi bấm Lưu ảnh",4200);
@@ -24443,8 +24708,8 @@ async function captureReceiptImage(button){
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.getElementById("receiptOverlay")?.classList.contains("open")){event.preventDefault();closeReceiptPanel();}},true);
 initReceiptDraft();
 
-let REMINDER_DATA=[],reminderLoadPromise=null,reminderDataLoaded=false;
-let reminderFilter="ACTIVE";
+let REMINDER_DATA=[],reminderLoadPromise=null,reminderDataLoaded=false,reminderLoadGeneration=0;
+let reminderFilter="ALL";
 const REMINDER_ALERTED=new Set();
 let reminderClock=0;
 function reminderDateValue(value){const time=new Date(String(value||"")).getTime();return Number.isFinite(time)?time:Infinity;}
@@ -24476,7 +24741,7 @@ function renderReminderHoverPreview(){
   positionReminderHoverPreview(reminderHoverAnchor);
 }
 function showReminderHoverPreview(anchor){
-  if(!document.body.classList.contains("home-landing-mode"))return;
+  if(!isReminderAdmin()||!document.body.classList.contains("home-landing-mode"))return;
   clearReminderHoverHide();hideEdgeActionTooltip();reminderHoverAnchor=anchor;reminderHoverOpen=true;
   const box=document.getElementById("reminderHoverPreview");if(!box)return;
   if(reminderDataLoaded)renderReminderHoverPreview();else{box.innerHTML='<div class="reminder-hover-head"><b>GHI CHÚ NHẮC HẸN</b><span>Đang tải…</span></div><div class="reminder-hover-empty">Đang lấy lịch nhắc hẹn</div>';positionReminderHoverPreview(anchor);loadReminders(true);}
@@ -24485,18 +24750,22 @@ function clearReminderHoverHide(){if(reminderHoverHideTimer){clearTimeout(remind
 function scheduleHideReminderHoverPreview(){clearReminderHoverHide();reminderHoverHideTimer=setTimeout(hideReminderHoverPreview,260);}
 function hideReminderHoverPreview(){clearReminderHoverHide();reminderHoverOpen=false;const box=document.getElementById("reminderHoverPreview");if(!box)return;box.classList.remove("is-open");box.hidden=true;}
 async function openReminderPanel(){
+  if(!isReminderAdmin())return;
   hideReminderHoverPreview();
   const overlay=document.getElementById("reminderOverlay");overlay?.classList.add("open");overlay?.setAttribute("aria-hidden","false");document.body.classList.add("private-panel-open");
-  await loadReminders();startReminderClock();
+  await loadReminders(false,true);startReminderClock();
 }
 function closeReminderPanel(){document.getElementById("reminderOverlay")?.classList.remove("open");document.getElementById("reminderOverlay")?.setAttribute("aria-hidden","true");closeReminderForm();if(!document.querySelector(".overlay.open,.qr-showcase-overlay:not([hidden]),.receipt-overlay.open"))document.body.classList.remove("private-panel-open");showReminderEntryNotice();}
-async function loadReminders(background=false){
+async function loadReminders(background=false,force=false){
+  if(!isReminderAdmin())return;
   if(reminderLoadPromise){await reminderLoadPromise;if(reminderHoverOpen)renderReminderHoverPreview();if(background)showReminderEntryNotice();return;}
-  if(reminderDataLoaded){if(reminderHoverOpen)renderReminderHoverPreview();if(background)showReminderEntryNotice();return;}
+  if(reminderDataLoaded&&!force){if(reminderHoverOpen)renderReminderHoverPreview();if(background)showReminderEntryNotice();return;}
   const list=document.getElementById("reminderList");if(!background&&list)list.innerHTML='<div class="reminder-loading">Đang tải ghi chú…</div>';
+  const generation=reminderLoadGeneration;
   const task=(async()=>{
     try{
       const result=await privateSheet("private_reminders",{},30000);
+      if(generation!==reminderLoadGeneration||!isReminderAdmin())return;
       REMINDER_DATA=Array.isArray(result.reminders)?result.reminders.map(item=>({...item,status:String(item.status||"ACTIVE").trim().toUpperCase()})):[];reminderDataLoaded=true;window.__hgcReminderDataReady=true;
       renderReminders();updateReminderBadge();
       if(background){if(reminderHoverOpen)renderReminderHoverPreview();}else startReminderClock();showReminderEntryNotice();
@@ -24507,23 +24776,8 @@ async function loadReminders(background=false){
   try{await task;}finally{if(reminderLoadPromise===task)reminderLoadPromise=null;}
 }
 function dismissReminderEntryNotice(){window.__hgcReminderEntryNoticeChecked=true;const box=document.getElementById("reminderEntryNotice");if(!box)return;box.classList.remove("is-open");box.hidden=true;}
-function showReminderEntryNotice(){
-  if(!document.body.classList.contains("home-landing-mode")||document.getElementById("reminderOverlay")?.classList.contains("open")||window.__hgcReminderEntryNoticeChecked)return false;
-  const box=document.getElementById("reminderEntryNotice");if(!box)return false;
-  const localNow=new Date(),dayKey=`${localNow.getFullYear()}-${String(localNow.getMonth()+1).padStart(2,"0")}-${String(localNow.getDate()).padStart(2,"0")}`;try{if(localStorage.getItem("hgc_reminder_entry_notice_date")===dayKey){window.__hgcReminderEntryNoticeChecked=true;return false;}}catch(_){try{if(sessionStorage.getItem("hgc_reminder_entry_notice_date")===dayKey){window.__hgcReminderEntryNoticeChecked=true;return false;}}catch(__){}}const now=localNow.getTime(),todayStart=new Date(localNow);todayStart.setHours(0,0,0,0);const todayEnd=todayStart.getTime()+86400000;
-  const active=REMINDER_DATA.filter(item=>item.status==="ACTIVE"&&Number.isFinite(reminderDateValue(item.remindAt))).sort((a,b)=>reminderDateValue(a.remindAt)-reminderDateValue(b.remindAt));
-  if(!active.length){window.__hgcReminderEntryNoticeChecked=true;return false;}
-  const overdue=active.filter(item=>reminderDateValue(item.remindAt)<=now),today=active.filter(item=>reminderDateValue(item.remindAt)>now&&reminderDateValue(item.remindAt)<todayEnd),upcoming=active.filter(item=>reminderDateValue(item.remindAt)>=todayEnd);
-  const items=active.slice(0,4).map(item=>{const time=reminderDateValue(item.remindAt),state=time<=now?"overdue":time<todayEnd?"today":"upcoming",label=state==="overdue"?"QUÁ HẠN":state==="today"?"HÔM NAY":"SẮP TỚI",parts=reminderDateParts(item.remindAt);return `<article class="reminder-entry-item ${state}"><b>${escapeHtml(item.customerName||"Khách hàng")}${item.phone?` · ${escapeHtml(item.phone)}`:""}</b><p>${escapeHtml(item.content||"Ghi chú nhắc hẹn")}</p><small>${label} · ${escapeHtml(parts.date)} · ${escapeHtml(parts.time)}</small></article>`;}).join("");
-  box.innerHTML=`<div class="reminder-entry-head"><span aria-hidden="true">🗓️</span><div style="flex:1"><b>LỊCH NHẮC HẸN CẦN THEO DÕI</b><small>${active.length} ghi chú còn hoạt động</small></div><button class="reminder-entry-close" type="button" aria-label="Đóng thông báo" onclick="dismissReminderEntryNotice()">×</button></div><div class="reminder-entry-stats"><div class="reminder-entry-stat overdue"><b>${overdue.length}</b>QUÁ HẠN</div><div class="reminder-entry-stat today"><b>${today.length}</b>HÔM NAY</div><div class="reminder-entry-stat upcoming"><b>${upcoming.length}</b>SẮP TỚI</div></div><div class="reminder-entry-list">${items}</div><div class="reminder-entry-footer"><button type="button" onclick="dismissReminderEntryNotice();requestEdgeToolAccess('reminder')">MỞ DANH SÁCH GHI CHÚ</button></div>`;
-  box.hidden=false;requestAnimationFrame(()=>box.classList.add("is-open"));window.__hgcReminderEntryNoticeChecked=true;try{localStorage.setItem("hgc_reminder_entry_notice_date",dayKey);}catch(_){try{sessionStorage.setItem("hgc_reminder_entry_notice_date",dayKey);}catch(__){}}
-  overdue.forEach(item=>REMINDER_ALERTED.add(item.id));return true;
-}
-function scheduleReminderEntryNotice(){
-  const load=()=>loadReminders(true);
-  if(typeof window.requestIdleCallback==="function")window.requestIdleCallback(load,{timeout:4000});else setTimeout(load,1400);
-}
-if(document.readyState==="complete")scheduleReminderEntryNotice();else window.addEventListener("load",scheduleReminderEntryNotice,{once:true});
+// Không tự mở bảng nhắc khi vào trang. Người dùng mở từ nút Ghi chú.
+function showReminderEntryNotice(){return false;}
 function reminderCountdownText(value,now=Date.now()){
   const target=reminderDateValue(value);if(!Number.isFinite(target))return "KHÔNG XÁC ĐỊNH";
   const overdue=target<=now,total=Math.floor(Math.abs(target-now)/1000),days=Math.floor(total/86400),hours=Math.floor(total%86400/3600),minutes=Math.floor(total%3600/60),seconds=total%60;
@@ -24552,23 +24806,22 @@ function renderReminders(){
   if(!list)return;
   const now=Date.now(),adminCanEdit=isReminderAdmin();
   const rows=REMINDER_DATA.filter(item=>{
+    if(reminderFilter==="ALL")return true;
     if(reminderFilter==="DONE")return item.status==="DONE";
     if(reminderFilter==="CANCELLED")return item.status==="CANCELLED";
     if(reminderFilter==="OVERDUE")return item.status==="ACTIVE"&&reminderDateValue(item.remindAt)<=now;
-    return item.status==="ACTIVE"&&reminderDateValue(item.remindAt)>now;
+    return item.status==="ACTIVE";
   });
   list.innerHTML=rows.length?rows.map(item=>{
     const overdue=item.status==="ACTIVE"&&reminderDateValue(item.remindAt)<=now;
     const done=item.status==="DONE",cancelled=item.status==="CANCELLED",active=item.status==="ACTIVE";
     const parts=reminderDateParts(item.remindAt);
-    const check=cancelled
-      ? `<span class="reminder-check" aria-label="Đã hủy">×</span>`
-      : adminCanEdit
-        ? `<button class="reminder-check" type="button" aria-label="${done?"Mở lại":"Đánh dấu hoàn tất"}" onclick="toggleReminderDone('${escapeHtml(item.id)}')">${done?"✓":""}</button>`
+    const check=adminCanEdit
+      ? `<button class="reminder-check" type="button" aria-label="${(done||cancelled)?"Mở lại":"Đánh dấu hoàn tất"}" onclick="toggleReminderDone('${escapeHtml(item.id)}')">${cancelled?"↺":done?"✓":""}</button>`
         : `<span class="reminder-check" aria-hidden="true">${done?"✓":""}</span>`;
-    const editButton=!cancelled?`<button type="button" title="Sửa" aria-label="Sửa ghi chú" onclick="editReminder('${escapeHtml(item.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.3-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.3 16 4 20Z"></path><path d="m14.8 6.5 3 3"></path></svg></button>`:"";
+    const editButton=true?`<button type="button" title="Sửa" aria-label="Sửa ghi chú" onclick="editReminder('${escapeHtml(item.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.3-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.3 16 4 20Z"></path><path d="m14.8 6.5 3 3"></path></svg> Sửa</button>`:"";
     const cancelButton=active?`<button class="reminder-cancel-action" type="button" title="Hủy lịch nhắc" aria-label="Hủy lịch nhắc" onclick="cancelReminder('${escapeHtml(item.id)}')">HỦY</button>`:"";
-    const deleteButton=`<button type="button" title="Xóa" aria-label="Xóa ghi chú" onclick="deleteReminder('${escapeHtml(item.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"></path></svg></button>`;
+    const deleteButton=`<button type="button" title="Xóa" aria-label="Xóa ghi chú" onclick="deleteReminder('${escapeHtml(item.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"></path></svg> Xóa</button>`;
     const actions=adminCanEdit?`<div class="reminder-item-actions">${editButton}${cancelButton}${deleteButton}</div>`:"";
     const countdown=active?`<span class="reminder-countdown-chip" data-reminder-countdown="${escapeHtml(item.remindAt)}">${escapeHtml(reminderCountdownText(item.remindAt,now))}</span>`:"";
     const stateText=cancelled?"ĐÃ HỦY":overdue?"QUÁ HẠN":done?"ĐÃ HOÀN TẤT":"NHẮC HẸN";
@@ -24596,7 +24849,7 @@ async function saveReminder(event){
   const data={id:document.getElementById("reminderId").value,expectedVersion:document.getElementById("reminderVersion").value,customerName:document.getElementById("reminderCustomerName").value,phone:document.getElementById("reminderPhone").value,content:document.getElementById("reminderContent").value,remindAt:document.getElementById("reminderAt").value,priority:document.getElementById("reminderPriority").value};
   try{const result=await privateSheet("upsert_reminder",data,35000);const index=REMINDER_DATA.findIndex(item=>item.id===result.reminder.id);if(index>=0)REMINDER_DATA[index]=result.reminder;else REMINDER_DATA.push(result.reminder);renderReminders();updateReminderBadge();closeReminderForm();finishSyncActionFeedback(feedbackButton,true);showToast("✅ Máy chủ đã xác nhận lưu lịch nhắc",3000);}catch(error){finishSyncActionFeedback(feedbackButton,false);showToast("⚠️ Không lưu được ghi chú: "+privateErrorText(error),5500);}
 }
-async function toggleReminderDone(id){const item=REMINDER_DATA.find(row=>row.id===id);if(!item||!requireReminderAdmin())return;try{const result=await privateSheet("complete_reminder",{id:item.id,expectedVersion:item.version,completed:item.status!=="DONE"},30000);REMINDER_DATA[REMINDER_DATA.indexOf(item)]=result.reminder;renderReminders();updateReminderBadge();}catch(error){showToast("⚠️ "+privateErrorText(error),4500);}}
+async function toggleReminderDone(id){const item=REMINDER_DATA.find(row=>row.id===id);if(!item||!requireReminderAdmin())return;try{const result=await privateSheet("complete_reminder",{id:item.id,expectedVersion:item.version,completed:item.status==="ACTIVE"},30000);REMINDER_DATA[REMINDER_DATA.indexOf(item)]=result.reminder;renderReminders();updateReminderBadge();}catch(error){showToast("⚠️ "+privateErrorText(error),4500);}}
 async function cancelReminder(id){
   const item=REMINDER_DATA.find(row=>row.id===id);
   if(!item||item.status!=="ACTIVE"||!requireReminderAdmin())return;
@@ -24690,14 +24943,15 @@ function renderAnalytics26(){
   const cards=[['Doanh thu trước VAT',a26money(s.before)],['VAT',a26money(s.vat)],['Tổng bán sau trả hàng',a26money(s.after)],['Lãi gộp phần biết giá vốn',a26money(s.grossProfit)],['Số lượng bán / trả',s.sales+' / '+s.returns],['Đơn có mã / dòng bán',s.orderCount+' / '+s.lineCount]];
   let out='<div class="a26cards">'+cards.map(c=>'<div class="a26card">'+a26escape(c[0])+'<b>'+a26escape(c[1])+'</b></div>').join('')+'</div>';
   out+='<p class="a26warn">'+s.unknownCostLines+' dòng bán/trả thiếu giá vốn; lãi gộp chỉ tính phần có giá vốn lưu lúc giao dịch. '+s.unknownKindLines+' dòng chưa xác định loại bị loại khỏi doanh thu. Giá vốn bằng 0 ở hàng cũ được coi là chưa xác định. Tổng đơn chỉ tính dòng có mã đơn.</p>';
-  out+='<h3>Sổ biến động tồn theo tháng ghi nhận</h3><p>Mốc bắt đầu: '+a26escape(r.ledgerSince||'Chưa khởi tạo')+'. Các tháng trước hoặc chứa mốc bắt đầu chưa có tồn đầu kỳ đầy đủ. Đây là tháng ghi sổ thực tế; báo cáo doanh thu phía trên dùng ngày giao dịch.</p>';
-  out+=a26table(['Kho','Mã','Tồn đầu/mốc','Nhập & trả vào','Xuất & trả ra','Chuyển vào','Chuyển đi','Điều chỉnh','Tồn cuối','Đủ cả kỳ'],r.period.map(x=>[x.branch,x.code,x.opening,x.in,x.out,x.transferIn,x.transferOut,x.adjustment,x.closing,x.complete?'Có':'Từ mốc khởi tạo']));
+  out+='<h3>Sổ biến động tồn theo tháng ghi nhận</h3><p>Trạng thái sổ: '+a26escape(r.ledgerSince||'Chưa khởi tạo')+'. Bảng tổng hợp biến động theo ngày giao dịch và chuyển kho đã lưu. Chưa đủ dữ liệu để xác định tồn đầu/cuối kỳ.</p>';
+  out+=a26table(['Kho','Mã','Tồn đầu/mốc','Nhập & trả vào','Xuất & trả ra','Chuyển vào','Chuyển đi','Điều chỉnh','Tồn cuối','Đủ cả kỳ'],r.period.map(x=>[x.branch,x.code,x.opening??"Chưa xác định",x.in,x.out,x.transferIn,x.transferOut,x.adjustment,x.closing??"Chưa xác định",x.complete?'Có':'Từ mốc khởi tạo']));
   out+='<h3>Hàng chậm bán & gợi ý nhập — hiện tại</h3><p>Số bán tính từ toàn bộ lịch sử 30/60/90 ngày. Gợi ý = bán trung bình ngày × (ngày chờ + ngày dự phòng) − tồn. Ngày từ lần bán cuối không phải tuổi thực tế của từng chiếc.</p>';
   out+=a26table(['Kho','Mã','Tên','Tồn','Vốn tồn','Bán 30/60/90','Lần bán cuối','Ngày chưa bán','Ngày đủ hàng','Gợi ý nhập'],r.inventory.map(x=>[x.branch,x.code,x.name,x.qty,a26money(x.value),x.sales30+'/'+x.sales60+'/'+x.sales90,x.lastSale||'Chưa có',x.daysSinceSale??'—',x.daysCover??'Chưa đủ dữ liệu',x.suggestedQty]));
-  out+='<h3>Tuổi tồn ước tính theo thứ tự nhập kho</h3><p>Từ sổ biến động mới: giả định xuất trước phần nhập trước. Tuổi tính từ lần vào chi nhánh; chuyển kho tạo mốc mới. Hàng đầu kỳ thiếu ngày nhập nằm ở cột chưa rõ, không gán tuổi giả.</p>';
+  out+='<h3>Tuổi tồn ước tính theo thứ tự nhập kho</h3><p>Chưa có ngày nhập của từng lô để xác định tuổi tồn. Số lượng chưa rõ được giữ riêng.</p>';
   out+=a26table(['Kho','Mã','Dưới 30 ngày','30–59','60–89','90+','Chưa rõ'],r.inventory.map(x=>[x.branch,x.code,x.aging?.under30??0,x.aging?.days30to59??0,x.aging?.days60to89??0,x.aging?.days90plus??0,x.aging?.unknown??x.qty]));
   out+='<h3>Phải thu / hoàn tiền còn lại — toàn bộ lịch sử</h3><p>Số âm là tiền có thể cần hoàn sau trả hàng. Thu tiền là sổ riêng, không cộng thành doanh thu lần nữa.</p>';
   out+=a26table(['Giao dịch','Mã đơn','Kho','Giá trị sau trả','Đã thu','Còn phải thu (+) / hoàn (−)'],r.receivables.map(x=>[x.id,x.orderId||'Chưa có',x.branch,a26money(x.total),a26money(x.paid),a26money(x.balance)]));
+  out+='<h3>Phiếu thu và trả</h3>'+a26table(['Mã','Loại','Giao dịch gốc','Số lượng','Số tiền','Trạng thái'],(r.events||[]).map(e=>[e.id,e.type,e.original,e.qty,a26money(e.amount),e.status]));
   out+='<h3>Đối soát dữ liệu</h3>'+a26table(['Loại','Mã','Nội dung'],r.issues.map(x=>[x.type,x.key,x.detail]));
   r.issues.filter(x=>x.type==='UNKNOWN_KIND').forEach((x,i)=>{out+='<p>'+a26escape(x.key)+' <select id="a26kind'+i+'"><option value="ADJUST">Điều chỉnh</option><option value="IMPORT">Nhập hàng</option><option value="SALE">Bán hàng</option></select> <button onclick="resolveKind26('+i+')">Xác nhận loại</button></p>';});
   if(r.operations.length){out+='<h3>Nghiệp vụ cần kiểm tra</h3><p class="a26warn">Hệ thống đã dừng ghi tiếp để tránh nhân đôi hoặc làm lệch tồn. Đối chiếu Sheet, giao dịch và cá thể rồi xác nhận kết quả kiểm tra.</p>';r.operations.forEach((op,i)=>{out+='<p>'+a26escape(op.id+' · '+op.action)+' <input id="a26review'+i+'" placeholder="Kết quả kiểm tra thực tế"><button onclick="reconcile26('+i+')">Xác nhận đã đối soát</button></p>';});}
@@ -24705,7 +24959,7 @@ function renderAnalytics26(){
   document.getElementById('a26body').innerHTML=out;
   if(r.closedAt)document.getElementById('a26body').insertAdjacentHTML('afterbegin','<p class="a26warn">Bản đã chốt lúc '+a26escape(r.closedAt)+'. Tồn hiện tại và công nợ trong bản này là tại thời điểm chốt.</p>');
 }
-async function closeMonthUI26(button){if(!analytics26Data){alert('Tải báo cáo trước');return;}if(!confirm('Chốt bản báo cáo này và khóa thay đổi giao dịch trong tháng?'))return;button.disabled=true;try{const r=analytics26Data;await postSheet('close_month',{month:r.month,branch:r.branch,sourceFingerprint:r.sourceFingerprint,leadDays:r.leadDays,safetyDays:r.safetyDays},60000);await loadAnalytics26();}catch(e){alert(String(e));}finally{button.disabled=false;}}
+async function closeMonthUI26(button){if(!analytics26Data){alert('Tải báo cáo trước');return;}if(!confirm('Chốt bản báo cáo này và khóa thay đổi giao dịch trong tháng đã chọn? Chỉ chốt được tháng đã kết thúc.'))return;button.disabled=true;try{const r=analytics26Data;await postSheet('close_month',{month:r.month,branch:r.branch,sourceFingerprint:r.sourceFingerprint,leadDays:r.leadDays,safetyDays:r.safetyDays},60000);await loadAnalytics26();}catch(e){alert(String(e));}finally{button.disabled=false;}}
 async function resolveKind26(index){
   const item=analytics26Data.issues.filter(x=>x.type==='UNKNOWN_KIND')[index];
   try{await postSheet('resolve_transaction_kind',{id:item.key,kind:document.getElementById('a26kind'+index).value,expectedVersion:item.version},35000);await loadAnalytics26();}catch(e){alert(String(e));}
@@ -24716,7 +24970,7 @@ async function reconcile26(index){
 const a26Pending={};
 async function a26mutate(action,payload,button){
   const key=action+'|'+JSON.stringify(payload);a26Pending[key]=a26Pending[key]||makeSyncRequestId(action);button.disabled=true;
-  try{await postSheet(action,{...payload,requestId:a26Pending[key]},45000);delete a26Pending[key];showToast('Đã ghi nhận');await loadAnalytics26();}catch(e){alert('Chưa xác nhận hoàn tất. Giữ nguyên nội dung để thử lại cùng mã yêu cầu. '+String(e));}finally{button.disabled=false;}
+  try{await postSheet(action,{...payload,requestId:a26Pending[key]},45000);delete a26Pending[key];showToast('Đã ghi nhận');await loadData();render();await loadAnalytics26();}catch(e){alert('Chưa xác nhận hoàn tất. Giữ nguyên nội dung để thử lại cùng mã yêu cầu. '+String(e));}finally{button.disabled=false;}
 }
 function submitReturn26(button){return a26mutate('record_return',{originalId:document.getElementById('a26returnId').value.trim(),qty:Number(document.getElementById('a26returnQty').value),unitIds:document.getElementById('a26returnUnits').value.split('|').map(s=>s.trim()).filter(Boolean),note:document.getElementById('a26returnNote').value.trim()},button);}
 function submitPayment26(button){return a26mutate('record_payment',{txId:document.getElementById('a26payId').value.trim(),kind:document.getElementById('a26payKind').value,amount:Number(document.getElementById('a26payAmount').value),note:document.getElementById('a26payNote').value.trim()},button);}
