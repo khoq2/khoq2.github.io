@@ -9097,7 +9097,36 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
 </style>
 <style>.reminder-item-actions button{display:flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:44px;padding:0 7px;font-size:10px;font-weight:800}.reminder-item.cancelled button.reminder-check{cursor:pointer}.reminder-item.done,.reminder-item.cancelled{opacity:1}</style>
 <style>body:not(.admin-mode) #adminBtn{display:none!important}body.admin-mode #adminBtn{display:flex!important}</style>
-</head>
+<style>
+#catalogLibraryOverlay .cat-layout{grid-template-columns:minmax(180px,23%) minmax(0,1fr)}
+#catDetail{min-width:0;background:white;color:#152336}
+#catDetail .hgGrid{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:18px}
+#catDetail .hgGrid h3{color:#498400;font:700 21px/1.35 Arial;margin:0 0 10px;overflow-wrap:anywhere}
+#catDetail .hgPrice{color:#d72335;font:bold 21px Arial;display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding-bottom:14px;border-bottom:1px solid #dde3eb}
+#catDetail del{font:14px Arial;color:#596273}#catDetail .hgBadge{background:#dc2638;color:white;font:bold 13px Arial;padding:4px 7px;border-radius:5px}
+#catDetail .hgInfo{font:15px/1.6 Arial;overflow-wrap:anywhere;white-space:pre-line}
+#catDetail .hgInfo li{margin:4px 0}#catDetail .hgInfo ul{padding-left:21px}
+#catDetailImages{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#catDetailImages img{width:100%;height:auto;max-height:165px;object-fit:contain;border-radius:9px}
+#catDetailImages img:first-child{grid-column:1/-1;max-height:400px}
+#catShare{background:#0068ff!important;color:white!important;font-weight:700;min-height:44px}
+#catShareHint{line-height:1.5}
+@media(max-width:850px){#catalogLibraryOverlay .cat-layout,#catDetail .hgGrid{grid-template-columns:minmax(0,1fr)}#catDetailImages img:first-child{max-height:260px}}
+</style><style>#catShareHint:empty{display:none}</style><style>
+#catalogLibraryOverlay .hgRow{position:relative;min-width:0}
+#catalogLibraryOverlay .hgRow .cat-card{padding-bottom:57px;min-height:118px}
+#catalogLibraryOverlay .hgRow .hgSend{position:absolute;bottom:9px;left:10px;width:calc(100% - 20px);border:0;border-radius:9px;background:#0068ed;color:#fff;font:600 14px Arial;min-height:40px;padding:8px 4px;cursor:pointer}
+#catalogLibraryOverlay .hgSend:disabled{opacity:.7}
+#catalogLibraryOverlay .hgSend:hover{background:#004faf}
+</style><style>
+#catalogLibraryOverlay .pendingHG{color:#c82030;font-weight:700}
+#catalogLibraryOverlay .hgRow .cat-card{border:1px solid #dce4ef;box-shadow:0 2px 6px #193e6810;background:white;color:#122944;line-height:1.4}
+#catalogLibraryOverlay .hgRow .cat-card[aria-pressed=true]{background:#eff7ff;border-color:#4287de}
+#catDetail .hgInfo ul{padding:0;list-style:none}
+#catDetail .hgInfo li{background:#f2f6fa;border-radius:8px;padding:7px 12px;margin:4px 0}
+#catDetailImages .pendingHG{grid-column:1/-1;padding:30px 12px;background:#f8fafc;text-align:center;border-radius:12px}
+@media(max-width:850px){#catalogLibraryOverlay .cat-list{display:flex;overflow-x:auto;max-height:none;scroll-snap-type:x proximity;padding-bottom:6px}#catalogLibraryOverlay .hgRow{flex:0 0 min(78vw,280px);scroll-snap-align:start}}
+</style></head>
 <body class="home-landing-mode">
 <div class="sticky">
 <div class="header-collapsible">
@@ -25497,11 +25526,11 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
 </button>
 <div id="catalogLibraryOverlay" role="dialog" aria-modal="true" aria-labelledby="catalogTitle" aria-hidden="true">
   <section class="cat-dialog">
-    <header class="cat-head"><div><h2 id="catalogTitle">THƯ VIỆN CẤU HÌNH</h2><p class="cat-muted">Chọn cấu hình, xem ảnh và chia sẻ cho khách.</p></div><button type="button" data-cat-action="close" aria-label="Đóng">✕</button></header>
+    <header class="cat-head"><div><h2 id="catalogTitle">THƯ VIỆN CẤU HÌNH</h2></div><button type="button" data-cat-action="close" aria-label="Đóng">✕</button></header>
     <div class="cat-body">
       <div id="catBrowse">
         <div class="cat-filters">
-          <input id="catSearch" type="search" placeholder="Tìm tên, linh kiện, tầm giá…" aria-label="Tìm cấu hình">
+          <input id="catSearch" type="search" placeholder="VD: VP 5 triệu, gaming 16GB" aria-label="Tìm cấu hình">
           <select id="catTypeFilter" aria-label="Loại cấu hình"></select>
           <select id="catPriceFilter" aria-label="Khoảng giá"><option value="">Mọi mức giá</option><option value="0-10000000">Dưới 10 triệu</option><option value="10000000-15000000">10 đến dưới 15 triệu</option><option value="15000000-20000000">15 đến dưới 20 triệu</option><option value="20000000-30000000">20 đến dưới 30 triệu</option><option value="30000000-50000000">30 đến dưới 50 triệu</option><option value="50000000-">Từ 50 triệu</option></select>
           <select id="catSort" aria-label="Sắp xếp"><option value="new">Mới cập nhật</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select>
@@ -25516,10 +25545,10 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
           <label>Tên cấu hình<input id="catName" maxlength="160" placeholder="Ví dụ PC văn phòng i5"></label>
           <label>Loại<select id="catEditType"></select></label>
           <label>Tầm giá (tùy chọn)<input id="catBudget" maxlength="80" placeholder="Ví dụ 10–15 triệu"></label>
-          <label>Giá bán (VNĐ)<input id="catPrice" inputmode="numeric" maxlength="15" placeholder="Ví dụ 12500000"></label>
+          <label>Mã sản phẩm<input id="hgCode" maxlength="60" placeholder="Dell 041"></label><label>Giá gốc (VNĐ, nếu có)<input id="hgOld" inputmode="numeric" maxlength="15" placeholder="4.400.000"></label><label>Giá bán (VNĐ)<input id="catPrice" inputmode="numeric" maxlength="15" placeholder="Ví dụ 12500000"></label>
         </div>
         <label>Chi tiết cấu hình<textarea id="catContent" rows="9" maxlength="6000" placeholder="CPU: ...&#10;Mainboard: ...&#10;RAM: ...&#10;SSD: ..."></textarea></label>
-        <label>Ảnh cấu hình (tối đa 3 ảnh)<input id="catFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <label>Quà tặng<input id="hgGift" maxlength="250"></label><label>Bảo hành<input id="hgWarranty" maxlength="250"></label><label>Giao hàng và lắp đặt<input id="hgShip" maxlength="250"></label><label>Ảnh cấu hình (tối đa 5 ảnh)<input id="catFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
         <div id="catEditImages" class="cat-images"></div>
         <div class="cat-actions"><button type="button" class="cat-primary" data-cat-action="save" id="catSave">Lưu cấu hình</button><button type="button" data-cat-action="cancel">Hủy</button></div>
       </div>
@@ -25543,7 +25572,7 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
   function adminToken(){try{return sessionStorage.getItem("kho_admin_session_token")||"";}catch(_){return "";}}
   async function api(action,extra={}){
     const res=await fetchSheetJson(SHEET_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify(Object.assign({action,auth:adminToken(),catalogAuth:auth},extra))},60000);
+      body:JSON.stringify(Object.assign({action,auth:adminToken(),employeeAuth:employeeSessionValidated?employeeAccessToken:""},extra))},60000);
     if(!res||!res.ok)throw new Error(res?.error||"Không kết nối được thư viện.");
     return res;
   }
@@ -25562,7 +25591,36 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
     return imageCache.get(id);
   }
   function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Không đọc được ảnh."));img.src=src;});}
-  function textFor(item){return ["HOÀNG GIA COMPUTER",item.name,item.type,item.budget?"Tầm giá: "+item.budget:"","Giá bán: "+money(item.price),"",item.content].filter((v,i,a)=>v||i===5).join("\n");}
+  const extras={hgCode:"Mã sản phẩm",hgOld:"Giá gốc",hgGift:"Quà tặng",hgWarranty:"Bảo hành",hgShip:"Giao hàng"};
+  function unpackHG(s){
+    const lines=String(s||"").split("\n"),meta={};
+    if(lines[0]==="[HG-PC-1]"&&lines.includes("[/HG-PC]")){
+      lines.shift();
+      while(lines[0]!=="[/HG-PC]"){const l=lines.shift();for(const k of Object.keys(extras)){const prefix=extras[k]+": ";if(l.startsWith(prefix))meta[k]=l.slice(prefix.length)}}
+      lines.shift();
+    }
+    return {meta,body:lines.join("\n")};
+  }
+  function packHG(body,m){
+    const values=Object.keys(extras).filter(k=>m[k]).map(k=>extras[k]+": "+m[k]);
+    return values.length?["[HG-PC-1]",...values,"[/HG-PC]",body].join("\n"):body;
+  }
+  const waitHG="Đang cập nhật",markHG=s=>esc(s).replaceAll(waitHG,'<span class="pendingHG">'+waitHG+'</span>');
+function queryHG(q){
+const p=q.match(/(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?:trieu|tr|cu)\b/);
+return {target:p?Number(p[1].replace(",","."))*1000000:0,words:q.replace(p?.[0]||""," ").replace(/\bvp\b/g,"van phong").replace(/\b(?:bo may|may tinh|tam|khoang)\b/g," ").trim().split(/\s+/).filter(Boolean)};
+}
+function hgData(item){
+    const {meta:m,body}=unpackHG(item.content),old=Number(String(m.hgOld||"").replace(/\D/g,""));
+    const pct=item.price>0&&old>item.price?Math.round((old-item.price)*100/old):0;
+    const note=["hgGift","hgWarranty","hgShip"].map(k=>extras[k]+": "+(m[k]||waitHG));
+    m.hgCode=m.hgCode||waitHG;
+return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").filter(x=>x.trim()).map(x=>x.trim().endsWith(":")?x+" "+waitHG:x)};
+  }
+  function textFor(item){
+    const {m,body,old,pct,note}=hgData(item);
+    return ["HOÀNG GIA COMPUTER",item.name,item.type,m.hgCode?"Mã sản phẩm: "+m.hgCode:"","Giá bán: "+money(item.price),old>item.price?"Giá gốc: "+money(old)+(pct?" (-"+pct+"%)":""):"",body,...note].filter(Boolean).join("\n");
+  }
   function filterOptions(){
     $("catTypeFilter").innerHTML='<option value="">Tất cả loại</option>'+types.map(t=>'<option>'+esc(t)+'</option>').join("");
     $("catEditType").innerHTML=types.map(t=>'<option>'+esc(t)+'</option>').join("");
@@ -25570,20 +25628,21 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
   function list(){
     const q=norm($("catSearch").value),type=$("catTypeFilter").value,sort=$("catSort").value,range=$("catPriceFilter").value;
     const bounds=range?range.split("-"):[];
-    const rows=items.filter(x=>(!type||x.type===type)&&(!range||(x.price>=Number(bounds[0])&&(!bounds[1]||x.price<Number(bounds[1]))))&&norm([x.name,x.type,x.budget,x.price,x.content].join(" ")).includes(q));
+    const {target,words}=queryHG(q);const rows=items.filter(x=>(!type||x.type===type)&&(!range||(x.price>=Number(bounds[0])&&(!bounds[1]||x.price<Number(bounds[1]))))&&words.every(w=>norm([x.name,x.type,x.budget,x.price,x.content].join(" ")).includes(w)));if(target&&sort==="new")rows.sort((a,b)=>(a.price?Math.abs(a.price-target):Infinity)-(b.price?Math.abs(b.price-target):Infinity));
     if(sort!=="new")rows.sort((a,b)=>sort==="asc"?a.price-b.price:b.price-a.price);
-    $("catList").innerHTML=rows.length?rows.map(x=>'<button type="button" class="cat-card" data-cat-action="select" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===selected)+'"><strong>'+esc(x.name)+'</strong><div class="cat-muted">'+esc(x.type)+(x.budget?" · "+esc(x.budget):"")+'</div><div class="cat-price">'+money(x.price)+'</div></button>').join(""):'<p class="cat-muted">Chưa có cấu hình phù hợp.</p>';
+    if(!rows.some(x=>x.id===selected))selected=rows[0]?.id||"";
+    $("catDetail").hidden=!rows.length;
+    $("catList").innerHTML=rows.length?rows.map(x=>'<div class="hgRow"><button type="button" class="cat-card" data-cat-action="select" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===selected)+'"><strong>'+esc(x.name)+'</strong><div class="cat-muted">'+esc(x.type)+(x.budget?" · "+esc(x.budget):"")+'</div><div class="cat-price">'+(x.price?money(x.price):markHG(waitHG))+'</div></button><button type="button" class="hgSend" data-cat-action="instant" data-id="'+esc(x.id)+'" aria-label="'+sendLabel()+' · '+esc(x.name)+'">'+sendLabel()+'</button></div>').join(""):'<p class="cat-muted">Chưa có cấu hình phù hợp.</p>';
     return rows;
   }
   async function detail(){
     const n=++renderId,item=items.find(x=>x.id===selected),box=$("catDetail");
     clearPrepared();
     if(!item){box.innerHTML='<p class="cat-muted">Chọn một cấu hình để xem chi tiết.</p>';return;}
-    box.innerHTML='<h3>'+esc(item.name)+'</h3><p class="cat-muted">'+esc(item.type)+(item.budget?" · "+esc(item.budget):"")+'</p><p class="cat-price">'+money(item.price)+'</p>'+
-      '<div class="cat-images" id="catDetailImages"></div><p class="cat-content">'+esc(item.content)+'</p>'+
-      '<div class="cat-actions"><button type="button" class="cat-primary" data-cat-action="share" id="catShare" disabled>Chia sẻ ảnh</button>'+
-      '<button type="button" data-cat-action="copy" id="catCopy" disabled>Sao chép ảnh</button><button type="button" data-cat-action="text">Sao chép chữ</button>'+
-      '<button type="button" data-cat-action="download" id="catDownload" disabled>Tải ảnh</button><a class="cat-link" href="https://zalo.me/" target="_blank" rel="noopener noreferrer">Mở Zalo</a></div>'+
+    const {m,old,pct,note,spec}=hgData(item);
+    box.innerHTML='<div class="hgGrid"><div id="catDetailImages"></div><div class="hgInfo"><h3>'+esc(item.name)+'</h3><div class="hgPrice">'+(item.price?money(item.price):markHG(waitHG))+(old>item.price?'<del>'+money(old)+'</del>':'')+(pct?'<span class="hgBadge">−'+pct+'%</span>':'')+'</div><p>'+esc(item.type)+(item.budget?' · '+esc(item.budget):'')+'</p>'+(m.hgCode?'<p>Mã sản phẩm <b>'+markHG(m.hgCode)+'</b></p>':'')+'<strong style="color:#398020">MÔ TẢ SẢN PHẨM</strong><ul>'+spec.map(x=>'<li>'+markHG(x)+'</li>').join('')+'</ul>'+note.map(x=>'<p>'+markHG(x)+'</p>').join('')+'</div></div>'+
+      '<div class="cat-actions"><button type="button" class="cat-primary" data-cat-action="share" id="catShare" disabled>'+sendLabel()+'</button>'+
+      '</div>'+
       '<p class="cat-muted" id="catShareHint">Đang chuẩn bị ảnh chia sẻ…</p>'+
       (admin()?'<div class="cat-actions"><button type="button" data-cat-action="edit">Sửa</button><button type="button" class="cat-danger" data-cat-action="archive">Ẩn cấu hình</button></div>':"");
     try{
@@ -25591,12 +25650,12 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
       const imgs=await Promise.all(sources.map(loadImage));
       if(n!==renderId)return;
       $("catDetailImages").innerHTML=sources.map(src=>'<img alt="Ảnh cấu hình" src="'+esc(src)+'">').join("");
-      const blob=await makePoster(item,imgs);
+      if(!sources.length)$("catDetailImages").innerHTML=markHG("Hình ảnh · "+waitHG);const blob=await makePoster(item,imgs);
       if(n!==renderId)return;
       prepared={blob,itemId:item.id};objectUrl=URL.createObjectURL(blob);
-      $("catShare").disabled=false;$("catCopy").disabled=false;$("catDownload").disabled=false;
-      $("catShareHint").textContent="Chia sẻ để chọn Zalo và người nhận. Nếu thiết bị không hỗ trợ, tải ảnh rồi đính kèm trong Zalo.";
-    }catch(e){if(n===renderId){$("catShareHint").textContent="Không tạo được ảnh chia sẻ. Bạn vẫn có thể sao chép chữ hoặc tải lại thư viện.";status(errorText(e),true);}}
+      $("catShare").disabled=false;
+      $("catShareHint").textContent="";
+    }catch(e){if(n===renderId){$("catShareHint").textContent="Không tạo được ảnh chia sẻ. Hãy tải lại thư viện.";status(errorText(e),true);}}
   }
   function wrap(ctx,s,width){
     const out=[];
@@ -25614,34 +25673,27 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
     return out;
   }
   async function makePoster(item,imgs){
-    if(document.fonts?.ready)await document.fonts.ready;
-    const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),w=1200,p=56;
-    const font=(weight,size)=>weight+" "+size+"px Arial, sans-serif";
-    ctx.font=font(700,42);const title=wrap(ctx,item.name,w-2*p);
-    ctx.font=font(400,30);const lines=wrap(ctx,item.content,w-2*p);
-    const meta=wrap(ctx,item.type+(item.budget?" · "+item.budget:""),w-2*p);
-    const imageH=imgs.length?310:0, titleH=title.length*52, metaH=meta.length*38;
-    const h=190+titleH+metaH+imageH+lines.length*42+110;
-    if(h>16000)throw new Error("Nội dung quá dài để tạo một ảnh.");
-    canvas.width=w;canvas.height=h;
-    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);ctx.fillStyle="#126d80";ctx.fillRect(0,0,w,78);
-    ctx.fillStyle="#ffffff";ctx.font=font(700,28);ctx.fillText("HOÀNG GIA COMPUTER",p,50);
-    let y=130;ctx.fillStyle="#17334a";ctx.font=font(700,42);
-    title.forEach(t=>{ctx.fillText(t,p,y);y+=52;});
-    ctx.fillStyle="#536c7b";ctx.font=font(400,30);meta.forEach(t=>{ctx.fillText(t,p,y);y+=38;});
-    ctx.fillStyle="#a34b0b";ctx.font=font(700,36);ctx.fillText("Giá bán: "+money(item.price),p,y+8);y+=60;
-    if(imgs.length){
-      const gap=14,iw=(w-2*p-gap*(imgs.length-1))/imgs.length;
-      imgs.forEach((img,i)=>{
-        const x=p+i*(iw+gap),scale=Math.min(iw/img.naturalWidth,280/img.naturalHeight);
-        ctx.fillStyle="#edf2f5";ctx.fillRect(x,y,iw,280);
-        const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
-        ctx.drawImage(img,x+(iw-dw)/2,y+(280-dh)/2,dw,dh);
-      });y+=310;
+    const c=document.createElement("canvas"),ctx=c.getContext("2d"),{m,old,pct,note,spec}=hgData(item);
+    const x=imgs.length?680:60,w=1440-x-60,rows=[];let y=116;
+    function line(s,size,color,bold=false,pad=10){
+      const font=(bold?"bold ":"")+size+"px Arial";ctx.font=font;
+      for(const part of wrap(ctx,s,w)){rows.push({part,font,color,y});y+=Math.ceil(size*1.34)}y+=pad;
     }
-    ctx.fillStyle="#17334a";ctx.font=font(400,30);
-    lines.forEach(t=>{ctx.fillText(t,p,y+14);y+=42;});
-    return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("Không xuất được ảnh.")),"image/png"));
+    line(item.name,42,"#477a0d",true);
+    line(item.price?money(item.price):waitHG,46,"#d92337",true);
+    if(old>item.price)line("Giá gốc "+money(old)+(pct?"   •   Giảm "+pct+"%":""),27,"#566275");
+    line(item.type+(m.hgCode?"   •   Mã "+m.hgCode:""),26,m.hgCode===waitHG?"#c82030":"#566275",false,24);if(!imgs.length)line("Hình ảnh: "+waitHG,26,"#c82030");
+    line("MÔ TẢ SẢN PHẨM",27,"#477a0d",true);
+    spec.forEach(s=>line("• "+s,29,s.includes(waitHG)?"#c82030":"#132338",true,6));
+    y+=18;note.forEach(s=>line(s,27,s.includes(waitHG)?"#c82030":"#26394c",false,14));
+    const height=Math.max(y+60,imgs.length>3?1360:imgs.length>1?1050:780);
+    if(height>15500)throw Error("Nội dung quá dài để tạo ảnh. Hãy rút gọn mô tả.");
+    c.width=1440;c.height=height;ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,height);
+    ctx.fillStyle="#102944";ctx.fillRect(0,0,1440,78);ctx.fillStyle="#fff";ctx.font="bold 29px Arial";ctx.fillText("HOÀNG GIA COMPUTER",54,50);
+    ctx.textBaseline="top";for(const r of rows){ctx.font=r.font;ctx.fillStyle=r.color;ctx.fillText(r.part,x,r.y)}
+    imgs.forEach((im,i)=>{const wide=!i||imgs.length===2,bw=wide?580:282,bh=i?285:imgs.length===1?630:585;
+      const k=Math.min(bw/im.width,bh/im.height),dx=48+(i>0&&i%2===0?298:0)+(bw-im.width*k)/2,dy=(i?720+Math.floor((i-1)/2)*305:110)+(bh-im.height*k)/2;ctx.drawImage(im,dx,dy,im.width*k,im.height*k)});
+    return new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(Error("Không tạo được ảnh")),"image/png"));
   }
   async function reload(){
     status("Đang tải thư viện…");
@@ -25652,7 +25704,7 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
   }
   window.catalogRequestOpen=function(){
     if(admin()){window.openConfigLibrary("");return;}
-    requestEdgeToolAccess("config");
+    if(employeeSessionValidated&&employeeAccessToken)window.openConfigLibrary("");else showToast("Hãy đăng nhập nhân viên kho hoặc Admin.",4200);
   };
   window.openConfigLibrary=function(token){
     auth=token||"";lastFocus=document.activeElement;selected="";items=[];editing=null;imageCache.clear();
@@ -25662,7 +25714,7 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
     reload();$("catSearch").focus();
   };
   function close(){
-    if(busy||processing)return;
+    readyCard=null;if(busy||processing)return;
     ++renderId;clearPrepared();auth="";imageCache.clear();
     $("catalogLibraryOverlay").classList.remove("open");$("catalogLibraryOverlay").setAttribute("aria-hidden","true");
     lastFocus?.focus();
@@ -25672,8 +25724,8 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
     editing=item||null;editImages=(item?.images||[]).map(id=>({id}));
     $("catEditorTitle").textContent=item?"Sửa cấu hình":"Thêm cấu hình";
     $("catName").value=item?.name||"";$("catEditType").value=item?.type||types[0];
-    $("catBudget").value=item?.budget||"";$("catPrice").value=item?String(item.price):"";
-    $("catContent").value=item?.content||"";$("catFiles").value="";
+    $("catBudget").value=item?.budget||"";$("catPrice").value=item?.price?String(item.price):"";
+    const info=unpackHG(item?.content);for(const k of Object.keys(extras))$(k).value=info.meta[k]||"";$("catContent").value=info.body===waitHG?"":info.body;$("catFiles").value="";
     $("catBrowse").hidden=true;$("catEditor").hidden=false;status();editPreviews();$("catName").focus();
   }
   let editRender=0;
@@ -25698,7 +25750,7 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
   async function filesChanged(){
     if(processing||busy)return;
     const files=Array.from($("catFiles").files);$("catFiles").value="";
-    if(files.length+editImages.length>3){status("Tối đa 3 ảnh cho mỗi cấu hình.",true);return;}
+    if(files.length+editImages.length>5){status("Tối đa 5 ảnh cho mỗi cấu hình.",true);return;}
     processing=true;$("catSave").disabled=true;
     try{const data=await Promise.all(files.map(compress));editImages.push(...data.map(s=>({data:s})));await editPreviews();status();}
     catch(e){status(errorText(e),true);}
@@ -25706,8 +25758,18 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
   }
   async function save(){
     if(busy||processing||!admin())return;
-    const name=$("catName").value.trim(),content=$("catContent").value.trim(),raw=$("catPrice").value.trim().replace(/[.,\s]/g,"");
-    if(!name||!content||!/^\d+$/.test(raw)||!Number.isSafeInteger(Number(raw))||Number(raw)>999999999999){status("Nhập tên, chi tiết và giá bán hợp lệ.",true);return;}
+    const name=$("catName").value.trim(),body=$("catContent").value.trim(),raw=$("catPrice").value.trim().replace(/[.,\s]/g,"");
+    const m=Object.fromEntries(Object.keys(extras).map(k=>[k,$(k).value.trim()]));
+    
+    if(m.hgOld){
+      const v=m.hgOld.replace(/[.,\s]/g,"");
+      if(!/^\d{1,12}$/.test(v)||Number(v)<Number(raw))return status("Giá gốc phải bằng hoặc cao hơn giá bán.",true);
+      m.hgOld=v;
+    }
+    const content=packHG(body||waitHG,m);
+    if(content.length>6000)return status("Tổng nội dung quá dài. Hãy rút gọn mô tả.",true);
+
+    if(!name||!content||!/^\d*$/.test(raw)||!Number.isSafeInteger(Number(raw))||Number(raw)>999999999999){status("Nhập tên, chi tiết và giá bán hợp lệ.",true);return;}
     const data={id:editing?.id||"",revision:editing?.revision||"",name,content,price:Number(raw),type:$("catEditType").value,budget:$("catBudget").value.trim(),images:editImages};
     busy=true;$("catSave").disabled=true;status("Đang lưu…");
     try{const r=await api("catalog_save",{data});selected=r.id;editing=null;$("catEditor").hidden=true;$("catBrowse").hidden=false;await reload();}
@@ -25723,15 +25785,42 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
     finally{busy=false;}
   }
   function shareFile(){return new File([prepared.blob],"Cau-hinh-Hoang-Gia.png",{type:"image/png"});}
-  async function share(){
-    if(!prepared)return;
-    const item=items.find(x=>x.id===prepared.itemId);if(!item)return;
-    const file=shareFile();
-    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-      try{await navigator.share({files:[file],title:item.name,text:textFor(item)});status("Đã mở chia sẻ.");}
-      catch(e){if(e.name!=="AbortError")status("Không mở được chia sẻ. Hãy tải ảnh và gửi qua Zalo.",true);}
-    }else{download();status("Đã tải ảnh. Mở Zalo và đính kèm ảnh để gửi.");}
+  function mobileSend(){return !!navigator.share&&!!navigator.canShare&&window.matchMedia("(pointer:coarse)").matches}
+  function sendLabel(){return mobileSend()?"Chia sẻ":"Sao chép"}
+  let sending=false,readyCard=null;
+  async function instantSend(id,btn){
+    if(sending){showToast("Đang chuẩn bị ảnh, vui lòng đợi.",1800);return}
+    const item=items.find(v=>v.id===id);if(!item)return;
+    sending=true;btn.disabled=true;btn.textContent="Đang chuẩn bị…";
+    const valid=()=>items.includes(item)&&$("catalogLibraryOverlay").classList.contains("open");
+    try{
+      const cached=prepared?.itemId===id&&selected===id?prepared.blob:readyCard?.item===item?readyCard.blob:null;
+      const pending=cached?Promise.resolve(cached):Promise.all(item.images.map(k=>imageData(k).then(loadImage))).then(images=>makePoster(item,images)).then(blob=>{
+        if(!valid())throw Error("Đã đổi dữ liệu");readyCard={item,blob};return blob;
+      });
+      const mobile=mobileSend();
+      if(mobile){
+        const blob=await pending;if(!valid())return;
+        const file=new File([blob],"Hoang-Gia-"+id+".png",{type:"image/png"});
+        if(navigator.canShare({files:[file]})){
+          try{await navigator.share({files:[file]});return}
+          catch(e){if(e.name==="AbortError")return;
+            if(!cached&&e.name==="NotAllowedError"){showToast("Ảnh đã sẵn sàng. Bấm lại để chọn Zalo.",4000);return}}
+        }
+      }
+      if(navigator.clipboard?.write&&typeof ClipboardItem!=="undefined"){
+        try{
+          await navigator.clipboard.write([new ClipboardItem({"image/png":cached||pending})]);
+          showToast("Đã chép "+item.name+" · "+money(item.price)+". "+(mobile?"Dán vào Zalo.":"Nhấn Ctrl+V trong Zalo."),4500);return;
+        }catch(e){}
+      }
+      const blob=await pending;if(!valid())return;
+      const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Hoang-Gia-"+id+".png";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+      showToast("Đã yêu cầu tải ảnh. Đính kèm ảnh trong Zalo để gửi.",4500);
+    }catch(e){showToast("Không tạo được ảnh đầy đủ. Kiểm tra mạng và thử lại.",4500)}
+    finally{sending=false;btn.disabled=false;btn.textContent=sendLabel()}
   }
+  async function share(){if(prepared&&prepared.itemId===selected)await instantSend(selected,$("catShare"))}
   async function copyImage(){
     if(!prepared)return;
     const item=items.find(x=>x.id===prepared.itemId);
@@ -25747,7 +25836,7 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
     catch(_){status("Trình duyệt không cho sao chép. Bạn có thể chọn nội dung để sao chép thủ công.",true);}
   }
   function download(){if(!objectUrl)return;const a=document.createElement("a");a.href=objectUrl;a.download="Cau-hinh-Hoang-Gia.png";a.click();}
-  function refreshFilter(){const rows=list();if(!rows.some(x=>x.id===selected)){selected=rows[0]?.id||"";detail();list();}}
+  function refreshFilter(){const previous=selected;list();if(previous!==selected||!selected){detail();status();}}
   function init(){
     filterOptions();
     $("catSearch").addEventListener("input",refreshFilter);$("catTypeFilter").addEventListener("change",refreshFilter);$("catPriceFilter").addEventListener("change",refreshFilter);$("catSort").addEventListener("change",refreshFilter);
@@ -25758,6 +25847,7 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
       switch(b.dataset.catAction){
         case "close":close();break;
         case "reload":reload();break;
+        case "instant":instantSend(b.dataset.id,b);break;
         case "select":selected=b.dataset.id;list();detail();status();break;
         case "add":edit(null);break;
         case "edit":edit(items.find(x=>x.id===selected));break;
