@@ -9823,7 +9823,7 @@ body.fab-menu-open #fabToggleBtn{background:linear-gradient(145deg,#267FF0,#0B62
         <option value="">-- Chọn nhân viên --</option>
       </select>
     </div>
-    <div class="form-row"><label id="saleQtyLabel">Số lượng xuất</label><input type="number" id="saleQty" value="1" min="1"></div>
+    <div class="form-row"><label id="saleQtyLabel">Số lượng xuất</label><input type="number" id="saleQty" oninput="updateSaleVatPreview()" value="1" min="1"></div>
     <div id="saleUnitPicker" class="unit-list" style="max-height:160px"></div>
     <div class="form-row"><label>Ngày giờ giao dịch (dd/mm/yyyy HH:mm:ss)</label><input type="text" id="saleTime" inputmode="numeric" placeholder="VD: 12/07/2026 09:54:07"></div>
     <div class="form-row"><label>Giá bán chưa VAT (Vnd/cái)</label><input type="text" id="saleGia" inputmode="numeric" placeholder="VD: 900.000" oninput="updateSaleVatPreview()"></div>
@@ -9831,7 +9831,7 @@ body.fab-menu-open #fabToggleBtn{background:linear-gradient(145deg,#267FF0,#0B62
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="saleVat8" style="width:auto" onchange="updateSaleVatPreview()"> Xuất hóa đơn VAT 8%</label>
       <div id="saleVatPreview" style="display:none;margin-top:7px;padding:9px 11px;border-radius:9px;background:#EBF5FB;color:#1A5276;font-size:12px;font-weight:700;line-height:1.5"></div>
     </div>
-    <div class="form-row" id="saleMeta26"><label>Mã đơn (cùng mã cho các dòng thuộc một đơn)</label><input id="saleOrder26" maxlength="100" placeholder="Để trống: mỗi lần bán là một đơn"><label>Giảm giá mỗi chiếc trước VAT (VND)</label><input id="saleDiscount26" type="number" min="0" value="0" oninput="updateSaleVatPreview()"><label>Tiền đã thu cho dòng hàng (VND)</label><input id="salePaid26" type="number" min="0" placeholder="Để trống nếu chưa xác định; nhập 0 nếu chưa thu"></div><div class="form-row"><label>Ghi chú</label><input type="text" id="saleGhi" placeholder="VD: Khách lẻ, bảo hành 12 tháng..."></div>
+    <div class="form-row" id="saleMeta26"><label>Mã đơn (cùng mã cho các dòng thuộc một đơn)</label><input id="saleOrder26" maxlength="100" placeholder="Để trống: mỗi lần bán là một đơn"><label>Giảm giá mỗi chiếc trước VAT (VND)</label><input id="saleDiscount26" type="number" min="0" value="0" oninput="updateSaleVatPreview()"><label>Tiền đã thu cho dòng hàng (VND)</label><input id="salePaid26" oninput="updateSaleVatPreview()" type="number" min="0" placeholder="Để trống nếu chưa xác định; nhập 0 nếu chưa thu"></div><div class="form-row"><label>Ghi chú</label><input type="text" id="saleGhi" placeholder="VD: Khách lẻ, bảo hành 12 tháng..."></div>
     <div class="form-row">
       <label>Ảnh giao dịch (tuỳ chọn)</label>
       <div class="img-upload-row">
@@ -9876,7 +9876,7 @@ body.fab-menu-open #fabToggleBtn{background:linear-gradient(145deg,#267FF0,#0B62
     <input type="hidden" id="restockIdx">
     <input type="hidden" id="restockRequestId">
     <div class="form-row"><label>Người nhập</label><select id="restockNV" style="width:100%;padding:9px;border-radius:8px;border:1.5px solid #ddd;font-size:14px"><option value="">-- Chọn người nhập --</option></select></div>
-    <div class="form-row"><label>Giá nhập một chiếc lần này (VND) *</label><input id="restockUnitCost" type="number" min="0" step="1" placeholder="Nhập giá vốn thực tế"></div><div class="form-row"><label>Số lượng nhập thêm *</label><input type="number" id="restockQty" value="1" min="1" inputmode="numeric"></div>
+    <div class="form-row"><label>Giá nhập một chiếc lần này (VND) *</label><input id="restockUnitCost" type="number" min="0" step="1" required placeholder="Nhập giá vốn thực tế"><small>Giá này lưu theo phiếu nhập. Giá vốn trên sản phẩm vẫn giữ nguyên.</small></div><div class="form-row"><label>Số lượng nhập thêm *</label><input type="number" id="restockQty" value="1" min="1" inputmode="numeric"></div>
     <div class="form-row"><label>Ghi chú</label><input type="text" id="restockGhi" placeholder="VD: Nhập NCC A, bổ sung kho, kiểm kê..."></div>
     <div class="simple-sticky-actions"><div class="edit-save-buttons">
       <button class="btn-cancel btn-cancel-danger" type="button" onclick="closeOverlay('restockOverlay')">Huỷ</button>
@@ -11012,10 +11012,10 @@ function revealAdminEntry(openLogin){
   if(openLogin&&!isAdminMode()&&!document.getElementById("adminOverlay")?.classList.contains("open"))onAdminBtnClick();
 }
 function handleOwnerTap(event){
-  if(!event.target.closest(".title-text,.title-logo-slot")||isAdminMode()||document.querySelector(".overlay.open"))return;
+  if(!event.target.closest(".title-text")||isAdminMode()||document.querySelector(".overlay.open"))return;
   clearTimeout(ownerTapTimer);
   ownerTapCount++;
-  if(ownerTapCount===7){resetOwnerTaps();revealAdminEntry(true);return;}
+  if(ownerTapCount===6){resetOwnerTaps();revealAdminEntry(true);return;}
   ownerTapTimer=setTimeout(resetOwnerTaps,1500);
 }
 function setupAdminEntry(){
@@ -12177,7 +12177,10 @@ async function saveProductRow(row, oldCode="", oldBranch="Q2", originalRow=null,
     const safeRow = normalizeSheetRows([row])[0];
     let result;
     try{
-      result=await resilientMutationPost("upsert_product", {row:safeRow,oldCode,oldBranch,createOnly:!oldCode,baseFingerprint:SERVER_DATA_FINGERPRINT,requestId:requestId||makeSyncRequestId("upsert_product")}, 45000);
+      const queued=requestId&&readSyncOutbox().find(item=>item.requestId===requestId);
+      if(queued&&!productRowsEqual(queued.payload.row,safeRow)) throw new Error("Phiếu trước đang chờ xác nhận. Hãy đồng bộ trước khi đổi nội dung.");
+      const payload=queued?queued.payload:{row:safeRow,oldCode,oldBranch,createOnly:!oldCode,expectedRow:originalRow||null,baseFingerprint:SERVER_DATA_FINGERPRINT,requestId:requestId||makeSyncRequestId("upsert_product")};
+      result=await resilientMutationPost("upsert_product",payload,45000);
     }catch(firstError){
       if(!String(firstError).includes("SYNC_CONFLICT")) throw firstError;
       // Dấu vân tay toàn kho có thể cũ vì một thiết bị khác vừa sửa sản phẩm khác.
@@ -12188,14 +12191,14 @@ async function saveProductRow(row, oldCode="", oldBranch="Q2", originalRow=null,
         : await fetchSheetJson(sheetUrl({type:"data",_ts:Date.now()}),{},45000);
       if(!Array.isArray(latest.data)) throw firstError;
       const latestRows=normalizeSheetRows(latest.data);
-      SERVER_DATA_FINGERPRINT=String(latest.fingerprint||"");
+      const latestFingerprint=String(latest.fingerprint||"");
       const newCode=normalizeProductCode(safeRow[1]);
       const newBranch=String(safeRow[13]||"Q2");
       const oldCodeKey=normalizeProductCode(oldCode||safeRow[1]);
       const oldBranchKey=String(oldBranch||safeRow[13]||"Q2");
       const serverNewRow=latestRows.find(item=>normalizeProductCode(item[1])===newCode&&String(item[13]||"Q2")===newBranch);
       if(serverNewRow&&productRowsEqual(serverNewRow,safeRow)){
-        result={ok:true,noop:true,fingerprint:SERVER_DATA_FINGERPRINT};
+        result={ok:true,noop:true,fingerprint:latestFingerprint};
       }else{
         const serverOldRow=latestRows.find(item=>normalizeProductCode(item[1])===oldCodeKey&&String(item[13]||"Q2")===oldBranchKey);
         if(originalRow&&serverOldRow){
@@ -12214,9 +12217,14 @@ async function saveProductRow(row, oldCode="", oldBranch="Q2", originalRow=null,
         }else if(originalRow||serverNewRow){
           throw firstError;
         }
-        result=await resilientMutationPost("upsert_product", {row:safeRow,oldCode,oldBranch,createOnly:!oldCode,baseFingerprint:SERVER_DATA_FINGERPRINT,requestId:requestId||makeSyncRequestId("upsert_product")},45000);
+        result=await resilientMutationPost("upsert_product", {row:safeRow,oldCode,oldBranch,createOnly:!oldCode,baseFingerprint:latestFingerprint,requestId:requestId||makeSyncRequestId("upsert_product")},45000);
       }
     }
+    if(Number.isSafeInteger(result.stock)&&result.stock>=0){
+      row[5]=result.stock;
+      row[6]=getStockStatusValue(result.stock,row[12]);
+    }
+    persistProductCache(DATA,true);
     if(result.fingerprint) SERVER_DATA_FINGERPRINT=result.fingerprint;
     if(Array.isArray(result.links)) PRODUCT_LINKS=result.links;
     if(result.productLinksFingerprint) SERVER_PRODUCT_LINKS_FINGERPRINT=String(result.productLinksFingerprint);
@@ -13299,11 +13307,11 @@ function setupVndInputs(){
     const el = document.getElementById(id);
     if(!el) return;
     el.addEventListener("input", function(){
-      this.value = formatVndInputValue(this.value);
+      this.value = id==="saleGia" && /^0+$/.test(this.value) ? "0" : formatVndInputValue(this.value);
       if(id==="fGia" || id==="fGiaBan") updateAddFormLiveInfo();
     });
     el.addEventListener("blur", function(){
-      this.value = formatVndInputValue(this.value);
+      this.value = id==="saleGia" && /^0+$/.test(this.value) ? "0" : formatVndInputValue(this.value);
       if(id==="fGia" || id==="fGiaBan") updateAddFormLiveInfo();
     });
   });
@@ -16321,7 +16329,7 @@ function render(){
     if(!kwTokens.length) return true;
     const searchIndex=getProductSearchIndex(r);
     const hay = `${searchIndex.main} ${getCachedSheetSearchLabel(sh)}`;
-    return kwTokens.every(t => hay.includes(t));
+    return khoMatch(searchIndex,kwTokens);
   });
   if(activeKpiView){
     results.sort((a,b)=>{
@@ -16644,7 +16652,7 @@ function getDefaultBuildUnit(title){
 function getBuildSelectedRows(){
   return [...selectedItems].filter(idx=>idx<0 || idx<DATA.length).map(idx=>{
     const isCustom=idx<0, r=isCustom?[]:DATA[idx], stock=isCustom?9999:Math.max(0,Number(r[5])||0);
-    const qty=Math.max(1,Math.min(Math.max(1,stock),Number(buildQtyByIndex.get(idx))||1));
+    const qty=Math.max(1,Math.min(Math.max(1,stock),Math.floor(Number(buildQtyByIndex.get(idx))||1)));
     const price=buildPriceByIndex.has(idx)?Math.max(0,Number(buildPriceByIndex.get(idx))||0):Math.max(0,Number(r[10])||0);
     const title=String(buildTitleByIndex.has(idx)?buildTitleByIndex.get(idx):(r[2]||(isCustom?"Sản phẩm khác":"Linh kiện"))).trim() || (isCustom?"Sản phẩm khác":"Linh kiện");
     const warranty=String(buildWarrantyByIndex.get(idx)||"").trim();
@@ -16680,7 +16688,9 @@ function updateBuildSummaryTotals(){
   if(count) count.textContent=`${rows.length} linh kiện · ${totals.totalQty} sản phẩm`;
   if(grand) grand.textContent=formatBuildMoney(totals.total);
   if(note) note.textContent=totals.missing?`Còn ${totals.missing} linh kiện chưa nhập giá`:`Nếu thêm 8% VAT = ${formatBuildMoney(totals.totalWithVat)}`;
-  if(grandWrap) grandWrap.classList.toggle("complete",totals.missing===0);
+  const unavailable=rows.filter(item=>!item.isCustom&&item.stock<item.qty);
+  if(note&&unavailable.length)note.textContent+=" · Chờ nhập hàng: "+unavailable.map(item=>item.code||item.title).join(", ");
+  if(grandWrap) grandWrap.classList.toggle("complete",totals.missing===0&&!unavailable.length);
   rows.forEach(item=>{
     const amount=document.getElementById(`buildAmount-${item.idx}`);
     if(amount) amount.textContent=formatBuildMoney(item.qty*item.price);
@@ -16769,12 +16779,17 @@ function setBuildItemQty(idx,value,input){
   const stock=idx<0?9999:Math.max(0,Number(DATA[idx]?.[5])||0);
   const qty=Math.max(1,Math.min(Math.max(1,stock),Math.floor(Number(value)||1)));
   buildQtyByIndex.set(idx,qty);
+  if(value!==""&&Number(value)>stock&&idx>=0)showToast(stock?"Kho chỉ còn "+stock+" chiếc. Đã cập nhật số lượng.":"Linh kiện đang hết hàng. Báo giá chỉ để tham khảo.",4000);
   if(input) input.value=String(qty);
   updateBuildSummaryTotals();
   updateBulkControls();
   saveBuildDraftToStorage();
 }
 function setBuildItemPrice(idx,value,input){
+  if(/[-−]/.test(String(value))||!Number.isSafeInteger(parseVndInput(value)*9999)){
+    if(input)input.value=formatVndInputValue(buildPriceByIndex.get(idx)??DATA[idx]?.[10]??0);
+    showToast("Đơn giá âm hoặc quá lớn. Đã giữ giá trước đó.",4000);return;
+  }
   const price=parseVndInput(value);
   buildPriceByIndex.set(idx,price);
   if(input) input.value=formatVndInputValue(price);
@@ -18381,11 +18396,21 @@ function updateSaleVatPreview(){
   const box = document.getElementById("saleVatPreview");
   const checked = document.getElementById("saleVat8")?.checked;
   if(!box) return;
-  if(!checked){ box.style.display="none"; box.textContent=""; return; }
+  if(!checked && document.getElementById("saleTxId").value){ box.style.display="none"; box.textContent=""; return; }
   const basePrice = Math.max(0,parseVndInput(document.getElementById("saleGia")?.value || "0")-(!document.getElementById("saleTxId")?.value?Number(document.getElementById("saleDiscount26")?.value||0):0));
-  const vatAmount = Math.round(basePrice * 0.08);
+  const vatAmount = checked ? Math.round(basePrice * 0.08) : 0;
   const finalPrice = basePrice + vatAmount;
-  box.textContent = `${fmt(basePrice)}/cái + 8% VAT: ${fmt(vatAmount)} = ${fmt(finalPrice)}/cái`;
+  if(!document.getElementById("saleGia").value.trim()&&!document.getElementById("saleTxId").value){box.textContent="Nhập giá bán để tính tổng tiền.";return;}
+  box.textContent = checked ? fmt(basePrice)+" + VAT 8% "+fmt(vatAmount)+" = "+fmt(finalPrice)+"/chiếc" : fmt(finalPrice)+"/chiếc";
+  if(document.getElementById("saleTxId").value) return;
+  const qty=Number(document.getElementById("saleQty").value);
+  const paid=document.getElementById("salePaid26").value.trim();
+  if(!Number.isSafeInteger(qty)||qty<1){box.textContent="Kiểm tra số lượng bán.";return;}
+  const total=qty*finalPrice;
+  box.textContent+=" · Tổng "+qty+" chiếc "+formatVndNumber(total)+" đ";
+  if(!paid) box.textContent+=" · Chưa rõ số tiền đã thu";
+  else if(!Number.isSafeInteger(Number(paid))||Number(paid)<0||Number(paid)>total) box.textContent+=" · Kiểm tra tiền đã thu";
+  else box.textContent+=Number(paid)===total?" · Đã thu đủ":" · Còn lại "+formatVndNumber(total-Number(paid))+" đ";
   box.style.display="block";
 }
 function getTransactionVatDetails(tx){
@@ -18500,7 +18525,7 @@ async function openSaleModal(idx){ if(!requireActionPermission("SALE","bán ho�
   await loadSaleUnitsForProduct(idx);
 }
 function renderSaleUnitPicker(){const box=document.getElementById("saleUnitPicker");if(!SALE_UNITS.length){box.innerHTML='<div class="form-live-hint">Sản phẩm này quản lý theo số lượng, không cần chọn mã từng chiếc.</div>';return;}box.innerHTML='<b style="font-size:11px;color:#922B21">Chọn đúng thiết bị bán:</b>'+SALE_UNITS.map(u=>`<label class="group-check"><input type="checkbox" value="${escapeHtml(u.id)}" onchange="syncSaleQtyFromUnits()"> ${escapeHtml(u.id)}${u.serial?` · ${escapeHtml(u.serial)}`:""}</label>`).join("");}
-function syncSaleQtyFromUnits(){const count=document.querySelectorAll('#saleUnitPicker input:checked').length;if(count)document.getElementById("saleQty").value=String(count);}
+function syncSaleQtyFromUnits(){const count=document.querySelectorAll('#saleUnitPicker input:checked').length;if(count)document.getElementById("saleQty").value=String(count);updateSaleVatPreview();}
 let restockSaving=false;
 function setRestockSaveState(state="idle"){
   const button=document.getElementById("restockSaveBtn");if(!button)return;
@@ -18518,6 +18543,13 @@ function openRestockModal(idx){ if(!requireActionPermission("RESTOCK","nhập th
   document.getElementById("restockGhi").value = "";
   document.getElementById("restockOverlay").classList.add("open");
 }
+function rememberConfirmedTx(tx,result){
+  if(result.savedTime) tx.time=result.savedTime;
+  if(result.version) tx.version=result.version;
+  const index=TX_DATA.findIndex(item=>String(item.id)===String(tx.id));
+  if(index<0) TX_DATA.unshift(tx);
+  else TX_DATA[index]={...TX_DATA[index],...tx};
+}
 async function saveRestock(){ if(!requireActionPermission("RESTOCK","nhập thêm hàng")||restockSaving) return;
   const idx = Number(document.getElementById("restockIdx").value);
   const r = DATA[idx];
@@ -18527,19 +18559,23 @@ async function saveRestock(){ if(!requireActionPermission("RESTOCK","nhập thê
   if(!r) return;
   if(!nv){ alert("Vui lòng chọn người nhập!"); return; }
   if(!Number.isInteger(qty) || qty<=0){ alert("Số lượng nhập phải là số nguyên lớn hơn 0!"); return; }
-  const tx = { id:document.getElementById("restockRequestId").value || newTransactionId(), ma:r[1], ten:r[2], sh:r[0], nv, kind:"IMPORT",qty:-qty, gia:0, ghi:`[NHẬP HÀNG] ${ghi || "Nhập thêm vào kho"}`, img:"", time:formatTxTime(new Date()), branch:r[13]||"Q2" };
+  const costField=document.getElementById("restockUnitCost");
+  if(!costField.checkValidity()||!costField.value.trim()||!Number.isSafeInteger(Number(costField.value))||Number(costField.value)<0){
+    alert("Hãy nhập giá một chiếc theo đồng. Nhập 0 nếu được tặng.");costField.focus();return;
+  }
+  const tx = { unitCost:Number(costField.value),id:document.getElementById("restockRequestId").value || newTransactionId(), ma:r[1], ten:r[2], sh:r[0], nv, kind:"IMPORT",qty:-qty, gia:0, ghi:`[NHẬP HÀNG] ${ghi || "Nhập thêm vào kho"}`, img:"", time:formatTxTime(new Date()), branch:r[13]||"Q2" };
   setRestockSaveState("saving");
   try{
     const result = await commitInventoryTransaction("RESTOCK",r,tx,{qty,unitCost:document.getElementById("restockUnitCost").value});
     tx.unitIds = Array.isArray(result.unitIds) ? result.unitIds : [];
     DATA[idx][5] = Number(result.stock);
     DATA[idx][6] = getStockStatusValue(DATA[idx][5],DATA[idx][12]);
-    TX_DATA.unshift(tx);
+    rememberConfirmedTx(tx,result);
     cacheAtomicInventoryState();
     closeOverlay("restockOverlay");
     render();
     showToast(`✅ Đã nhập thêm ${qty}: ${r[2]}`);
-  }catch(e){ setRestockSaveState("retry");setSyncBadge("error",String(e)); showToast("⚠️ Không nhập hàng: "+String(e),5000); }
+  }catch(e){ setRestockSaveState("retry");setSyncBadge("error",String(e)); showToast("⚠️ Chưa xác nhận nhập. Kiểm tra lịch sử trước khi tạo phiếu mới. "+String(e),5000); }
   finally{if(!document.getElementById("restockOverlay").classList.contains("open"))setRestockSaveState("idle");}
 }
 function transactionMatchesUpdate(saved,expected){
@@ -18585,6 +18621,13 @@ async function saveSale(){
   const warranty1 = resolveImageUrl(document.getElementById("saleWarranty1").value);
   const warranty2 = resolveImageUrl(document.getElementById("saleWarranty2").value);
   const timeInput = document.getElementById("saleTime").value;
+  if(!txId){
+    const paidField=document.getElementById("salePaid26");
+    const received=paidField.value.trim();
+    if(!document.getElementById("saleGia").value.trim()) return alert("Hãy nhập giá bán. Nhập 0 nếu tặng hàng.");
+    if(!document.getElementById("saleDiscount26").checkValidity()||!Number.isSafeInteger(discount)||discount<0||basePrice<0) return alert("Giảm giá mỗi chiếc phải từ 0 đến giá bán, tính theo đồng.");
+    if(!paidField.checkValidity()||(received!==""&&(!Number.isSafeInteger(Number(received))||Number(received)<0||Number(received)>gia*qty))) return alert("Tiền đã thu phải là số nguyên từ 0 đến tổng tiền dòng hàng.");
+  }
   if(!validateSheetImageValue(img,"Ảnh giao dịch")) return;
   if(!txId && (!Number.isInteger(qty) || qty <= 0)){
     alert("Số lượng xuất phải là số nguyên lớn hơn 0!");
@@ -18652,14 +18695,14 @@ async function saveSale(){
     const result = await commitInventoryTransaction("SALE",r,tx,{qty,unitIds:saleUnitIds});
     DATA[idx][5] = Number(result.stock);
     DATA[idx][6] = getStockStatusValue(DATA[idx][5],DATA[idx][12]);
-    TX_DATA.unshift(tx);
+    rememberConfirmedTx(tx,result);
     cacheAtomicInventoryState();
     setSaleSaveState("saved",false);
     await new Promise(resolve=>setTimeout(resolve,320));
     closeOverlay("saleOverlay");
     render();
     showToast(`✅ Đã ghi giao dịch: ${r[2]} x${qty}`);
-  }catch(e){ setSaleSaveState("retry",false); setSyncBadge("error",String(e)); showToast("⚠️ Không ghi giao dịch: "+String(e),5000); }
+  }catch(e){ setSaleSaveState("retry",false); setSyncBadge("error",String(e)); showToast("⚠️ Chưa xác nhận bán. Kiểm tra lịch sử trước khi tạo phiếu mới. "+String(e),5000); }
   if(!document.getElementById("saleOverlay").classList.contains("open")) setSaleSaveState("idle",false);
 }
 
@@ -19662,6 +19705,7 @@ async function deleteTX(id){
   if(!requireAdmin()) return;
   const tx = TX_DATA.find(t=>String(t.id)===String(id));
   if(!tx){ showToast("Không tìm thấy giao dịch"); return; }
+  if(!tx.version){await loadTXFromSheet();renderTxHistory();showToast("Hãy kiểm tra giao dịch vừa tải lại trước khi bấm xóa.",5000);return;}
   const txBranch = String(tx.branch || "Q2").trim().toUpperCase() === "Q5" ? "Q5" : "Q2";
   const idx = DATA.findIndex(r=>r[1]===tx.ma && (r[13]||"Q2")===txBranch);
   const qty = Number(tx.qty) || 0;
@@ -19686,7 +19730,7 @@ async function deleteTX(id){
   if(!confirm(confirmMsg)) return;
   try{
     await ensureAtomicApi();
-    const result = await resilientMutationPost("delete_inventory_transaction",{id,requestId:`delete-tx-${id}`},60000);
+    const result = await resilientMutationPost("delete_inventory_transaction",{id,expectedVersion:tx.version,requestId:`delete-tx-${id}`},60000);
     if(result.fingerprint) SERVER_DATA_FINGERPRINT=result.fingerprint;
     TX_DATA = TX_DATA.filter(t=>String(t.id)!==String(id));
     FULL_TX_HISTORY_BY_PRODUCT.forEach((items,key)=>FULL_TX_HISTORY_BY_PRODUCT.set(key,items.filter(t=>String(t.id)!==String(id))));
@@ -20259,7 +20303,7 @@ async function openAddModal(){ if(!requireActionPermission("PRODUCT_ADD","thêm 
   if(SHEET_API_URL&&!SERVER_PRODUCT_LINKS_FINGERPRINT) try{await loadProductLinks();}catch(e){showToast("⚠️ Chưa tải được liên kết sản phẩm: "+String(e),5000);return;}
   addModalReturnState = captureAddReturnState();
   const editIndex=document.getElementById("editIdx");
-  editIndex.value=""; delete editIndex.dataset.originalCode; delete editIndex.dataset.originalBranch; delete editIndex.dataset.pendingCreate; delete editIndex.dataset.pendingRequestId;
+  editIndex.openedProduct=null; editIndex.value=""; delete editIndex.dataset.originalCode; delete editIndex.dataset.originalBranch; delete editIndex.dataset.pendingCreate; delete editIndex.dataset.pendingRequestId;
   document.getElementById("editTitle").textContent = "➕ Thêm thiết bị mới";
   document.getElementById("fSaveBtn").disabled = false; document.getElementById("fSaveBtn").textContent = "💾 Lưu thiết bị";
   document.getElementById("fCondition").value = "";
@@ -20281,7 +20325,7 @@ async function openEditModal(idx,trigger){ if(!requireActionPermission("PRODUCT_
   const parts = splitNoteLocation(r[7]||"");
   const productCondition = getProductConditionFromTitle(r[2] || "");
   const editIndex=document.getElementById("editIdx");
-  editIndex.value=idx; editIndex.dataset.originalCode=String(r[1]||""); editIndex.dataset.originalBranch=String(r[13]||"Q2"); delete editIndex.dataset.pendingCreate; delete editIndex.dataset.pendingRequestId;
+  editIndex.openedProduct=r.slice(); editIndex.value=idx; editIndex.dataset.originalCode=String(r[1]||""); editIndex.dataset.originalBranch=String(r[13]||"Q2"); delete editIndex.dataset.pendingCreate; delete editIndex.dataset.pendingRequestId;
   document.getElementById("editTitle").textContent = "✏️ Sửa thiết bị";
   document.getElementById("fSaveBtn").disabled = false; document.getElementById("fSaveBtn").textContent = "💾 Lưu thiết bị";
   document.getElementById("fCondition").value = productCondition;
@@ -20349,6 +20393,10 @@ async function saveItem(){
     return;
   }
   const oldRow = savingExisting && idxNum >= 0 ? DATA[idxNum] : null;
+  if(savingExisting&&(!oldRow||(!editControl.dataset.pendingRequestId&&editControl.openedProduct&&!productRowsEqual(oldRow,editControl.openedProduct)))){
+    alert("Danh sách kho đã thay đổi. Hãy đóng và mở lại đúng sản phẩm trước khi sửa.");return;
+  }
+  if(savingExisting&&!editControl.openedProduct) editControl.openedProduct=oldRow.slice();
   const editIndex=document.getElementById("editIdx");
 	  const oldCode = !isCreating && idxNum >= 0 ? String(editIndex.dataset.originalCode || oldRow?.[1] || "") : "";
 	  const oldBranch = !isCreating && idxNum >= 0 ? String(editIndex.dataset.originalBranch || oldRow?.[13] || "Q2") : String(document.getElementById("fBranch").value || "Q2");
@@ -20366,6 +20414,10 @@ async function saveItem(){
     return;
   }
 const row = normalizeSheetRows([[sh,ma,ten,th,gia,ton,getStockStatusValue(ton, sapHet),mergeNoteLocation(ghiNote, vitri),grp,img,giaBan,quickTag,sapHet,document.getElementById("fBranch").value,warrantyImg1,warrantyImg2,warrantyTitle1,warrantyTitle2,warrantyImg3,warrantyImg4,warrantyTitle3,warrantyTitle4]])[0];
+const queuedProduct=editControl.dataset.pendingRequestId&&readSyncOutbox().find(item=>item.requestId===editControl.dataset.pendingRequestId);
+if(queuedProduct&&!productRowsEqual(queuedProduct.payload.row,row)){
+  alert("Bản trước đang chờ xác nhận. Hãy giữ nguyên nội dung khi thử lại hoặc đóng biểu mẫu và đồng bộ trước khi sửa tiếp.");return;
+}
 let shouldSaveDisplayConfig = formQuickConfigChanged;
 const saveButton = document.getElementById("fSaveBtn");
 if(saveButton){ saveButton.disabled = true; saveButton.textContent = "⏳ Đang lưu lên máy chủ..."; }
@@ -20390,7 +20442,7 @@ if(isCreating && !pendingCreate){
 
 	const mutationRequestId=String(editIndex.dataset.pendingRequestId||makeSyncRequestId("upsert_product"));
 	editIndex.dataset.pendingRequestId=mutationRequestId;
-	const saved = await saveProductRow(row, oldCode, oldBranch, oldRow ? oldRow.slice() : null,mutationRequestId);
+	const saved = await saveProductRow(row, oldCode, oldBranch, savingExisting ? editControl.openedProduct.slice() : null,mutationRequestId);
 	if(!saved){
   const saveError=saveProductRow.lastError;
   const pendingOperation=readSyncOutbox().find(item=>item.requestId===mutationRequestId&&!item.requiresReview);
@@ -20425,7 +20477,7 @@ if(isCreating && !pendingCreate){
   }
 	  return;
 	}
-	let postSaveWarning="";
+	let postSaveWarning=Number(row[5])!==ton?"Số tồn trên máy chủ là "+row[5]+". Đã giữ số này":"";
 	if(savingExisting&&oldRow&&Number(oldRow[5])!==Number(row[5])){
 	  try{await loadTXFromSheet();}catch(refreshError){postSaveWarning="Lịch sử sẽ tự tải lại sau";}
 	}
@@ -21345,12 +21397,13 @@ function closeCustomerPanel(){
   document.body.classList.remove("private-panel-open");
 }
 function scheduleCustomerSearch(){
+  customerSearchState.requestSeq++;customerSearchState.loading=true;customerSearchState.hasMore=false;renderCustomerSearch(true);
   clearTimeout(customerSearchTimer);
   const raw=String(document.getElementById("customerSearch")?.value||"").trim();
   customerSearchState.showAll=Boolean(raw);
-  customerSearchTimer=setTimeout(()=>loadCustomers(true,{query:raw,showAll:Boolean(raw)}).catch(()=>{}),280);
+  customerSearchTimer=setTimeout(()=>loadCustomers(true,{query:raw,showAll:Boolean(raw)}).catch(()=>{}),200);
 }
-async function showAllCustomerProfiles(){
+async function showAllCustomerProfiles(){clearTimeout(customerSearchTimer);
   const search=document.getElementById("customerSearch");
   const box=document.getElementById("customerResults");
   if(search) search.value="";
@@ -21387,7 +21440,7 @@ function renderCustomerSearch(showAll=customerSearchState.showAll,error=null){
   const raw = String(document.getElementById("customerSearch")?.value || "").trim();
   if(!raw&&!showAll){ box.innerHTML=""; return; }
   if(error){box.innerHTML=`<div class="customer-empty">⚠️ Không tải được khách hàng: ${escapeHtml(privateErrorText(error))}<br><button type="button" class="directory-retry" onclick="loadCustomers(true,{query:document.getElementById('customerSearch')?.value||'',showAll:true})">Thử lại</button></div>`;return;}
-  if(customerSearchState.loading&&!CUSTOMER_DATA.length){box.innerHTML='<div class="customer-empty">⏳ Đang tìm khách hàng...</div>';return;}
+  if(customerSearchState.loading&&(!customerSearchState.hasMore||!CUSTOMER_DATA.length)){box.innerHTML='<div class="customer-empty">⏳ Đang tìm khách hàng...</div>';return;}
   if(!CUSTOMER_DATA.length){
     box.innerHTML=raw?`<div class="customer-empty">Không tìm thấy khách hàng phù hợp với <b>${escapeHtml(raw)}</b>.<br>Có thể thêm mới ngay mà không phải cuộn danh sách.</div>`:'<div class="customer-empty">Chưa có hồ sơ khách hàng nào được lưu.</div>';
     return;
@@ -21905,8 +21958,9 @@ function renderPartnerServiceFilters(){
 }
 function setPartnerServiceFilter(value){partnerServiceFilter=String(value||"");renderPartnerServiceFilters();schedulePartnerSearch(true);}
 function schedulePartnerSearch(immediate=false){
+  partnerSearchState.requestSeq++;partnerSearchState.loading=true;partnerSearchState.hasMore=false;renderPartners();
   clearTimeout(partnerSearchTimer);
-  partnerSearchTimer=setTimeout(()=>loadPartners({reset:true}).catch(()=>{}),immediate?0:280);
+  partnerSearchTimer=setTimeout(()=>loadPartners({reset:true}).catch(()=>{}),immediate?0:200);
 }
 async function loadPartners(options={}){
   const append=Boolean(options.append);
@@ -21943,7 +21997,7 @@ function renderPartners(error=null){
   const district=partnerSearchState.district,query=partnerSearchState.query,statusLabel=partnerSearchState.status==="INACTIVE"?"đã ngưng":partnerSearchState.status==="ALL"?"mọi trạng thái":"đang hoạt động";
   document.getElementById("partnerSummary").textContent=`${partnerSearchState.matched} đối tác ${statusLabel}${district?` tại ${district}`:""}${partnerServiceFilter?` · ${partnerServiceFilter}`:""}${query?` · “${query}”`:""} · ${partnerSearchState.inactiveTotal} đã lưu trữ`;
   if(error){list.innerHTML=`<div class="partner-empty">⚠️ Không tải được đối tác: ${escapeHtml(privateErrorText(error))}<br><button type="button" class="directory-retry" onclick="loadPartners({reset:true})">Thử lại</button></div>`;return;}
-  if(partnerSearchState.loading&&!PARTNER_DATA.length){list.innerHTML='<div class="partner-empty">⏳ Đang tìm đối tác...</div>';return;}
+  if(partnerSearchState.loading&&(!partnerSearchState.hasMore||!PARTNER_DATA.length)){list.innerHTML='<div class="partner-empty">⏳ Đang tìm đối tác...</div>';return;}
   if(!PARTNER_DATA.length){list.innerHTML='<div class="partner-empty"><span><b>Chưa có đối tác phù hợp.</b><br>Đổi từ khóa/bộ lọc hoặc bấm “Thêm đối tác”.</span></div>';return;}
   const cards=PARTNER_DATA.map(item=>{
     const services=splitPartnerServices(item.services);
@@ -22413,14 +22467,30 @@ function updateLatestTimestampMarquees(){
     }
   });
 }
+function khoMatch(index,tokens){
+return tokens.every(t=>{
+if(!/^\d+(gb|tb|mb|mhz|hz|w)?$/.test(t))return index.main.includes(t)||(/[a-z0-9]/.test(t)&&index.compact.includes(t.replace(/[._-]/g,"")));
+let pos=index.flat.indexOf(t);
+while(pos>=0){if(!/\d/.test(index.flat[pos-1]||"")&&!/\d/.test(index.flat[pos+t.length]||""))return true;pos=index.flat.indexOf(t,pos+1)}
+return false;
+});
+}
+function billError(d){
+const money=v=>String(v??"").replace(/\D/g,"");
+const a=money(d.estimatedPriceFrom),b=money(d.estimatedPriceTo);
+return a&&b&&Number(a)>Number(b)?"Giá từ lớn hơn giá đến. Hãy kiểm tra khoảng giá trên bill.":"";
+}
 function getProductSearchIndex(row){
   if(!getProductSearchIndex.cache) getProductSearchIndex.cache=new WeakMap();
-  const signature=JSON.stringify([row?.[1],row?.[2],row?.[3],row?.[7],row?.[8],row?.[11],row?.[13]]);
+  const signature=JSON.stringify([row?.[0],row?.[1],row?.[2],row?.[3],row?.[7],row?.[8],row?.[11],row?.[13]]);
   const cached=getProductSearchIndex.cache.get(row);
   if(cached?.signature===signature) return cached;
   const values=[row?.[1]||"",row?.[2]||"",row?.[3]||"",row?.[7]||"",row?.[8]||"",row?.[11]||""];
   const result={signature,code:removeAccents(String(row?.[1]||"")),name:removeAccents(String(row?.[2]||"")),brand:removeAccents(String(row?.[3]||"")),main:removeAccents(values.join(" ")),suggestion:removeAccents([...values,row?.[13]||"Q2"].join(" "))};
-  getProductSearchIndex.cache.set(row,result);
+  result.main=result.suggestion+" "+getCachedSheetSearchLabel(row[0]);
+result.flat=result.main.replace(/(\d)\s+(gb|tb|mb|mhz|hz|w)\b/g,"$1$2");
+result.compact=result.code.replace(/[._\s-]/g,"");
+getProductSearchIndex.cache.set(row,result);
   return result;
 }
 function getCachedSheetSearchLabel(sheetKey){
@@ -22449,7 +22519,7 @@ function scheduleSearchResultsRender(){
   clearTimeout(searchRenderTimer);
   // Gợi ý phía trên đã cập nhật tức thì; chỉ dựng danh sách nặng một lần sau
   // khi người dùng ngừng gõ trong một nhịp ngắn.
-  searchRenderTimer=setTimeout(renderSearchResultsSmooth,420);
+  searchRenderTimer=setTimeout(renderSearchResultsSmooth,120);
 }
 const SEARCH_PLACEHOLDER_FALLBACK = [
   "SSD 128GB",
@@ -22649,8 +22719,8 @@ function scheduleSearchSuggestionsRender(value){
   if(!query.trim()){closeSearchSuggestions();return;}
   searchSuggestionRenderTimer=setTimeout(()=>{
     if(activeKpiView) closeSearchSuggestions();
-    else renderSearchSuggestions(query);
-  },140);
+    else if(document.getElementById("search").value===query)renderSearchSuggestions(query);
+  },45);
 }
 function renderSearchSuggestions(value){
   const box = document.getElementById("searchSuggestions");
@@ -22662,7 +22732,7 @@ function renderSearchSuggestions(value){
     const searchIndex=getProductSearchIndex(r);
     const {code,name,brand}=searchIndex;
     if(currentBranch!=="ALL" && String(r[13]||"Q2")!==currentBranch) return null;
-    if(!tokens.every(token=>searchIndex.suggestion.includes(token))) return null;
+    if(!khoMatch(searchIndex,tokens)) return null;
     let score = 5;
     if(code===query) score=0;
     else if(code.startsWith(query)) score=1;
@@ -22705,7 +22775,7 @@ function selectSearchSuggestion(idx){
   setTimeout(()=>jumpToInventoryItem(idx),80);
 }
 document.getElementById("search").addEventListener("input", function(){
-  searchQ=this.value;
+  searchQ=this.value;closeSearchSuggestions();
   scheduleSearchSuggestionsRender(searchQ);
   if(searchQ.trim()){
     quickGroupFilter=null;
@@ -22754,7 +22824,7 @@ document.addEventListener("pointerdown", function(e){
 document.addEventListener("click", function(e){ if(!e.target.closest(".search-box")) closeSearchSuggestions(); });
 document.getElementById("adminPass").addEventListener("keydown", function(e){ if(e.key==="Enter") submitAdminPass(); });
 document.querySelector(".title").addEventListener("click", handleOwnerTap);
-document.addEventListener("pointerdown",event=>{if(!event.target.closest(".title-text,.title-logo-slot"))resetOwnerTaps();},true);
+document.addEventListener("pointerdown",event=>{if(!event.target.closest(".title-text"))resetOwnerTaps();},true);
 document.addEventListener("visibilitychange",resetOwnerTaps);
 function installAdminWindowTraffic(){
   const selectors=[
@@ -24219,9 +24289,9 @@ function inferQuickQuoteUnit(name){
   if(/\b(thue bao nam|cuoc nam|bao hanh nam|hang nam)\b/.test(text))return "Năm";
   return "Cái";
 }
-function renderQuickQuoteItemEditors(){const host=document.getElementById("quickQuoteItems");if(!host)return;host.innerHTML=quickQuoteItems.map((item,index)=>`<div class="quick-quote-item-editor"><strong>${index+1}</strong><input data-quote-name type="text" maxlength="180" value="${escapeHtml(item.name)}" placeholder="Tên hàng hóa" aria-label="Tên hàng hóa ${index+1}" oninput="setQuickQuoteItem(${index},'name',this.value,this)"><input data-quote-unit type="text" list="quickQuoteUnitOptions" maxlength="20" value="${escapeHtml(item.unit)}" placeholder="ĐVT" aria-label="Đơn vị tính ${index+1}" oninput="setQuickQuoteItem(${index},'unit',this.value,this)"><input data-quote-qty type="number" min="1" max="9999" value="${item.qty}" aria-label="Số lượng ${index+1}" oninput="setQuickQuoteItem(${index},'qty',this.value)"><input data-quote-price type="text" inputmode="numeric" value="${escapeHtml(item.price)}" placeholder="Đơn giá" aria-label="Đơn giá ${index+1}" oninput="setQuickQuoteItem(${index},'price',this.value,this)"><button class="quick-quote-remove" type="button" title="Xóa hàng" aria-label="Xóa hàng ${index+1}" onclick="removeQuickQuoteItem(${index})">×</button><label class="quick-quote-image-picker"><input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Chọn ảnh hàng hóa ${index+1}" onchange="handleQuickQuoteImage(${index},this)"><span class="quick-quote-image-button">CHỌN ẢNH</span><span class="quick-quote-image-name">${escapeHtml(item.imageName||"Chưa chọn ảnh")}</span></label>${item.image?`<div class="quick-quote-image-adjust"><label><span>Kích thước <output data-image-adjust-value="scale">${item.imageScale||100}%</output></span><input type="range" min="50" max="200" step="1" value="${item.imageScale||100}" aria-label="Kích thước ảnh hàng hóa ${index+1}" oninput="setQuickQuoteImageAdjust(${index},'imageScale',this.value,this)"></label><label><span>Vị trí ngang <output data-image-adjust-value="x">${item.imageX||0}</output></span><input type="range" min="-50" max="50" step="1" value="${item.imageX||0}" aria-label="Vị trí ngang ảnh hàng hóa ${index+1}" oninput="setQuickQuoteImageAdjust(${index},'imageX',this.value,this)"></label><label><span>Vị trí dọc <output data-image-adjust-value="y">${item.imageY||0}</output></span><input type="range" min="-50" max="50" step="1" value="${item.imageY||0}" aria-label="Vị trí dọc ảnh hàng hóa ${index+1}" oninput="setQuickQuoteImageAdjust(${index},'imageY',this.value,this)"></label></div>`:""}</div>`).join("");}
+function renderQuickQuoteItemEditors(){const host=document.getElementById("quickQuoteItems");if(!host)return;host.innerHTML=quickQuoteItems.map((item,index)=>`<div class="quick-quote-item-editor"><strong>${index+1}</strong><input data-quote-name type="text" maxlength="180" value="${escapeHtml(item.name)}" placeholder="Tên hàng hóa" aria-label="Tên hàng hóa ${index+1}" oninput="setQuickQuoteItem(${index},'name',this.value,this)"><input data-quote-unit type="text" list="quickQuoteUnitOptions" maxlength="20" value="${escapeHtml(item.unit)}" placeholder="ĐVT" aria-label="Đơn vị tính ${index+1}" oninput="setQuickQuoteItem(${index},'unit',this.value,this)"><input data-quote-qty type="number" min="1" max="9999" value="${item.qty}" aria-label="Số lượng ${index+1}" oninput="setQuickQuoteItem(${index},'qty',this.value,this)" onblur="this.value=quickQuoteItems[${index}].qty"><input data-quote-price type="text" inputmode="numeric" value="${escapeHtml(item.price)}" placeholder="Đơn giá" aria-label="Đơn giá ${index+1}" oninput="setQuickQuoteItem(${index},'price',this.value,this)"><button class="quick-quote-remove" type="button" title="Xóa hàng" aria-label="Xóa hàng ${index+1}" onclick="removeQuickQuoteItem(${index})">×</button><label class="quick-quote-image-picker"><input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Chọn ảnh hàng hóa ${index+1}" onchange="handleQuickQuoteImage(${index},this)"><span class="quick-quote-image-button">CHỌN ẢNH</span><span class="quick-quote-image-name">${escapeHtml(item.imageName||"Chưa chọn ảnh")}</span></label>${item.image?`<div class="quick-quote-image-adjust"><label><span>Kích thước <output data-image-adjust-value="scale">${item.imageScale||100}%</output></span><input type="range" min="50" max="200" step="1" value="${item.imageScale||100}" aria-label="Kích thước ảnh hàng hóa ${index+1}" oninput="setQuickQuoteImageAdjust(${index},'imageScale',this.value,this)"></label><label><span>Vị trí ngang <output data-image-adjust-value="x">${item.imageX||0}</output></span><input type="range" min="-50" max="50" step="1" value="${item.imageX||0}" aria-label="Vị trí ngang ảnh hàng hóa ${index+1}" oninput="setQuickQuoteImageAdjust(${index},'imageX',this.value,this)"></label><label><span>Vị trí dọc <output data-image-adjust-value="y">${item.imageY||0}</output></span><input type="range" min="-50" max="50" step="1" value="${item.imageY||0}" aria-label="Vị trí dọc ảnh hàng hóa ${index+1}" oninput="setQuickQuoteImageAdjust(${index},'imageY',this.value,this)"></label></div>`:""}</div>`).join("");}
 function setQuickQuoteImageAdjust(index,key,value,input){const item=quickQuoteItems[index];if(!item||!['imageScale','imageX','imageY'].includes(key))return;const limits=key==='imageScale'?[50,200]:[-50,50];item[key]=Math.max(limits[0],Math.min(limits[1],Number(value)||0));const output=input?.parentElement?.querySelector('output');if(output)output.textContent=key==='imageScale'?`${item[key]}%`:String(item[key]);updateQuickQuotePreview(true);}
-function setQuickQuoteItem(index,key,value,input){const item=quickQuoteItems[index];if(!item)return;if(key==="qty")item.qty=Math.max(1,Math.min(9999,Math.floor(Number(value)||1)));else if(key==="price"){const digits=String(value||"").replace(/\D/g,"").slice(0,10);item.price=digits?Number(digits).toLocaleString("vi-VN"):"";if(input)input.value=item.price;}else if(key==="unit"){item.unit=String(value||"").slice(0,20);item.unitManual=true;}else if(key==="name"){item.name=String(value||"").slice(0,180);if(!item.unitManual){item.unit=inferQuickQuoteUnit(item.name);const unitInput=input?.closest(".quick-quote-item-editor")?.querySelector("[data-quote-unit]");if(unitInput)unitInput.value=item.unit;}}else item[key]=String(value||"").slice(0,key==="image"?800:180);updateQuickQuotePreview(true);}
+function setQuickQuoteItem(index,key,value,input){const item=quickQuoteItems[index];if(!item)return;if(key==="qty"){item.qty=Math.max(1,Math.min(9999,Math.floor(Number(value)||1)));if(input&&value!==""&&String(item.qty)!==value){input.value=item.qty;showToast("Số lượng từ 1 đến 9.999",3500);}}else if(key==="price"){const digits=String(value??"").replace(/\D/g,"");if(digits.length>10||String(value).includes("-")){if(input)input.value=item.price;showToast("Đơn giá không âm, tối đa 10 chữ số. Đã giữ giá trước đó.",4500);return;}item.price=digits?Number(digits).toLocaleString("vi-VN"):"";if(input)input.value=item.price;}else if(key==="unit"){item.unit=String(value||"").slice(0,20);item.unitManual=true;}else if(key==="name"){item.name=String(value||"").slice(0,180);if(!item.unitManual){item.unit=inferQuickQuoteUnit(item.name);const unitInput=input?.closest(".quick-quote-item-editor")?.querySelector("[data-quote-unit]");if(unitInput)unitInput.value=item.unit;}}else item[key]=String(value||"").slice(0,key==="image"?800:180);updateQuickQuotePreview(true);}
 async function normalizeQuickQuoteImage(file){
   const targetWidth=912,targetHeight=576,padding=20;
   let source=null,sourceWidth=0,sourceHeight=0,objectUrl="";
@@ -24281,6 +24351,13 @@ function updateQuickQuotePreview(save=true){
   const invoiceInfo=document.getElementById("quickQuoteInvoiceInfo"),invoiceValues={invoiceCustomer:String(data.invoiceCustomer||"").trim(),invoicePhone:String(data.invoicePhone||"").trim(),invoiceCompany:String(data.invoiceCompany||"").trim(),invoiceAddress:String(data.invoiceAddress||"").trim(),invoiceTaxCode:String(data.invoiceTaxCode||"").trim()};
   if(invoiceInfo){const invoiceRows=[["invoiceCustomer","TÊN KHÁCH HÀNG",invoiceValues.invoiceCustomer],["invoicePhone","SỐ ĐIỆN THOẠI",invoiceValues.invoicePhone],["invoiceCompany","CÔNG TY",invoiceValues.invoiceCompany],["invoiceAddress","ĐỊA CHỈ",invoiceValues.invoiceAddress],["invoiceTaxCode","MÃ SỐ THUẾ",invoiceValues.invoiceTaxCode]].filter(([key,,value])=>value&&isQuickQuoteVisible(key));invoiceInfo.hidden=!invoiceRows.length;invoiceInfo.innerHTML=invoiceRows.length?`<div class="quick-quote-invoice-grid">${invoiceRows.map(([,label,value])=>`<div class="quick-quote-invoice-item"><b>${label}:</b> ${escapeHtml(value)}</div>`).join("")}</div>`:"";}
   const body=document.getElementById("quickQuoteTableBody");if(body)body.innerHTML=shown.map((item,index)=>{const price=Number(String(item.price||"").replace(/\D/g,""))||0,qty=Math.max(1,Number(item.qty)||1),amount=qty*price;total+=amount;const image=String(item.image||"").trim(),scale=Math.max(50,Math.min(200,Number(item.imageScale)||100)),x=Math.max(-50,Math.min(50,Number(item.imageX)||0)),y=Math.max(-50,Math.min(50,Number(item.imageY)||0));return `<tr><td class="center">${index+1}</td><td>${escapeHtml(item.name||"—")}</td><td class="center">${escapeHtml(item.unit||"Cái")}</td><td class="center">${qty}</td><td class="money">${price?price.toLocaleString("vi-VN"):"—"}</td><td class="money">${amount?amount.toLocaleString("vi-VN"):"—"}</td><td data-quote-column="productImages">${image?`<div class="quick-quote-image-frame"><img src="${escapeHtml(image)}" alt="Ảnh sản phẩm" style="transform:translate(${x}%,${y}%) scale(${scale/100})" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'quote-image-empty\'>Không tải được ảnh</div>'"></div>`:`<div class="quote-image-empty">Không có ảnh</div>`}</td></tr>`;}).join("");
+  const missingPrices=rows.filter(row=>!String(row.price??"").trim()).length;
+  const editor=document.getElementById("quickQuoteItems");
+  if(editor){
+    let warning=document.getElementById("quoteMissingPrices");
+    if(!warning){warning=document.createElement("div");warning.id="quoteMissingPrices";warning.setAttribute("role","status");warning.style.cssText="color:#92400e;background:#fff7df;padding:8px;border-radius:8px;font-size:13px";editor.before(warning);}
+    warning.hidden=!missingPrices;warning.textContent=missingPrices?"Còn "+missingPrices+" dòng chưa có đơn giá. Tổng tiền tạm tính chưa gồm các dòng này.":"";
+  }
   const vat=Math.round(total*8/100),grand=total+vat;document.getElementById("quickQuoteTotal").textContent=`${total.toLocaleString("vi-VN")} VNĐ`;document.getElementById("quickQuoteVat").textContent=`${vat.toLocaleString("vi-VN")} VNĐ`;document.getElementById("quickQuoteGrandTotal").textContent=`${grand.toLocaleString("vi-VN")} VNĐ`;document.getElementById("quickQuoteMoneyWords").textContent=quickQuoteMoneyWords(grand);for(const [key,selector] of [["subtotal",".quick-quote-financial-row.subtotal"],["vat",".quick-quote-financial-row.vat"],["grandTotal",".quick-quote-financial-row.grand"],["moneyWords",".quick-quote-money-words"]]){const node=document.querySelector(selector);if(node)node.hidden=!isQuickQuoteVisible(key);}document.querySelectorAll("[data-quote-column=productImages]").forEach(node=>node.classList.toggle("quote-column-hidden",!isQuickQuoteVisible("productImages")));const finances=document.querySelector(".quick-quote-financials");if(finances)finances.hidden=false;requestAnimationFrame(updateQuickQuoteFit);if(save)saveQuickQuoteDraft();
 }
 function updateQuickQuoteFit(){const paper=document.getElementById("quickQuotePaper");if(!paper)return {overflow:false,height:0,maxHeight:0};const landscape=quickQuotePaperOrientation==="landscape",maxHeight=Math.ceil((paper.offsetWidth||920)*(landscape?210/297:297/210));const height=Math.ceil(paper.scrollHeight);paper.classList.remove("quick-quote-overflow");return {overflow:height>maxHeight+3,height,maxHeight};}
@@ -24564,7 +24641,7 @@ function readReceiptForm(){
 function saveReceiptDraft(){
   try{localStorage.setItem(RECEIPT_DRAFT_KEY,JSON.stringify(readReceiptForm()));}catch(_error){}
 }
-async function downloadReceiptPdf(button){
+async function downloadReceiptPdf(button){const priceWarning=billError(readReceiptForm());if(priceWarning){showToast(priceWarning,5000);return;}
   loadReceiptDisplaySettings();
   const paper=document.getElementById("receiptPaper");if(!paper)return;
   const oldHtml=button?.innerHTML||"";
@@ -24679,11 +24756,11 @@ function resetReceiptDraft(){
   try{localStorage.removeItem(RECEIPT_DRAFT_KEY);}catch(_error){}
   fillReceiptForm(createReceiptIdentity());saveReceiptDraft();document.getElementById("receiptCustomer")?.focus();
 }
-function showReceiptPreview(){
+function showReceiptPreview(){const priceWarning=billError(readReceiptForm());if(priceWarning){showToast(priceWarning,5000);return;}
   updateReceiptPreview(true);
   document.querySelector(".receipt-preview-wrap")?.scrollIntoView({behavior:"smooth",block:"start"});
 }
-async function captureReceiptImage(button){
+async function captureReceiptImage(button){const priceWarning=billError(readReceiptForm());if(priceWarning){showToast(priceWarning,5000);return;}
   const paper=document.getElementById("receiptPaper");if(!paper)return;
   const oldHtml=button?.innerHTML||"CHỤP BILL";
   try{
