@@ -9222,7 +9222,7 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
 </div>
 
 <div class="edge-action-tooltip" id="edgeActionTooltip" role="tooltip" aria-hidden="true"></div>
-<div class="edge-tool-lock" id="edgeToolLock" aria-hidden="true" onclick="if(event.target===this)closeEdgeToolLock()"><form class="edge-tool-lock-card" id="edgeToolLockCard" onsubmit="event.preventDefault();submitEdgeToolPassword()"><div class="edge-tool-login-tab">ĐĂNG NHẬP</div><header class="edge-tool-login-head"><h3 id="edgeToolLockTitle">MỞ CÔNG CỤ</h3><p>Xác thực quyền truy cập để tiếp tục</p></header><div class="edge-tool-login-body"><label class="edge-tool-login-field"><span>Email</span><div class="edge-tool-email-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="m4 7 8 6 8-6"></path></svg><input id="edgeToolEmail" type="email" value="chuongit.com@gmail.com" autocomplete="username" aria-label="Email đăng nhập" oninput="scheduleEdgeToolAutoUnlock()"></div></label><label class="edge-tool-login-field"><span>Mật khẩu</span><div class="edge-tool-password-wrap"><svg class="edge-tool-password-key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"></circle><path d="m12 12 8 0M17 12v3M20 12v2"></path></svg><input id="edgeToolPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" aria-label="Mật khẩu mở công cụ" oninput="scheduleEdgeToolAutoUnlock()" onkeydown="updateCapsLockHint(event,'edgeToolCapsLock')" onkeyup="updateCapsLockHint(event,'edgeToolCapsLock')" onblur="hideCapsLockHint('edgeToolCapsLock')"><button class="edge-tool-password-toggle" id="edgeToolPasswordToggle" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEdgeToolPassword()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></div></label><div class="caps-lock-warning edge-tool-caps" id="edgeToolCapsLock" role="status" aria-live="polite" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 10h4v4h6v-4h4l-7-7Z"></path><path d="M7 19h10"></path></svg><span>Caps Lock đang bật</span></div><div class="edge-tool-lock-error" id="edgeToolLockError" aria-live="polite"></div><div class="edge-tool-lock-actions"><button class="edge-tool-lock-cancel" type="button" onclick="closeEdgeToolLock()">HỦY</button><button class="edge-tool-lock-open" id="edgeToolUnlockButton" type="submit"><span>ĐĂNG NHẬP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div></div></form></div>
+<div class="edge-tool-lock" id="edgeToolLock" aria-hidden="true" onclick="if(event.target===this)closeEdgeToolLock()"><form class="edge-tool-lock-card" id="edgeToolLockCard" onsubmit="event.preventDefault();submitEdgeToolPassword()"><div class="edge-tool-login-tab">ĐĂNG NHẬP</div><header class="edge-tool-login-head"><h3 id="edgeToolLockTitle">MỞ CÔNG CỤ</h3><p>Xác thực quyền truy cập để tiếp tục</p></header><div class="edge-tool-login-body"><label class="edge-tool-login-field"><span>Mật khẩu</span><div class="edge-tool-password-wrap"><svg class="edge-tool-password-key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"></circle><path d="m12 12 8 0M17 12v3M20 12v2"></path></svg><input id="edgeToolPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" aria-label="Mật khẩu mở công cụ" oninput="scheduleEdgeToolAutoUnlock()" onkeydown="updateCapsLockHint(event,'edgeToolCapsLock')" onkeyup="updateCapsLockHint(event,'edgeToolCapsLock')" onblur="hideCapsLockHint('edgeToolCapsLock')"><button class="edge-tool-password-toggle" id="edgeToolPasswordToggle" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEdgeToolPassword()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></div></label><div class="caps-lock-warning edge-tool-caps" id="edgeToolCapsLock" role="status" aria-live="polite" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 10h4v4h6v-4h4l-7-7Z"></path><path d="M7 19h10"></path></svg><span>Caps Lock đang bật</span></div><div class="edge-tool-lock-error" id="edgeToolLockError" aria-live="polite"></div><div class="edge-tool-lock-actions"><button class="edge-tool-lock-cancel" type="button" onclick="closeEdgeToolLock()">HỦY</button><button class="edge-tool-lock-open" id="edgeToolUnlockButton" type="submit"><span>ĐĂNG NHẬP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div></div></form></div>
 <button class="quote-edge-btn" id="quoteEdgeButton" type="button" aria-label="Tạo báo giá" aria-haspopup="dialog" data-edge-tooltip="TẠO BÁO GIÁ" onmouseenter="showEdgeActionTooltip(this)" onmouseleave="hideEdgeActionTooltip()" onfocus="showEdgeActionTooltip(this)" onblur="hideEdgeActionTooltip()" onclick="requestEdgeToolAccess('quote')">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M9 11h6M9 15h6M9 19h4"/></svg>
   <span class="quote-edge-label">BÁO GIÁ</span>
@@ -11188,7 +11188,7 @@ async function checkAdminSession(){
 
 // Dòng URL duy nhất
 const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby6YH69F7sfO1ZoUJsDm4BeX6Luj2GrhUfYWWJWNvqjraAEhkBck16EphrPBBm1BT3YqA/exec";
-const REQUIRED_API_VERSION = "2026.12.28-reporting-2";
+const REQUIRED_API_VERSION = "2026.12.30-auth-split-1";
 // Apps Script có thể phải chờ khóa ghi khi nhiều thao tác diễn ra gần nhau.
 // 45 giây dài hơn thời gian chờ khóa phía máy chủ, tránh báo lỗi giả trong khi Sheet vẫn đang ghi.
 const SHEET_TIMEOUT_MS = 45000;
@@ -24189,8 +24189,8 @@ function requestEdgeToolAccess(tool){
   const names={quote:"TẠO BÁO GIÁ",receipt:"TẠO PHIẾU NHẬN",reminder:"TẠO GHI CHÚ NHẮC HẸN"};
   if(!names[tool])return;
   pendingEdgeTool=tool;hideEdgeActionTooltip();if(tool==="reminder")hideReminderHoverPreview();
-  const lock=document.getElementById("edgeToolLock"),input=document.getElementById("edgeToolPassword"),email=document.getElementById("edgeToolEmail"),error=document.getElementById("edgeToolLockError"),title=document.getElementById("edgeToolLockTitle");
-  if(title)title.textContent=names[tool];if(email)email.value="chuongit.com@gmail.com";if(input){input.value="";input.disabled=false;input.type="password";}if(error)error.textContent="";
+  const lock=document.getElementById("edgeToolLock"),input=document.getElementById("edgeToolPassword"),error=document.getElementById("edgeToolLockError"),title=document.getElementById("edgeToolLockTitle");
+  if(title)title.textContent=names[tool];if(input){input.value="";input.disabled=false;input.type="password";}if(error)error.textContent="";
   document.getElementById("edgeToolPasswordToggle")?.classList.remove("password-visible");hideCapsLockHint("edgeToolCapsLock");
   lock?.classList.add("open");lock?.setAttribute("aria-hidden","false");setTimeout(()=>input?.focus(),50);
 }
@@ -24205,24 +24205,43 @@ function renderPasswordVisibilityIcon(button,visible){
 function togglePasswordVisibility(inputId,button){const input=document.getElementById(inputId);if(!input)return;input.type=input.type==="password"?"text":"password";renderPasswordVisibilityIcon(button,input.type==="text");input.focus();}
 function toggleEdgeToolPassword(){togglePasswordVisibility("edgeToolPassword",document.getElementById("edgeToolPasswordToggle"));}
 function scheduleEdgeToolAutoUnlock(){
-  clearTimeout(edgeToolAutoUnlockTimer);
-  const input=document.getElementById("edgeToolPassword"),email=document.getElementById("edgeToolEmail"),error=document.getElementById("edgeToolLockError");if(error)error.textContent="";
-  if(String(email?.value||"").trim().toLowerCase()==="chuongit.com@gmail.com"&&String(input?.value||"")==="pvc")edgeToolAutoUnlockTimer=setTimeout(()=>submitEdgeToolPassword(),120);
+  const error=document.getElementById("edgeToolLockError");
+  if(error)error.textContent="";
 }
-function closeEdgeToolLock(){clearTimeout(edgeToolAutoUnlockTimer);const lock=document.getElementById("edgeToolLock"),input=document.getElementById("edgeToolPassword");lock?.classList.remove("open");lock?.setAttribute("aria-hidden","true");if(input){input.value="";input.type="password";}renderPasswordVisibilityIcon(document.getElementById("edgeToolPasswordToggle"),false);hideCapsLockHint("edgeToolCapsLock");pendingEdgeTool="";}
+function closeEdgeToolLock(){
+  clearTimeout(edgeToolAutoUnlockTimer);
+  const lock=document.getElementById("edgeToolLock"),input=document.getElementById("edgeToolPassword");
+  lock?.classList.remove("open");lock?.setAttribute("aria-hidden","true");
+  if(input){input.value="";input.type="password";}
+  renderPasswordVisibilityIcon(document.getElementById("edgeToolPasswordToggle"),false);
+  hideCapsLockHint("edgeToolCapsLock");pendingEdgeTool="";
+}
 let edgeToolLoginBusy=false;
 async function submitEdgeToolPassword(){
   if(edgeToolLoginBusy)return;
-  const input=document.getElementById("edgeToolPassword"),email=document.getElementById("edgeToolEmail"),error=document.getElementById("edgeToolLockError"),tool=pendingEdgeTool,card=document.getElementById("edgeToolLockCard"),button=document.getElementById("edgeToolUnlockButton");
-  const validEmail=String(email?.value||"").trim().toLowerCase()==="chuongit.com@gmail.com",validPassword=String(input?.value||"")==="pvc";
-  if(!validEmail||!validPassword){if(error)error.textContent="Email hoặc mật khẩu không đúng.";card?.classList.remove("shake");void card?.offsetWidth;card?.classList.add("shake");setTimeout(()=>card?.classList.remove("shake"),360);if(!validEmail)email?.focus();else input?.select();return;}
+  const input=document.getElementById("edgeToolPassword"),error=document.getElementById("edgeToolLockError"),
+    tool=pendingEdgeTool,button=document.getElementById("edgeToolUnlockButton");
+  if(!["quote","receipt"].includes(tool))return;
+  const password=String(input?.value||"");
+  if(!password){if(error)error.textContent="Vui lòng nhập mật khẩu.";input?.focus();return;}
   edgeToolLoginBusy=true;
   if(button){button.disabled=true;button.classList.add("is-loading");button.innerHTML='<span class="edge-tool-login-spinner" aria-hidden="true"></span><span>ĐANG ĐĂNG NHẬP…</span>';}
-  await new Promise(resolve=>setTimeout(resolve,520));
-  closeEdgeToolLock();
-  if(button){button.disabled=false;button.classList.remove("is-loading");button.innerHTML='<span>ĐĂNG NHẬP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>';}
-  edgeToolLoginBusy=false;
-  if(tool==="quote")openQuickQuotePanel();else if(tool==="receipt")openReceiptPanel();else if(tool==="reminder")openReminderPanel();
+  try{
+    const result=await fetchSheetJson(SHEET_API_URL,{
+      method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:"verify_document_tool",tool,password,clientId:LOGIN_CLIENT_ID})
+    },30000);
+    if(!result.ok||result.tool!==tool)throw new Error("Không xác thực được công cụ");
+    if(pendingEdgeTool!==tool)return;
+    closeEdgeToolLock();
+    if(tool==="quote")openQuickQuotePanel();else openReceiptPanel();
+  }catch(e){
+    if(error)error.textContent=String(e).includes("DOCUMENT_TOOL_LOGIN_FAILED")?"Mật khẩu không đúng.":String(e).includes("RATE_LIMIT")?"Vui lòng đợi một phút rồi thử lại.":"Không thể xác thực. Vui lòng kiểm tra kết nối và phiên bản API.";
+    input?.select();
+  }finally{
+    edgeToolLoginBusy=false;
+    if(button){button.disabled=false;button.classList.remove("is-loading");button.innerHTML='<span>ĐĂNG NHẬP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>';}
+  }
 }
 let quickQuoteLoaded=false;
 let quickQuoteItems=[];
