@@ -25453,16 +25453,20 @@ function documentExcelColor(value){
   if(/^#[\da-f]{6}$/i.test(value||""))return "FF"+value.slice(1).toUpperCase();
   return null;
 }
-function documentExcelStyle(node){
+function documentExcelStyle(node,quote=false){
   const s=getComputedStyle(node),b={};
   for(const side of ["top","right","bottom","left"]){
     const cap=side[0].toUpperCase()+side.slice(1),color=documentExcelColor(s["border"+cap+"Color"]);
     if(color&&parseFloat(s["border"+cap+"Width"])>0&&s["border"+cap+"Style"]!=="none")
       b[side]={style:s["border"+cap+"Style"]==="dashed"?"dashed":parseFloat(s["border"+cap+"Width"])>=2?"medium":"thin",color:{argb:color}};
   }
-  const family=String(s.fontFamily||"").split(",")[0].replace(/["']/g,"").trim();
+  const families=String(s.fontFamily||"").split(",").map(f=>f.replace(/["']/g,"").trim());
+  const family=quote?(families.find(f=>/^(Arial|Georgia|Times New Roman|Segoe UI|Tahoma|Calibri|Roboto|Helvetica Neue)$/i.test(f))||"Segoe UI"):families[0];
+  const weight=parseInt(s.fontWeight)|| (s.fontWeight==="bold"?700:400);
+  // Excel has no numeric font weight. Use the matching heavy Segoe face for the quote's 800–950 headings.
+  const heavy=quote&&weight>=800&&/^Segoe UI$/i.test(family);
   const horizontal=s.textAlign==="right"||s.justifyContent==="flex-end"?"right":s.textAlign==="center"||s.justifyContent==="center"?"center":"left";
-  return {fill:documentExcelColor(s.backgroundColor),borders:b,font:{name:/Arial|Georgia|Times New Roman|Segoe UI|Tahoma/i.test(family)?family:"Arial",size:Math.max(6,Number((parseFloat(s.fontSize)*.75||10).toFixed(1))),bold:parseInt(s.fontWeight)>=600||s.fontWeight==="bold",italic:s.fontStyle==="italic",color:{argb:documentExcelColor(s.color)||"FF142018"}},alignment:{horizontal,vertical:"middle",wrapText:true},transform:s.textTransform};
+  return {fill:documentExcelColor(s.backgroundColor),borders:b,font:{name:heavy?"Segoe UI Black":(quote?/Arial|Georgia|Times New Roman|Segoe UI|Tahoma|Calibri|Roboto|Helvetica Neue/i:/Arial|Georgia|Times New Roman|Segoe UI|Tahoma/i).test(family)?family:"Arial",size:Math.max(6,Number((parseFloat(s.fontSize)*.75||10).toFixed(1))),bold:!heavy&&weight>=600,italic:s.fontStyle==="italic",color:{argb:documentExcelColor(s.color)||"FF142018"}},alignment:{horizontal,vertical:"middle",wrapText:true},transform:s.textTransform};
 }
 function documentExcelSnapshot(paper,kind){
   const root=paper.getBoundingClientRect(),width=Math.ceil(Math.max(root.width,paper.scrollWidth)),height=Math.ceil(Math.max(root.height,paper.scrollHeight));
@@ -25476,38 +25480,66 @@ function documentExcelSnapshot(paper,kind){
   function add(node,key="",value=undefined,custom=null){
     if(!visible(node))return null;
     const bounds=custom||rect(node);if(bounds.right<=bounds.x||bounds.bottom<=bounds.y)return null;
-    const style=documentExcelStyle(node),raw=value===undefined?text(node):value;
+    const style=documentExcelStyle(node,kind==="quote"),raw=value===undefined?text(node):value;
     const box={...bounds,key,style,value:typeof raw==="string"&&style.transform==="uppercase"?raw.toLocaleUpperCase("vi-VN"):raw};
     model.boxes.push(box);return box;
   }
-  function panel(node){if(visible(node))model.panels.push({...rect(node),style:documentExcelStyle(node)});}
+  function panel(node){if(visible(node)){const p={...rect(node),style:documentExcelStyle(node,kind==="quote")};model.panels.push(p);return p;}return null;}
   function panels(selector){all(selector).forEach(panel);}
   function texts(selector){all(selector).forEach(node=>add(node));}
   function image(node){if(visible(node)){const bounds=rect(node);if(bounds.right>bounds.x&&bounds.bottom>bounds.y)model.images.push({node,...bounds});}}
   if(kind==="quote"){
+    // Keep fills/borders on the actual DOM rectangles and place text inside
+    // separate editable areas using the CSS padding, not Excel's default edge alignment.
+    function insetText(node,key="",value=undefined,source=node,override={}){
+      if(!visible(node)||!visible(source))return null;
+      const r=rect(node),css=getComputedStyle(node),px=k=>Math.max(0,Math.round(parseFloat(css[k])||0));
+      if(r.right<=r.x||r.bottom<=r.y)return null;
+      const x=Math.min(r.right-1,r.x+px("paddingLeft")),right=Math.max(x+1,r.right-px("paddingRight"));
+      const p=panel(node),box=add(source,key,value,{...r,x,right});
+      if(box){box.style.fill=null;box.style.borders={};Object.assign(box.style.alignment,override);}
+      return {panel:p,box};
+    }
+    function quoteImageBorder(p,node){
+      if(!p||!node.matches('[data-quote-column="productImages"]'))return;
+      p.style.borders.left={style:"medium",color:{argb:"FF08783F"}};
+    }
     panels(".quick-quote-top,.quick-quote-logo,.quick-quote-company,.quick-quote-date,.quick-quote-invoice-info,.quick-quote-financials,.quick-quote-total-row,.quick-quote-thanks");
-    const logo=one(".quick-quote-logo");
-    if(logo){const style=model.panels.find(p=>p.x===rect(logo).x&&p.y===rect(logo).y&&p.right===rect(logo).right);if(style&&!style.style.fill)style.style.fill="FFF3FAF5";}
-    texts(".quick-quote-company h3,.quick-quote-company p,.quick-quote-company b,.quick-quote-date h3,.quick-quote-date p,.quick-quote-main-title,.quick-quote-invoice-item");
-    all(".quick-quote-table thead th").forEach(node=>add(node));
+    const logo=one(".quick-quote-logo"),logoImg=one(".quick-quote-logo img");
+    if(logo){
+      const r=rect(logo),p=model.panels.find(p=>p.x===r.x&&p.y===r.y&&p.right===r.right&&p.bottom===r.bottom);
+      if(p&&!p.style.fill)p.style.fill="FFF3FAF5";
+      if(logoImg)model.images.push({node:logoImg,...r,logoPanel:true,logoBounds:rect(logoImg)});
+    }
+    texts(".quick-quote-company h3,.quick-quote-company p,.quick-quote-company b,.quick-quote-date h3,.quick-quote-date p,.quick-quote-main-title");
+    for(const item of all(".quick-quote-invoice-item")){
+      panel(item);
+      const label=item.querySelector("b"),r=rect(item),cs=getComputedStyle(item);
+      if(!visible(label)){insetText(item);continue;}
+      const lr=rect(label),left=Math.max(r.x,lr.x),split=Math.min(r.right-1,Math.max(left+1,lr.right+3)),right=Math.max(split+1,r.right-Math.round(parseFloat(cs.paddingRight)||0));
+      const value=[...item.childNodes].filter(n=>n!==label).map(n=>n.textContent||"").join("").trim();
+      const l=add(label,"",undefined,{...r,x:left,right:split}),v=add(item,"",value,{...r,x:split,right});
+      for(const b of [l,v])if(b){b.style.fill=null;b.style.borders={};b.style.alignment.horizontal="left";}
+    }
+    all(".quick-quote-table thead th").forEach(node=>{const b=add(node);quoteImageBorder(b,node);});
     all("#quickQuoteTableBody tr").forEach((tr,i)=>{
       const cells=[...tr.cells],number=(index)=>Number(String(text(cells[index])).replace(/\D/g,""))||0;
       const qty=number(3),price=number(4),amount=qty*price;
       model.rows.push({qty,price,amount});
       cells.forEach((td,c)=>{
         if(c===6){
-          const canvas=td.querySelector("canvas");
-          if(visible(canvas)){panel(td);image(canvas);}
-          else add(td);
-        }else add(td,"q"+i+"-"+c,[0,3,4,5].includes(c)?number(c):undefined);
+          const canvas=td.querySelector("canvas"),empty=td.querySelector(".quote-image-empty");
+          if(visible(canvas)){const p=panel(td);quoteImageBorder(p,td);image(canvas);}
+          else if(visible(td)){const result=insetText(td,"",undefined,visible(empty)?empty:td,{horizontal:"center"});quoteImageBorder(result?.panel,td);}
+        }else if(c===1||c===4||c===5){insetText(td,"q"+i+"-"+c,[4,5].includes(c)?number(c):undefined);}
+        else add(td,"q"+i+"-"+c,[0,3].includes(c)?number(c):undefined);
       });
     });
     for(const [selector,key] of [[".quick-quote-financial-row.subtotal","subtotal"],[".quick-quote-financial-row.vat","vat"],[".quick-quote-financial-row.grand","grand"]]){
-      const row=one(selector);if(row){panel(row);add(row.querySelector("span"));add(row.querySelector("strong"),key);}
+      const row=one(selector);if(row){panel(row);insetText(row.querySelector("span"));insetText(row.querySelector("strong"),key);}
     }
-    add(one(".quick-quote-money-words"),"words");
+    const words=one(".quick-quote-money-words");if(words)insetText(words,"words");
     texts("#quickQuoteInvoiceContactNote,#quickQuoteThankYouNote");
-    all(".quick-quote-logo img").forEach(image);
   }else{
     model.receipt=readReceiptForm();
     panels(".receipt-info-grid,.receipt-info-col,.receipt-config-row,.receipt-config-item,.receipt-wide-line,.receipt-line,.receipt-footer,.receipt-section-title");
@@ -25547,6 +25579,24 @@ function documentExcelSnapshot(paper,kind){
 }
 async function documentExcelImage(item,embedded){
   const node=item.node;
+  if(item.logoPanel){
+    const src=String(node.currentSrc||node.src||""),data=embedded.get(src)||embedded.get(node.src)||src;
+    const img=await documentCaptureTimeout(new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error("Không đọc được logo báo giá."));i.src=data;}),12000,"Logo chưa tải xong.");
+    const w=item.right-item.x,h=item.bottom-item.y,canvas=document.createElement("canvas"),scale=3;
+    canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+    const ctx=canvas.getContext("2d");if(!ctx)throw Error("Thiết bị không hỗ trợ ảnh Excel.");ctx.scale(scale,scale);
+    const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#F8FFFB");bg.addColorStop(1,"#EDF8F1");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+    const halo=ctx.createRadialGradient(w*.5,h*.48,0,w*.5,h*.48,Math.max(w,h)*.54);halo.addColorStop(0,"rgba(247,203,77,.18)");halo.addColorStop(.46,"rgba(247,203,77,.18)");halo.addColorStop(1,"rgba(247,203,77,0)");ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+    const inset=Math.min(8,w/8,h/8),radius=Math.min(12,(w-2*inset)/2,(h-2*inset)/2);
+    const x=inset,y=inset,r=w-inset,b=h-inset;
+    ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(r,y,r,b,radius);ctx.arcTo(r,b,x,b,radius);ctx.arcTo(x,b,x,y,radius);ctx.arcTo(x,y,r,y,radius);ctx.closePath();ctx.strokeStyle="rgba(20,125,75,.22)";ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.arc(w/2,h/2,75,0,Math.PI*2);ctx.strokeStyle="rgba(20,125,75,.1)";ctx.stroke();
+    const q=item.logoBounds,iw=q.right-q.x,ih=q.bottom-q.y,k=Math.min(iw/img.naturalWidth,ih/img.naturalHeight),dw=img.naturalWidth*k,dh=img.naturalHeight*k;
+    if(!dw||!dh)throw Error("Logo báo giá không hợp lệ.");
+    ctx.shadowColor="rgba(8,120,63,.12)";ctx.shadowBlur=5;ctx.shadowOffsetY=3;
+    ctx.drawImage(img,q.x-item.x+(iw-dw)/2,q.y-item.y+(ih-dh)/2,dw,dh);
+    return {...item,png:canvas.toDataURL("image/png")};
+  }
   if(node.tagName.toLowerCase()==="canvas"){
     if(node.dataset.quoteReady!=="true")throw Error("Ảnh sản phẩm chưa tải xong.");
     return {...item,png:node.toDataURL("image/png")};
