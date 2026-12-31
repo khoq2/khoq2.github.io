@@ -9185,15 +9185,34 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
 #catalogLibraryOverlay #catRole{font-size:12px;color:#536c7b;white-space:nowrap}
 #catalogLibraryOverlay .cat-head h2{margin-bottom:3px}
 @media(max-width:600px){#catalogLibraryOverlay .cat-head{padding:10px 12px}#catalogLibraryOverlay .cat-head h2{font-size:16px}#catalogLibraryOverlay .cat-head-actions{margin-left:0}#catalogLibraryOverlay .cat-head-actions button{font-size:11px}#catDetailImages .cat-gallery-main{max-height:360px}}
-#catShare{background:#0068ff!important;color:white!important;font-weight:700;min-height:44px}
 #catShareHint{line-height:1.5}
+#catalogLibraryOverlay .cat-shot-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#catalogLibraryOverlay .cat-shot-actions button,#catalogLibraryOverlay .cat-share-actions button{gap:7px;min-height:42px;border:1px solid #cedbe5;border-radius:10px;background:#fff;color:#17436c;font-weight:650;white-space:nowrap}
+#catalogLibraryOverlay .cat-shot-actions button:hover:not(:disabled),#catalogLibraryOverlay .cat-share-actions button:hover:not(:disabled){background:#eef5fb;border-color:#9fbad0}
+#catalogLibraryOverlay .cat-shot-actions .cat-capture,#catalogLibraryOverlay .cat-share-actions .cat-native-share{background:#173c61;border-color:#173c61;color:#fff}
+#catalogLibraryOverlay .cat-shot-actions .cat-capture:hover:not(:disabled),#catalogLibraryOverlay .cat-share-actions .cat-native-share:hover:not(:disabled){background:#102d4a;border-color:#102d4a}
+#catalogLibraryOverlay .cat-shot-actions svg,#catalogLibraryOverlay .cat-share-actions svg,#catalogLibraryOverlay .cat-share-header svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#catalogLibraryOverlay .cat-share-panel{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:#10263a99;backdrop-filter:blur(3px);overscroll-behavior:contain}
+#catalogLibraryOverlay .cat-share-card{width:min(740px,100%);max-height:calc(100dvh - 32px);min-height:0;display:flex;flex-direction:column;overflow:hidden;background:white;border-radius:18px;box-shadow:0 20px 70px #102a4552}
+#catalogLibraryOverlay .cat-share-header{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #e2e8ef}
+#catalogLibraryOverlay .cat-share-header h3{font-size:18px;color:#162f49;overflow-wrap:anywhere}
+#catalogLibraryOverlay .cat-share-header button{width:38px;height:38px;padding:0;background:#f0f4f8;border:0;border-radius:50%;color:#40556a;flex:none}
+#catalogLibraryOverlay .cat-share-preview{min-height:90px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px;background:#edf2f6;overscroll-behavior:contain}
+#catalogLibraryOverlay .cat-share-preview img{display:block;max-width:100%;width:100%;height:auto;border-radius:6px;box-shadow:0 2px 12px #10294418;flex:none}
+#catalogLibraryOverlay .cat-share-preview p{padding:22px 10px;text-align:center;color:#536c7b}
+#catalogLibraryOverlay .cat-share-actions{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap;border-top:1px solid #e2e8ef}
+#catalogLibraryOverlay .cat-share-actions button{flex:1 1 auto}
+#catalogLibraryOverlay #catShareStatus{font-size:12px;line-height:1.45;color:#476277;padding:0 16px 12px;overflow-wrap:anywhere}
+#catalogLibraryOverlay #catShareStatus:empty{display:none}
+@media(max-width:480px){#catalogLibraryOverlay .cat-share-panel{padding:0;align-items:end}#catalogLibraryOverlay .cat-share-card{border-radius:18px 18px 0 0;max-height:calc(100dvh - 12px);padding-bottom:env(safe-area-inset-bottom)}#catalogLibraryOverlay .cat-share-actions{gap:6px;padding:10px}#catalogLibraryOverlay .cat-share-actions button{font-size:13px;padding:9px 8px}#catalogLibraryOverlay .cat-share-preview{padding:10px}}
 @media(max-width:850px){#catalogLibraryOverlay .cat-layout,#catDetail .hgGrid{grid-template-columns:minmax(0,1fr)}}
 </style><style>#catShareHint:empty{display:none}</style><style>
 #catalogLibraryOverlay .hgRow{position:relative;min-width:0}
-#catalogLibraryOverlay .hgRow .cat-card{padding-bottom:57px;min-height:118px}
-#catalogLibraryOverlay .hgRow .hgSend{position:absolute;bottom:9px;left:10px;width:calc(100% - 20px);border:0;border-radius:9px;background:#0068ed;color:#fff;font:600 14px Arial;min-height:40px;padding:8px 4px;cursor:pointer}
-#catalogLibraryOverlay .hgSend:disabled{opacity:.7}
-#catalogLibraryOverlay .hgSend:hover{background:#004faf}
+#catalogLibraryOverlay .hgRow .cat-card{padding-bottom:60px;min-height:118px}
+#catalogLibraryOverlay .hgRow .cat-shot-actions{position:absolute;bottom:10px;left:10px;right:10px;gap:6px;flex-wrap:nowrap}
+#catalogLibraryOverlay .hgRow .cat-shot-actions button{min-height:38px;padding:7px 8px;font-size:12px}
+#catalogLibraryOverlay .hgRow .cat-capture{flex:1 1 auto;min-width:0}
+#catalogLibraryOverlay .hgRow .cat-share-trigger{flex:0 0 42px;padding:0}
 </style><style>
 #catalogLibraryOverlay .pendingHG{color:#c82030;font-weight:700}
 #catalogLibraryOverlay .hgRow .cat-card{border:1px solid #dce4ef;box-shadow:0 2px 6px #193e6810;background:white;color:#122944;line-height:1.4}
@@ -10376,7 +10395,7 @@ body.fab-menu-open #fabToggleBtn{background:linear-gradient(145deg,#267FF0,#0B62
 
 <div id="catalogLibraryOverlay" role="dialog" aria-modal="true" aria-labelledby="catalogTitle" aria-hidden="true">
   <section class="cat-dialog" id="catMainDialog">
-    <header class="cat-head"><div><h2 id="catalogTitle">THƯ VIỆN CẤU HÌNH</h2><span id="catRole" role="status">Chỉ xem · sao chép</span></div><div class="cat-head-actions"><button type="button" id="catEditorLogin" data-cat-action="login">ĐĂNG NHẬP</button><button type="button" id="catEditorLogout" data-cat-action="logout" hidden>Đăng xuất</button><button type="button" id="catPasswordSettings" data-cat-action="password" hidden>Mật khẩu nhân viên</button><button type="button" data-cat-action="close" aria-label="Đóng thư viện">✕</button></div></header>
+    <header class="cat-head"><div><h2 id="catalogTitle">THƯ VIỆN CẤU HÌNH</h2><span id="catRole" role="status">Chỉ xem · chia sẻ</span></div><div class="cat-head-actions"><button type="button" id="catEditorLogin" data-cat-action="login">ĐĂNG NHẬP</button><button type="button" id="catEditorLogout" data-cat-action="logout" hidden>Đăng xuất</button><button type="button" id="catPasswordSettings" data-cat-action="password" hidden>Mật khẩu nhân viên</button><button type="button" data-cat-action="close" aria-label="Đóng thư viện">✕</button></div></header>
     <div class="cat-body">
       <div id="catBrowse">
         <div class="cat-filters">
@@ -10427,6 +10446,24 @@ body.fab-menu-open #fabToggleBtn{background:linear-gradient(145deg,#267FF0,#0B62
       </div>
     </div>
   </form>
+  <section id="catSharePanel" class="cat-share-panel" hidden>
+    <div class="cat-share-card" role="dialog" aria-modal="true" aria-labelledby="catShareTitle">
+      <header class="cat-share-header">
+        <h3 id="catShareTitle">Ảnh cấu hình</h3>
+        <button type="button" data-cat-action="closeShare" id="catShareClose" aria-label="Đóng ảnh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="cat-share-preview">
+        <p id="catShareLoading" role="status">Đang tạo ảnh…</p>
+        <img id="catShareImage" alt="Ảnh cấu hình để gửi khách" hidden>
+      </div>
+      <div class="cat-share-actions">
+        <button type="button" id="catNativeShare" class="cat-native-share" data-cat-action="nativeShare" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3"/></svg>Chia sẻ</button>
+        <button type="button" id="catCopyImage" data-cat-action="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Sao chép ảnh</button>
+        <button type="button" id="catDownloadImage" data-cat-action="download" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Lưu ảnh</button>
+      </div>
+      <p id="catShareStatus" role="status" aria-live="polite"></p>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -10438,7 +10475,7 @@ body.fab-menu-open #fabToggleBtn{background:linear-gradient(145deg,#267FF0,#0B62
   const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
   const money=n=>Number(n).toLocaleString("vi-VN")+" VNĐ";
   const EDIT_TOKEN_KEY="hgc_catalog_editor_session_v2";
-  let auth="",accessRole="viewer",authMode="",items=[],selected="",editing=null,editImages=[],busy=false,processing=false,renderId=0,reloadId=0,prepared=null,objectUrl="",lastFocus=null;
+  let auth="",accessRole="viewer",authMode="",items=[],selected="",editing=null,editImages=[],busy=false,processing=false,renderId=0,reloadId=0,prepared=null,lastFocus=null;
   let gallery=[],galleryIndex=0;
   function restoreEditorAuth(){try{return sessionStorage.getItem(EDIT_TOKEN_KEY)||"";}catch(_){return "";}}
   function setEditorAuth(token){auth=String(token||"");try{if(auth)sessionStorage.setItem(EDIT_TOKEN_KEY,auth);else sessionStorage.removeItem(EDIT_TOKEN_KEY);}catch(_){}}
@@ -10464,10 +10501,10 @@ body.fab-menu-open #fabToggleBtn{background:linear-gradient(145deg,#267FF0,#0B62
     if(s.includes("AUTH")||s.includes("UNAUTHORIZED"))return "Vui lòng đăng nhập Admin lại.";
     return s.replace(/^Error:\s*/,"").replace(/^CATALOG_INPUT:\s*/,"")||"Có lỗi xảy ra.";
   }
-  function clearPrepared(){prepared=null;if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl="";}}
+  function clearPrepared(){prepared=null;}
   function updateAccess(role){
     accessRole=["admin","editor"].includes(role)?role:"viewer";
-    $("catRole").textContent=admin()?"Admin · toàn quyền":canEdit()?"Nhân viên · thêm / sửa":"Chỉ xem · sao chép";
+    $("catRole").textContent=admin()?"Admin · toàn quyền":canEdit()?"Nhân viên · thêm / sửa":"Chỉ xem · chia sẻ";
     $("catEditorLogin").hidden=canEdit();
     $("catEditorLogout").hidden=accessRole!=="editor";
     $("catPasswordSettings").hidden=!admin();
@@ -10628,6 +10665,12 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
     $("catTypeFilter").innerHTML='<option value="">Tất cả loại</option>'+types.map(t=>'<option>'+esc(t)+'</option>').join("");
     $("catEditType").innerHTML=types.map(t=>'<option>'+esc(t)+'</option>').join("");
   }
+  const catCameraIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>';
+  const catShareIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3"/></svg>';
+  function shotButtons(item,compact=false){
+    const id=esc(item.id),name=esc(item.name);
+    return '<div class="cat-shot-actions"><button type="button" class="cat-capture" data-cat-action="capture" data-id="'+id+'" aria-label="Chụp ảnh · '+name+'">'+catCameraIcon+'Chụp ảnh</button><button type="button" class="cat-share-trigger" data-cat-action="share" data-id="'+id+'" title="Chia sẻ ảnh" aria-label="Chia sẻ ảnh · '+name+'">'+catShareIcon+(compact?'':'Chia sẻ')+'</button></div>';
+  }
   function list(){
     const q=norm($("catSearch").value),type=$("catTypeFilter").value,sort=$("catSort").value,range=$("catPriceFilter").value;
     const bounds=range?range.split("-"):[];
@@ -10635,7 +10678,7 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
     if(sort!=="new")rows.sort((a,b)=>sort==="asc"?a.price-b.price:b.price-a.price);
     if(!rows.some(x=>x.id===selected))selected=rows[0]?.id||"";
     $("catDetail").hidden=!rows.length;
-    $("catList").innerHTML=rows.length?rows.map(x=>'<div class="hgRow"><button type="button" class="cat-card" data-cat-action="select" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===selected)+'"><strong>'+esc(x.name)+'</strong><div class="cat-muted">'+esc(x.type)+(x.budget?" · "+esc(x.budget):"")+'</div><div class="cat-price">'+(x.price?money(x.price):markHG(waitHG))+'</div></button><button type="button" class="hgSend" data-cat-action="instant" data-id="'+esc(x.id)+'" aria-label="'+sendLabel()+' · '+esc(x.name)+'">'+sendLabel()+'</button></div>').join(""):'<p class="cat-muted">Chưa có cấu hình phù hợp.</p>';
+    $("catList").innerHTML=rows.length?rows.map(x=>'<div class="hgRow"><button type="button" class="cat-card" data-cat-action="select" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===selected)+'"><strong>'+esc(x.name)+'</strong><div class="cat-muted">'+esc(x.type)+(x.budget?" · "+esc(x.budget):"")+'</div><div class="cat-price">'+(x.price?money(x.price):markHG(waitHG))+'</div></button>'+shotButtons(x,true)+'</div>').join(""):'<p class="cat-muted">Chưa có cấu hình phù hợp.</p>';
     return rows;
   }
   async function detail(){
@@ -10644,8 +10687,7 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
     if(!item){box.innerHTML='<p class="cat-muted">Chọn một cấu hình để xem chi tiết.</p>';return;}
     const {m,old,pct,note,spec}=hgData(item);
     box.innerHTML='<div class="hgGrid"><div id="catDetailImages"></div><div class="hgInfo"><h3>'+esc(item.name)+'</h3><div class="hgPrice">'+(item.price?money(item.price):markHG(waitHG))+(old>item.price?'<del>'+money(old)+'</del>':'')+(pct?'<span class="hgBadge">−'+pct+'%</span>':'')+'</div><p>'+esc(item.type)+(item.budget?' · '+esc(item.budget):'')+'</p>'+(m.hgCode?'<p>Mã sản phẩm <b>'+markHG(m.hgCode)+'</b></p>':'')+'<strong style="color:#398020">MÔ TẢ SẢN PHẨM</strong><ul>'+spec.map(x=>'<li>'+markHG(x)+'</li>').join('')+'</ul>'+note.map(x=>'<p>'+markHG(x)+'</p>').join('')+'</div></div>'+
-      '<div class="cat-actions"><button type="button" class="cat-primary" data-cat-action="share" id="catShare" disabled>'+sendLabel()+'</button>'+
-      '</div>'+
+      shotButtons(item)+
       '<p class="cat-muted" id="catShareHint">Đang chuẩn bị ảnh chia sẻ…</p>'+
       '<div class="cat-actions"><button type="button" id="catEditAction" data-cat-action="edit"'+(canEdit()?'':' hidden')+'>Sửa</button><button type="button" class="cat-danger" id="catArchiveAction" data-cat-action="archive"'+(admin()?'':' hidden')+'>Ẩn cấu hình</button></div>';
     setupGallery(item);
@@ -10664,8 +10706,7 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
       if(photos.some(result=>result.status==="rejected"))throw Error("Có ảnh chưa tải được.");
       const imgs=photos.map(result=>result.value),blob=await makePoster(item,imgs);
       if(n!==renderId)return;
-      prepared={blob,itemId:item.id};objectUrl=URL.createObjectURL(blob);
-      $("catShare").disabled=false;
+      prepared={blob,itemId:item.id,item};
       $("catShareHint").textContent="";
     }catch(e){if(n===renderId){$("catShareHint").textContent="Không tạo được ảnh chia sẻ. Hãy tải lại thư viện.";status(errorText(e),true);}}
   }
@@ -10686,7 +10727,8 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
   }
   async function makePoster(item,imgs){
     const c=document.createElement("canvas"),ctx=c.getContext("2d"),{m,old,pct,note,spec}=hgData(item);
-    const x=imgs.length?680:60,w=1440-x-60,rows=[];let y=116;
+    const left=48,galleryW=590,top=112,mainH=442,thumbGap=10,thumbH=122;
+    const x=imgs.length?680:60,w=1440-x-60,rows=[];let y=top;
     function line(s,size,color,bold=false,pad=10){
       const font=(bold?"bold ":"")+size+"px Arial";ctx.font=font;
       for(const part of wrap(ctx,s,w)){rows.push({part,font,color,y});y+=Math.ceil(size*1.34)}y+=pad;
@@ -10698,17 +10740,30 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
     line("MÔ TẢ SẢN PHẨM",27,"#477a0d",true);
     spec.forEach(s=>line("• "+s,29,s.includes(waitHG)?"#c82030":"#132338",true,6));
     y+=18;note.forEach(s=>line(s,27,s.includes(waitHG)?"#c82030":"#26394c",false,14));
-    const height=Math.max(y+60,imgs.length>3?1360:imgs.length>1?1050:780);
+    const galleryBottom=imgs.length?top+mainH+(imgs.length>1?thumbGap+thumbH:0):top;
+    const height=Math.ceil(Math.max(y+36,galleryBottom+40));
     if(height>15500)throw Error("Nội dung quá dài để tạo ảnh. Hãy rút gọn mô tả.");
     c.width=1440;c.height=height;ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,height);
-    ctx.fillStyle="#102944";ctx.fillRect(0,0,1440,78);ctx.fillStyle="#fff";ctx.font="bold 29px Arial";ctx.fillText("HOÀNG GIA COMPUTER",54,50);
+    ctx.fillStyle="#102944";ctx.fillRect(0,0,1440,78);ctx.fillStyle="#fff";ctx.font="bold 29px Arial";ctx.textBaseline="alphabetic";ctx.fillText("HOÀNG GIA COMPUTER",48,50);
     ctx.textBaseline="top";for(const r of rows){ctx.font=r.font;ctx.fillStyle=r.color;ctx.fillText(r.part,x,r.y)}
-    imgs.forEach((im,i)=>{const wide=!i||imgs.length===2,bw=wide?580:282,bh=i?285:imgs.length===1?630:585;
-      const k=Math.min(bw/im.width,bh/im.height),dx=48+(i>0&&i%2===0?298:0)+(bw-im.width*k)/2,dy=(i?720+Math.floor((i-1)/2)*305:110)+(bh-im.height*k)/2;ctx.drawImage(im,dx,dy,im.width*k,im.height*k)});
+    function photo(im,px,py,pw,ph){
+      ctx.fillStyle="#f1f4f7";ctx.fillRect(px,py,pw,ph);
+      const pad=4,k=Math.min((pw-2*pad)/im.width,(ph-2*pad)/im.height);
+      ctx.drawImage(im,px+(pw-im.width*k)/2,py+(ph-im.height*k)/2,im.width*k,im.height*k);
+    }
+    if(imgs.length){
+      photo(imgs[0],left,top,galleryW,mainH);
+      const count=imgs.length-1;
+      if(count){
+        const tw=Math.min(145,(galleryW-(count-1)*thumbGap)/count),start=left+(galleryW-count*tw-(count-1)*thumbGap)/2;
+        imgs.slice(1).forEach((im,i)=>photo(im,start+i*(tw+thumbGap),top+mainH+thumbGap,tw,thumbH));
+      }
+    }
     return new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(Error("Không tạo được ảnh")),"image/png"));
   }
   async function reload(){
     const sequence=++reloadId;
+    closeShare();readyCard=null;
     status("Đang tải thư viện…");
     try{
       if(typeof fetchSheetJson!=="function"){
@@ -10737,7 +10792,7 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
   };
   function close(){
     if(busy||processing)return;
-    readyCard=null;++renderId;++reloadId;clearPrepared();auth="";imageCache.clear();gallery=[];closeAuth();updateAccess("viewer");
+    closeShare(false);readyCard=null;++renderId;++reloadId;clearPrepared();auth="";imageCache.clear();gallery=[];closeAuth();updateAccess("viewer");
     $("catalogLibraryOverlay").classList.remove("open");$("catalogLibraryOverlay").setAttribute("aria-hidden","true");
     lastFocus?.focus();
   }
@@ -10807,58 +10862,97 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
     catch(e){status(errorText(e),true);}
     finally{busy=false;}
   }
-  function shareFile(){return new File([prepared.blob],"Cau-hinh-Hoang-Gia.png",{type:"image/png"});}
-  function mobileSend(){return !!navigator.share&&!!navigator.canShare&&window.matchMedia("(pointer:coarse)").matches}
-  function sendLabel(){return mobileSend()?"Chia sẻ":"Sao chép"}
-  let sending=false,readyCard=null;
-  async function instantSend(id,btn){
-    if(sending){showToast("Đang chuẩn bị ảnh, vui lòng đợi.",1800);return}
-    const item=items.find(v=>v.id===id);if(!item)return;
-    sending=true;btn.disabled=true;btn.textContent="Đang chuẩn bị…";
-    const valid=()=>items.includes(item)&&$("catalogLibraryOverlay").classList.contains("open");
-    try{
-      const cached=prepared?.itemId===id&&selected===id?prepared.blob:readyCard?.item===item?readyCard.blob:null;
-      const pending=cached?Promise.resolve(cached):Promise.all(item.images.map(k=>imageData(k).then(loadImage))).then(images=>makePoster(item,images)).then(blob=>{
-        if(!valid())throw Error("Đã đổi dữ liệu");readyCard={item,blob};return blob;
-      });
-      const mobile=mobileSend();
-      if(mobile){
-        const blob=await pending;if(!valid())return;
-        const file=new File([blob],"Hoang-Gia-"+id+".png",{type:"image/png"});
-        if(navigator.canShare({files:[file]})){
-          try{await navigator.share({files:[file]});return}
-          catch(e){if(e.name==="AbortError")return;
-            if(!cached&&e.name==="NotAllowedError"){showToast("Ảnh đã sẵn sàng. Bấm lại để chọn Zalo.",4000);return}}
-        }
-      }
-      if(navigator.clipboard?.write&&typeof ClipboardItem!=="undefined"){
-        try{
-          await navigator.clipboard.write([new ClipboardItem({"image/png":cached||pending})]);
-          showToast("Đã chép "+item.name+" · "+money(item.price)+". "+(mobile?"Dán vào Zalo.":"Nhấn Ctrl+V trong Zalo."),4500);return;
-        }catch(e){}
-      }
-      const blob=await pending;if(!valid())return;
-      const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Hoang-Gia-"+id+".png";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
-      showToast("Đã yêu cầu tải ảnh. Đính kèm ảnh trong Zalo để gửi.",4500);
-    }catch(e){showToast("Không tạo được ảnh đầy đủ. Kiểm tra mạng và thử lại.",4500)}
-    finally{sending=false;btn.disabled=false;btn.textContent=sendLabel()}
+  let readyCard=null,preview=null,previewUrl="",previewSeq=0,shareReturnFocus=null;
+  function previewOpen(){return !$("catSharePanel").hidden;}
+  function closeShare(restore=true){
+    if(!preview&&$("catSharePanel").hidden)return;
+    ++previewSeq;preview=null;
+    $("catSharePanel").hidden=true;$("catShareImage").hidden=true;$("catShareImage").removeAttribute("src");
+    if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl="";}
+    $("catMainDialog").inert=!!authMode;
+    const target=shareReturnFocus;shareReturnFocus=null;
+    if(restore&&isOpen()&&!authMode){
+      if(target?.isConnected&&!target.disabled)target.focus();else $("catSearch").focus();
+    }
   }
-  async function share(){if(prepared&&prepared.itemId===selected)await instantSend(selected,$("catShare"))}
+  function cachedPoster(item){
+    return prepared?.item===item?prepared.blob:readyCard?.item===item?readyCard.blob:null;
+  }
+  function posterFile(item,blob){
+    return new File([blob],"Hoang-Gia-"+String(item.id).replace(/[^a-zA-Z0-9_-]/g,"_")+".png",{type:"image/png"});
+  }
+  function shareSupported(file){
+    try{return !!file&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]});}
+    catch(_){return false;}
+  }
+  function showPreview(item,blob){
+    let file=null;try{file=posterFile(item,blob);}catch(_){}
+    preview={item,blob,file};
+    previewUrl=URL.createObjectURL(blob);
+    $("catShareImage").src=previewUrl;$("catShareImage").hidden=false;$("catShareLoading").hidden=true;
+    $("catNativeShare").hidden=!shareSupported(file);$("catNativeShare").disabled=false;
+    $("catCopyImage").disabled=false;$("catDownloadImage").disabled=false;
+    $("catShareStatus").textContent="";
+  }
+  async function openPreview(item,trigger){
+    if(!item||!isOpen()||authMode)return;
+    closeShare(false);
+    const n=++previewSeq;
+    shareReturnFocus=trigger||document.activeElement;
+    preview={item};$("catMainDialog").inert=true;$("catSharePanel").hidden=false;
+    $("catShareTitle").textContent="Ảnh cấu hình";
+    $("catShareLoading").textContent="Đang tạo ảnh…";$("catShareLoading").hidden=false;
+    $("catShareImage").hidden=true;$("catNativeShare").hidden=true;
+    $("catCopyImage").disabled=true;$("catDownloadImage").disabled=true;$("catShareStatus").textContent="";
+    $("catShareClose").focus();
+    try{
+      let blob=cachedPoster(item);
+      if(!blob){
+        const imgs=await Promise.all((Array.isArray(item.images)?item.images:[]).map(id=>imageData(id).then(loadImage)));
+        blob=await makePoster(item,imgs);
+      }
+      if(n!==previewSeq||!isOpen()||!items.includes(item))return;
+      readyCard={item,blob};showPreview(item,blob);
+    }catch(_){
+      if(n===previewSeq&&isOpen())$("catShareLoading").textContent="Không tạo được ảnh đầy đủ. Kiểm tra mạng và thử lại.";
+    }
+  }
+  async function shareItem(id,trigger){
+    const item=items.find(x=>x.id===id);
+    if(!item||!isOpen()||authMode)return;
+    const blob=cachedPoster(item);
+    let file=null;try{if(blob)file=posterFile(item,blob);}catch(_){}
+    if(shareSupported(file)){
+      try{await navigator.share({files:[file]});return;}
+      catch(e){if(e?.name==="AbortError")return;if(!isOpen()||!items.includes(item))return;}
+    }
+    await openPreview(item,trigger);
+  }
+  async function nativeShare(){
+    const current=preview;
+    if(!shareSupported(current?.file))return;
+    $("catNativeShare").disabled=true;
+    try{await navigator.share({files:[current.file]});}
+    catch(e){if(preview===current&&e?.name!=="AbortError")$("catShareStatus").textContent="Không mở được chia sẻ. Bạn có thể sao chép hoặc lưu ảnh.";}
+    finally{if(preview===current)$("catNativeShare").disabled=false;}
+  }
   async function copyImage(){
-    if(!prepared)return;
-    const item=items.find(x=>x.id===prepared.itemId);
+    const current=preview;if(!current?.blob)return;
+    $("catCopyImage").disabled=true;
     try{
-      if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw new Error();
-      await navigator.clipboard.write([new ClipboardItem({"image/png":prepared.blob})]);
-      status("Đã sao chép ảnh gồm cấu hình và giá. Dán vào Zalo.");
-    }catch(_){status("Trình duyệt không cho sao chép ảnh. Hãy dùng Tải ảnh hoặc Chia sẻ ảnh.",true);}
+      if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error();
+      await navigator.clipboard.write([new ClipboardItem({"image/png":current.blob})]);
+      if(preview===current)$("catShareStatus").textContent="Đã sao chép ảnh. Dán vào Zalo để gửi.";
+    }catch(_){if(preview===current)$("catShareStatus").textContent="Không sao chép được ảnh. Hãy chọn Lưu ảnh để gửi Zalo.";}
+    finally{if(preview===current)$("catCopyImage").disabled=false;}
   }
-  async function copyText(){
-    const item=items.find(x=>x.id===selected);if(!item)return;
-    try{await navigator.clipboard.writeText(textFor(item));status("Đã sao chép nội dung chữ.");}
-    catch(_){status("Trình duyệt không cho sao chép. Bạn có thể chọn nội dung để sao chép thủ công.",true);}
+  function download(){
+    const current=preview;if(!current?.blob)return;
+    const url=URL.createObjectURL(current.blob),a=document.createElement("a");
+    a.href=url;a.download=current.file?.name||"Cau-hinh-Hoang-Gia.png";a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    $("catShareStatus").textContent="Chọn ảnh đã lưu khi gửi trong Zalo.";
   }
-  function download(){if(!objectUrl)return;const a=document.createElement("a");a.href=objectUrl;a.download="Cau-hinh-Hoang-Gia.png";a.click();}
   function refreshFilter(){const previous=selected;list();if(previous!==selected||!selected){detail();status();}}
   function init(){
     filterOptions();
@@ -10866,6 +10960,7 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
     $("catFiles").addEventListener("change",filesChanged);
     $("catAuthPanel").addEventListener("submit",submitAuth);
     $("catalogLibraryOverlay").addEventListener("click",e=>{
+      if(e.target===$("catSharePanel")){closeShare();return;}
       if(e.target===$("catalogLibraryOverlay")){close();return;}
       const b=e.target.closest("[data-cat-action]");if(!b||busy||processing)return;
       switch(b.dataset.catAction){
@@ -10879,7 +10974,9 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
         case "gallerySelect":showGalleryImage(Number(b.dataset.index));break;
         case "galleryPrev":showGalleryImage(galleryIndex-1);break;
         case "galleryNext":showGalleryImage(galleryIndex+1);break;
-        case "instant":instantSend(b.dataset.id,b);break;
+        case "capture":openPreview(items.find(x=>x.id===b.dataset.id),b);break;
+        case "closeShare":closeShare();break;
+        case "nativeShare":nativeShare();break;
         case "select":selected=b.dataset.id;list();detail();status();break;
         case "add":edit(null);break;
         case "edit":edit(items.find(x=>x.id===selected));break;
@@ -10887,17 +10984,16 @@ return {m,body,old:item.price>0?old:0,pct,note,spec:(body||waitHG).split("\n").f
         case "removeImage":editImages.splice(Number(b.dataset.index),1);editPreviews();break;
         case "save":save();break;
         case "archive":archive();break;
-        case "share":share();break;
+        case "share":shareItem(b.dataset.id,b);break;
         case "copy":copyImage();break;
-        case "text":copyText();break;
         case "download":download();break;
       }
     });
     document.addEventListener("keydown",e=>{
       if(!isOpen())return;
-      if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();if(busy||processing)return;if(authMode)closeAuth();else close();return;}
-      if(e.key==="Tab"&&authMode){
-        const controls=Array.from($("catAuthPanel").querySelectorAll("input,button")).filter(el=>!el.disabled&&!el.closest("[hidden]"));
+      if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();if(busy||processing)return;if(previewOpen())closeShare();else if(authMode)closeAuth();else close();return;}
+      if(e.key==="Tab"&&(authMode||previewOpen())){
+        const controls=Array.from($(previewOpen()?"catSharePanel":"catAuthPanel").querySelectorAll("input,button")).filter(el=>!el.disabled&&!el.closest("[hidden]"));
         if(!controls.length)return;
         const first=controls[0],last=controls[controls.length-1],active=document.activeElement;
         if(!controls.includes(active)||(e.shiftKey&&active===first)||(!e.shiftKey&&active===last)){e.preventDefault();(e.shiftKey?last:first).focus();}
