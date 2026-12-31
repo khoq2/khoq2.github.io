@@ -9230,6 +9230,10 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
 #catDetail .hgInfo li{background:#f2f6fa;border-radius:8px;padding:7px 12px;margin:4px 0}
 #catDetailImages .pendingHG{grid-column:1/-1;padding:30px 12px;background:#f8fafc;text-align:center;border-radius:12px}
 @media(max-width:850px){#catalogLibraryOverlay .cat-list{display:flex;overflow-x:auto;max-height:none;scroll-snap-type:x proximity;padding-bottom:6px}#catalogLibraryOverlay .hgRow{flex:0 0 min(78vw,280px);scroll-snap-align:start}}
+</style><style>
+#quickQuoteOverlay .quick-quote-actions,#receiptOverlay .receipt-editor-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#quickQuoteOverlay .quick-quote-excel,#receiptOverlay .receipt-excel{color:#12643b;background:#e7f4ec;border:1px solid #a9cfb8;font-weight:800}
+#quickQuoteOverlay .quick-quote-excel:hover,#receiptOverlay .receipt-excel:hover{background:#d5eddf}
 </style></head>
 <body class="home-landing-mode">
 <div class="sticky">
@@ -9368,9 +9372,9 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
     <header class="quick-quote-head"><h2 id="quickQuoteDialogTitle">TẠO BÁO GIÁ</h2><div class="designer-engraving" aria-label="Design by Pham Van Chuong">DESIGN BY : PHAM VAN CHUONG</div><button class="quick-quote-close" type="button" aria-label="Đóng" onclick="closeQuickQuotePanel()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
     <div class="quick-quote-workspace">
       <form class="quick-quote-editor" id="quickQuoteEditor" onsubmit="event.preventDefault();captureQuickQuote(this.querySelector('.quick-quote-capture'))">
-        <div class="quick-quote-actions"><button class="quick-quote-reset" type="button" onclick="resetQuickQuote()">LÀM MỚI</button><button class="quick-quote-pdf" type="button" onclick="exportQuickQuotePdf(this)">XUẤT PDF</button><button class="quick-quote-capture" type="submit">CHỤP BÁO GIÁ</button></div>
+        <div class="quick-quote-actions"><button class="quick-quote-reset" type="button" onclick="resetQuickQuote()">LÀM MỚI</button><button class="quick-quote-pdf" type="button" onclick="exportQuickQuotePdf(this)">XUẤT PDF</button><button class="quick-quote-excel" type="button" onclick="exportDocumentExcel('quote',this)">XUẤT EXCEL</button><button class="quick-quote-capture" type="submit">CHỤP BÁO GIÁ</button></div>
         <div class="paper-size-controls"><span>KHỔ IN</span><select id="quickQuotePaperSize" aria-label="Chọn khổ báo giá" onchange="setQuickQuotePaperSize(this.value)"><option value="A4">A4</option><option value="A5">A5</option></select><select id="quickQuotePaperOrientation" aria-label="Chọn chiều giấy báo giá" onchange="setQuickQuotePaperOrientation(this.value)"><option value="landscape">Ngang</option><option value="portrait">Dọc</option></select></div>
-        <details class="document-print-options"><summary>ẨN $ HIỆN THƯ MỤC <span>Chọn mục</span></summary><p>Chọn các mục muốn xuất hiện trên bản xem trước, PDF và ảnh.</p><div class="document-print-options-grid"><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="title" aria-label="Hiện TIÊU ĐỀ BÁO GIÁ" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">TIÊU ĐỀ BÁO GIÁ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="date" aria-label="Hiện NGÀY BÁO GIÁ" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">NGÀY BÁO GIÁ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceCustomer" aria-label="Hiện Tên khách hàng" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Tên khách hàng</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoicePhone" aria-label="Hiện Số điện thoại" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Số điện thoại</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceCompany" aria-label="Hiện Công ty" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Công ty</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceAddress" aria-label="Hiện Địa chỉ" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Địa chỉ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceTaxCode" aria-label="Hiện Mã số thuế" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Mã số thuế</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="productImages" aria-label="Hiện Hình ảnh hàng hóa" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Hình ảnh hàng hóa</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="subtotal" aria-label="Hiện TẠM TÍNH" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">TẠM TÍNH</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="vat" aria-label="Hiện THUẾ GTGT (8%)" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">THUẾ GTGT (8%)</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="grandTotal" aria-label="Hiện TỔNG THANH TOÁN" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">TỔNG THANH TOÁN</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="moneyWords" aria-label="Hiện SỐ TIỀN BẰNG CHỮ" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">SỐ TIỀN BẰNG CHỮ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceContactNote" aria-label="Hiện Thông tin hóa đơn cuối trang" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Thông tin hóa đơn cuối trang</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="thankYouNote" aria-label="Hiện Lời cảm ơn" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Lời cảm ơn</span><b aria-hidden="true">ON</b></button></div></details>
+        <details class="document-print-options"><summary>ẨN $ HIỆN THƯ MỤC <span>Chọn mục</span></summary><p>Chọn các mục muốn xuất hiện trên bản xem trước, Excel, PDF và ảnh.</p><div class="document-print-options-grid"><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="title" aria-label="Hiện TIÊU ĐỀ BÁO GIÁ" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">TIÊU ĐỀ BÁO GIÁ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="date" aria-label="Hiện NGÀY BÁO GIÁ" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">NGÀY BÁO GIÁ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceCustomer" aria-label="Hiện Tên khách hàng" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Tên khách hàng</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoicePhone" aria-label="Hiện Số điện thoại" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Số điện thoại</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceCompany" aria-label="Hiện Công ty" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Công ty</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceAddress" aria-label="Hiện Địa chỉ" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Địa chỉ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceTaxCode" aria-label="Hiện Mã số thuế" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Mã số thuế</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="productImages" aria-label="Hiện Hình ảnh hàng hóa" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Hình ảnh hàng hóa</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="subtotal" aria-label="Hiện TẠM TÍNH" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">TẠM TÍNH</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="vat" aria-label="Hiện THUẾ GTGT (8%)" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">THUẾ GTGT (8%)</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="grandTotal" aria-label="Hiện TỔNG THANH TOÁN" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">TỔNG THANH TOÁN</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="moneyWords" aria-label="Hiện SỐ TIỀN BẰNG CHỮ" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">SỐ TIỀN BẰNG CHỮ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="invoiceContactNote" aria-label="Hiện Thông tin hóa đơn cuối trang" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Thông tin hóa đơn cuối trang</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-quote-visibility="thankYouNote" aria-label="Hiện Lời cảm ơn" onclick="event.preventDefault();event.stopPropagation();toggleQuickQuoteVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Lời cảm ơn</span><b aria-hidden="true">ON</b></button></div></details>
         <div class="quick-quote-section">THÔNG TIN BÁO GIÁ</div>
         <label class="quick-quote-field wide"><span class="field-title-inline"><span>TIÊU ĐỀ BÁO GIÁ</span></span><input data-quick-quote="title" maxlength="160" placeholder="VD: BÁO GIÁ LINH KIỆN &amp; BÁO GIÁ HÀNG HÓA"></label>
         <label class="quick-quote-field quick-quote-date-field"><span class="field-title-inline"><span>NGÀY BÁO GIÁ</span></span><input data-quick-quote="date" type="date"></label>
@@ -9411,9 +9415,9 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
     <header class="receipt-dialog-head"><h2 id="receiptDialogTitle">TẠO PHIẾU NHẬN MÁY</h2><div class="designer-engraving" aria-label="Design by Pham Van Chuong">DESIGN BY : PHAM VAN CHUONG</div><button class="receipt-close" type="button" aria-label="Đóng" title="Đóng" onclick="closeReceiptPanel()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
     <div class="receipt-workspace">
       <form class="receipt-editor" id="receiptEditor" onsubmit="event.preventDefault();captureReceiptImage(this.querySelector('.receipt-capture'))">
-        <div class="receipt-editor-actions"><button class="receipt-reset" type="button" onclick="resetReceiptDraft()"><span class="receipt-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6v5h-5"/><path d="M19 11a7 7 0 1 0 1 5"/></svg></span><span>LÀM MỚI</span></button><button class="receipt-pdf" type="button" onclick="downloadReceiptPdf(this)"><span class="receipt-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span>XUẤT PDF</span></button><button class="receipt-capture" type="submit"><span class="receipt-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.25"/></svg></span><span>CHỤP BILL</span></button></div>
+        <div class="receipt-editor-actions"><button class="receipt-reset" type="button" onclick="resetReceiptDraft()"><span class="receipt-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6v5h-5"/><path d="M19 11a7 7 0 1 0 1 5"/></svg></span><span>LÀM MỚI</span></button><button class="receipt-pdf" type="button" onclick="downloadReceiptPdf(this)"><span class="receipt-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span>XUẤT PDF</span></button><button class="receipt-excel" type="button" onclick="exportDocumentExcel('receipt',this)"><span class="receipt-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18M15 3v18"/></svg></span><span>XUẤT EXCEL</span></button><button class="receipt-capture" type="submit"><span class="receipt-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.25"/></svg></span><span>CHỤP BILL</span></button></div>
         <div class="paper-size-controls"><span>KHỔ IN</span><select id="receiptPaperSize" aria-label="Chọn khổ phiếu" onchange="setReceiptPaperSize(this.value)"><option value="A5">A5</option><option value="A4">A4</option></select><select id="receiptPaperOrientation" aria-label="Chọn chiều giấy phiếu" onchange="setReceiptPaperOrientation(this.value)"><option value="landscape">Ngang</option><option value="portrait">Dọc</option></select></div>
-        <details class="document-print-options"><summary>ẨN $ HIỆN THƯ MỤC <span>Chọn mục</span></summary><p>Chọn các mục muốn xuất hiện trên bản xem trước, PDF và ảnh.</p><div class="document-print-options-grid"><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="number" aria-label="Hiện Số phiếu" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Số phiếu</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="reference" aria-label="Hiện Số tham khảo" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Số tham khảo</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="receivedAt" aria-label="Hiện Ngày nhận" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Ngày nhận</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="appointmentAt" aria-label="Hiện Ngày hẹn" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Ngày hẹn</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="estimatedPrice" aria-label="Hiện Giá tạm tính" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Giá tạm tính</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="vat" aria-label="Hiện Thuế VAT" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Thuế VAT</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="totalWithVat" aria-label="Hiện Tổng sau VAT" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Tổng sau VAT</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="customer" aria-label="Hiện Họ tên khách hàng" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Họ tên khách hàng</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="phone" aria-label="Hiện Điện thoại" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Điện thoại</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="address" aria-label="Hiện Địa chỉ" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Địa chỉ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="model" aria-label="Hiện Model thiết bị" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Model thiết bị</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="serial" aria-label="Hiện Số Serial" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Số Serial</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configMainboard" aria-label="Hiện Mainboard" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Mainboard</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configCpu" aria-label="Hiện CPU" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">CPU</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configRam" aria-label="Hiện RAM" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">RAM</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configSsd" aria-label="Hiện SSD" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">SSD</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configHdd" aria-label="Hiện HDD" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">HDD</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configVga" aria-label="Hiện VGA" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">VGA</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="issue" aria-label="Hiện Hư hỏng / yêu cầu sửa chữa" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Hư hỏng / yêu cầu sửa chữa</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="condition" aria-label="Hiện Tình trạng tiếp nhận" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Tình trạng tiếp nhận</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="accessories" aria-label="Hiện Phụ kiện kèm theo" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Phụ kiện kèm theo</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="note" aria-label="Hiện Ghi chú" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Ghi chú</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="repairOption" aria-label="Hiện Thời gian sửa chữa" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Thời gian sửa chữa</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="technician" aria-label="Hiện Kỹ thuật phụ trách" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Kỹ thuật phụ trách</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="receiver" aria-label="Hiện Người nhận máy" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Người nhận máy</span><b aria-hidden="true">ON</b></button></div></details>
+        <details class="document-print-options"><summary>ẨN $ HIỆN THƯ MỤC <span>Chọn mục</span></summary><p>Chọn các mục muốn xuất hiện trên bản xem trước, Excel, PDF và ảnh.</p><div class="document-print-options-grid"><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="number" aria-label="Hiện Số phiếu" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Số phiếu</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="reference" aria-label="Hiện Số tham khảo" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Số tham khảo</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="receivedAt" aria-label="Hiện Ngày nhận" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Ngày nhận</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="appointmentAt" aria-label="Hiện Ngày hẹn" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Ngày hẹn</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="estimatedPrice" aria-label="Hiện Giá tạm tính" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Giá tạm tính</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="vat" aria-label="Hiện Thuế VAT" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Thuế VAT</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="totalWithVat" aria-label="Hiện Tổng sau VAT" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Tổng sau VAT</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="customer" aria-label="Hiện Họ tên khách hàng" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Họ tên khách hàng</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="phone" aria-label="Hiện Điện thoại" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Điện thoại</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="address" aria-label="Hiện Địa chỉ" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Địa chỉ</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="model" aria-label="Hiện Model thiết bị" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Model thiết bị</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="serial" aria-label="Hiện Số Serial" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Số Serial</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configMainboard" aria-label="Hiện Mainboard" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Mainboard</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configCpu" aria-label="Hiện CPU" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">CPU</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configRam" aria-label="Hiện RAM" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">RAM</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configSsd" aria-label="Hiện SSD" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">SSD</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configHdd" aria-label="Hiện HDD" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">HDD</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="configVga" aria-label="Hiện VGA" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">VGA</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="issue" aria-label="Hiện Hư hỏng / yêu cầu sửa chữa" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Hư hỏng / yêu cầu sửa chữa</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="condition" aria-label="Hiện Tình trạng tiếp nhận" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Tình trạng tiếp nhận</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="accessories" aria-label="Hiện Phụ kiện kèm theo" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Phụ kiện kèm theo</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="note" aria-label="Hiện Ghi chú" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Ghi chú</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="repairOption" aria-label="Hiện Thời gian sửa chữa" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Thời gian sửa chữa</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="technician" aria-label="Hiện Kỹ thuật phụ trách" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Kỹ thuật phụ trách</span><b aria-hidden="true">ON</b></button><button type="button" class="inline-print-switch" role="switch" aria-checked="true" data-receipt-visibility-toggle="receiver" aria-label="Hiện Người nhận máy" onclick="event.preventDefault();event.stopPropagation();toggleReceiptVisibility(this)"><i aria-hidden="true"></i><span class="document-option-name">Người nhận máy</span><b aria-hidden="true">ON</b></button></div></details>
         <div class="receipt-editor-title">NHẬP THÔNG TIN PHIẾU</div>
         <label class="receipt-field"><span class="field-title-inline"><span>Số phiếu</span></span><input id="receiptNumber" data-receipt-input="number" maxlength="40"></label><div id="receiptBarcodeWarning" class="receipt-inline-warning" role="status" hidden></div>
         <label class="receipt-field"><span class="field-title-inline"><span>Số tham khảo</span></span><input id="receiptReference" data-receipt-input="reference" maxlength="30"></label>
@@ -25441,6 +25445,281 @@ async function captureDocumentPaper(paper,options={}){
     requestAnimationFrame(()=>{syncPreviewScroll("quote");syncPreviewScroll("receipt");});
   }
 }
+// Xuất Excel từ bố cục xem trước thực tế. Chỉ ảnh/logo/mã vạch được nhúng dạng ảnh;
+// phần chữ và số là các ô Excel độc lập, có thể sửa.
+function documentExcelColor(value){
+  const parts=String(value||"").match(/^rgba?\(\s*(\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)(?:[,\s/]+(\d+(?:\.\d+)?))?\s*\)$/i);
+  if(parts){if(parts[4]!==undefined&&Number(parts[4])===0)return null;const alpha=parts[4]===undefined?1:Number(parts[4]);return "FF"+parts.slice(1,4).map(v=>Math.round(Number(v)*alpha+255*(1-alpha)).toString(16).padStart(2,"0")).join("").toUpperCase();}
+  if(/^#[\da-f]{6}$/i.test(value||""))return "FF"+value.slice(1).toUpperCase();
+  return null;
+}
+function documentExcelStyle(node){
+  const s=getComputedStyle(node),b={};
+  for(const side of ["top","right","bottom","left"]){
+    const cap=side[0].toUpperCase()+side.slice(1),color=documentExcelColor(s["border"+cap+"Color"]);
+    if(color&&parseFloat(s["border"+cap+"Width"])>0&&s["border"+cap+"Style"]!=="none")
+      b[side]={style:s["border"+cap+"Style"]==="dashed"?"dashed":parseFloat(s["border"+cap+"Width"])>=2?"medium":"thin",color:{argb:color}};
+  }
+  const family=String(s.fontFamily||"").split(",")[0].replace(/["']/g,"").trim();
+  const horizontal=s.textAlign==="right"||s.justifyContent==="flex-end"?"right":s.textAlign==="center"||s.justifyContent==="center"?"center":"left";
+  return {fill:documentExcelColor(s.backgroundColor),borders:b,font:{name:/Arial|Georgia|Times New Roman|Segoe UI|Tahoma/i.test(family)?family:"Arial",size:Math.max(6,Number((parseFloat(s.fontSize)*.75||10).toFixed(1))),bold:parseInt(s.fontWeight)>=600||s.fontWeight==="bold",italic:s.fontStyle==="italic",color:{argb:documentExcelColor(s.color)||"FF142018"}},alignment:{horizontal,vertical:"middle",wrapText:true},transform:s.textTransform};
+}
+function documentExcelSnapshot(paper,kind){
+  const root=paper.getBoundingClientRect(),width=Math.ceil(Math.max(root.width,paper.scrollWidth)),height=Math.ceil(Math.max(root.height,paper.scrollHeight));
+  const model={kind,width,height,boxes:[],panels:[],images:[],rows:[],size:kind==="quote"?quickQuotePaperSize:receiptPaperSize,orientation:kind==="quote"?quickQuotePaperOrientation:receiptPaperOrientation};
+  if(!width||!height)throw Error("Bản xem trước chưa hiển thị.");
+  const all=selector=>[...paper.querySelectorAll(selector)].filter(visible);
+  const one=selector=>all(selector)[0];
+  function visible(node){return !!node&&node.getClientRects().length&&getComputedStyle(node).visibility!=="hidden"&&getComputedStyle(node).display!=="none";}
+  function rect(node){const r=node.getBoundingClientRect();return {x:Math.max(0,Math.round(r.left-root.left)),y:Math.max(0,Math.round(r.top-root.top)),right:Math.min(width,Math.round(r.right-root.left)),bottom:Math.min(height,Math.round(r.bottom-root.top))};}
+  function text(node){return String(node.innerText??node.textContent??"").trim();}
+  function add(node,key="",value=undefined,custom=null){
+    if(!visible(node))return null;
+    const bounds=custom||rect(node);if(bounds.right<=bounds.x||bounds.bottom<=bounds.y)return null;
+    const style=documentExcelStyle(node),raw=value===undefined?text(node):value;
+    const box={...bounds,key,style,value:typeof raw==="string"&&style.transform==="uppercase"?raw.toLocaleUpperCase("vi-VN"):raw};
+    model.boxes.push(box);return box;
+  }
+  function panel(node){if(visible(node))model.panels.push({...rect(node),style:documentExcelStyle(node)});}
+  function panels(selector){all(selector).forEach(panel);}
+  function texts(selector){all(selector).forEach(node=>add(node));}
+  function image(node){if(visible(node)){const bounds=rect(node);if(bounds.right>bounds.x&&bounds.bottom>bounds.y)model.images.push({node,...bounds});}}
+  if(kind==="quote"){
+    panels(".quick-quote-top,.quick-quote-logo,.quick-quote-company,.quick-quote-date,.quick-quote-invoice-info,.quick-quote-financials,.quick-quote-total-row,.quick-quote-thanks");
+    const logo=one(".quick-quote-logo");
+    if(logo){const style=model.panels.find(p=>p.x===rect(logo).x&&p.y===rect(logo).y&&p.right===rect(logo).right);if(style&&!style.style.fill)style.style.fill="FFF3FAF5";}
+    texts(".quick-quote-company h3,.quick-quote-company p,.quick-quote-company b,.quick-quote-date h3,.quick-quote-date p,.quick-quote-main-title,.quick-quote-invoice-item");
+    all(".quick-quote-table thead th").forEach(node=>add(node));
+    all("#quickQuoteTableBody tr").forEach((tr,i)=>{
+      const cells=[...tr.cells],number=(index)=>Number(String(text(cells[index])).replace(/\D/g,""))||0;
+      const qty=number(3),price=number(4),amount=qty*price;
+      model.rows.push({qty,price,amount});
+      cells.forEach((td,c)=>{
+        if(c===6){
+          const canvas=td.querySelector("canvas");
+          if(visible(canvas)){panel(td);image(canvas);}
+          else add(td);
+        }else add(td,"q"+i+"-"+c,[0,3,4,5].includes(c)?number(c):undefined);
+      });
+    });
+    for(const [selector,key] of [[".quick-quote-financial-row.subtotal","subtotal"],[".quick-quote-financial-row.vat","vat"],[".quick-quote-financial-row.grand","grand"]]){
+      const row=one(selector);if(row){panel(row);add(row.querySelector("span"));add(row.querySelector("strong"),key);}
+    }
+    add(one(".quick-quote-money-words"),"words");
+    texts("#quickQuoteInvoiceContactNote,#quickQuoteThankYouNote");
+    all(".quick-quote-logo img").forEach(image);
+  }else{
+    model.receipt=readReceiptForm();
+    panels(".receipt-info-grid,.receipt-info-col,.receipt-config-row,.receipt-config-item,.receipt-wide-line,.receipt-line,.receipt-footer,.receipt-section-title");
+    texts(".receipt-company,.receipt-title,.receipt-brand-fallback,.receipt-barcode-text,.receipt-code-line>span,.receipt-code-line>b,.receipt-section-title,.receipt-line>b,.receipt-line>span,.receipt-wide-line>b,.receipt-wide-line>span,.receipt-warning-note,.receipt-print-time");
+    for(const node of all(".receipt-company-lines")){
+      const hotline=node.querySelector(".receipt-company-hotline");
+      const bounds=rect(node);
+      if(visible(hotline)){
+        const top=rect(hotline).y,lines=[...node.childNodes].filter(n=>n!==hotline).map(n=>n.nodeName==="BR"?"\n":n.textContent).join("").trim();
+        add(node,"",lines,{...bounds,bottom:Math.min(bounds.bottom,top-1)});
+        add(hotline);
+      }else add(node);
+    }
+    texts(".receipt-config-item>b,.receipt-config-item>span");
+    for(const person of all(".receipt-signatures>div")){
+      const r=rect(person);for(const el of [...person.children]){
+        if(!visible(el))continue;
+        if(el.classList.contains("receipt-signature-line"))panel(el);
+        else{const child=rect(el);add(el,"",undefined,{...child,x:r.x,right:r.right});}
+      }
+    }
+    const footer=one(".receipt-footer");
+    if(footer){
+      const meta=footer.querySelector(".receipt-footer-meta"),r=rect(footer),end=visible(meta)?rect(meta).y-2:r.bottom;
+      const label=[...footer.childNodes].filter(n=>n!==meta).map(n=>n.textContent).join("").trim();
+      add(footer,"",label,{...r,bottom:Math.max(r.y+1,end)});
+    }
+    for(const [selector,key] of [["estimatedPrice","receiptPrice"],["vat","receiptVat"],["totalWithVat","receiptTotal"]]){
+      const row=one('.receipt-price-row[data-receipt-visibility="'+selector+'"]');if(row){add(row.querySelector("b"));add(row.querySelector("span"),key);}
+    }
+    const number=all('.receipt-code-line b[data-receipt-output="number"]')[0];
+    // Mark the editable number cell with a reminder that the barcode is a snapshot.
+    if(number){const r=rect(number),box=model.boxes.find(b=>b.x===r.x&&b.y===r.y&&b.right===r.right&&b.bottom===r.bottom);if(box)box.key="receiptNumber";}
+    all(".receipt-brand-mark img,#receiptBarcode").forEach(image);
+  }
+  return model;
+}
+async function documentExcelImage(item,embedded){
+  const node=item.node;
+  if(node.tagName.toLowerCase()==="canvas"){
+    if(node.dataset.quoteReady!=="true")throw Error("Ảnh sản phẩm chưa tải xong.");
+    return {...item,png:node.toDataURL("image/png")};
+  }
+  let src="",isSvg=node.tagName.toLowerCase()==="svg";
+  if(isSvg){
+    const clone=node.cloneNode(true);clone.setAttribute("xmlns","http://www.w3.org/2000/svg");
+    src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(clone));
+  }else{
+    const original=String(node.currentSrc||node.src||"");src=embedded.get(original)||embedded.get(node.src)||original;
+  }
+  const img=await documentCaptureTimeout(new Promise((resolve,reject)=>{
+    const photo=new Image();photo.onload=()=>resolve(photo);photo.onerror=()=>reject(Error("Không đọc được logo hoặc mã vạch."));photo.src=src;
+  }),12000,"Ảnh chưa tải xong.");
+  const canvas=document.createElement("canvas"),w=item.right-item.x,h=item.bottom-item.y;
+  const k=Math.min(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*k,dh=img.naturalHeight*k;
+  if(!dw||!dh)throw Error("Logo hoặc mã vạch không hợp lệ.");
+  canvas.width=Math.max(1,Math.round(w*3));canvas.height=Math.max(1,Math.round(h*3));
+  const ctx=canvas.getContext("2d");if(!ctx)throw Error("Thiết bị không hỗ trợ ảnh Excel.");
+  ctx.drawImage(img,(w-dw)*1.5,(h-dh)*1.5,dw*3,dh*3);
+  return {...item,png:canvas.toDataURL("image/png")};
+}
+function documentExcelGrid(model){
+  const xs=new Set([0,model.width]),ys=new Set([0,model.height]);
+  for(const b of [...model.boxes,...model.panels,...model.images]){
+    xs.add(b.x);xs.add(b.right);ys.add(b.y);ys.add(b.bottom);
+  }
+  const x=[...xs].sort((a,b)=>a-b),originalY=[...ys].sort((a,b)=>a-b),y=[originalY[0]];
+  // Excel caps one row at about 409 points; split large blank/merged regions.
+  for(let i=1;i<originalY.length;i++){const end=originalY[i];while(end-y[y.length-1]>500)y.push(y[y.length-1]+500);y.push(end);}
+  const xm=new Map(x.map((v,i)=>[v,i])),ym=new Map(y.map((v,i)=>[v,i]));
+  if(x.length>16385||y.length>1048577||x.length*y.length>1500000)throw Error("Bản xem trước quá dài hoặc phức tạp để xuất Excel.");
+  const range=b=>({c1:xm.get(b.x)+1,r1:ym.get(b.y)+1,c2:xm.get(b.right),r2:ym.get(b.bottom)});
+  return {x,y,range};
+}
+function documentExcelNumFmt(currency=false,zeroDash=false,prefix=""){
+  const n=(prefix?'"'+prefix+'" ':'')+'#,##0'+(currency?' "VNĐ"':'');
+  return zeroDash?n+';[Red]-'+n+';"—"':n;
+}
+function documentExcelMoneyWords(workbook,sheet,cell,grandFormula,grand){
+  const calc=workbook.addWorksheet("_Tinh_tien_chu",{state:"veryHidden"});
+  const ref="'"+sheet.name.replace(/'/g,"''")+"'!";
+  calc.getCell("A1").value={formula:"MAX(0,ROUND("+grandFormula.replace(/\b([A-Z]+[0-9]+)(:[A-Z]+[0-9]+)?\b/g,(_,a,b)=>ref+a+(b||""))+",0))",result:grand};
+  const digits='"không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín"',units=["","nghìn","triệu","tỷ","nghìn tỷ"];
+  const ch=n=>'CHOOSE('+n+'+1,'+digits+')';
+  for(let i=0;i<5;i++){
+    const r=i+2,group="A"+r,h="B"+r,t="C"+r,o="D"+r,full='OR('+h+'>0,$A$1>='+Math.pow(1000,i+1)+')';
+    calc.getCell(group).value={formula:'MOD(INT($A$1/'+Math.pow(1000,i)+'),1000)'};
+    calc.getCell(h).value={formula:'INT('+group+'/100)'};
+    calc.getCell(t).value={formula:'MOD(INT('+group+'/10),10)'};
+    calc.getCell(o).value={formula:'MOD('+group+',10)'};
+    const heads='IF('+full+','+ch(h)+'&" trăm ","")';
+    const ones='IF('+o+'=0,"",IF('+o+'=1,"mốt",IF('+o+'=4,"tư",IF('+o+'=5,"lăm",'+ch(o)+'))))';
+    const tens='IF('+t+'>1,'+ch(t)+'&" mươi "&'+ones+',IF('+t+'=1,"mười "&IF('+o+'=0,"",IF('+o+'=5,"lăm",'+ch(o)+')),IF('+o+'=0,"",IF('+full+',"lẻ ","")&'+ch(o)+')))';
+    calc.getCell("E"+r).value={formula:'IF('+group+'=0,"",TRIM('+heads+'&'+tens+')&" '+units[i]+'")'};
+  }
+  calc.getCell("F1").value={formula:'TRIM(E6&" "&E5&" "&E4&" "&E3&" "&E2)'};
+  cell.value={formula:'"SỐ TIỀN BẰNG CHỮ: "&IF(_Tinh_tien_chu!A1=0,"Không đồng",UPPER(LEFT(_Tinh_tien_chu!F1,1))&MID(_Tinh_tien_chu!F1,2,2000)&" đồng")',result:"SỐ TIỀN BẰNG CHỮ: "+quickQuoteMoneyWords(grand)};
+}
+function documentExcelWorkbook(api,model){
+  const book=new api.Workbook();book.creator="HOÀNG GIA COMPUTER";book.calcProperties.fullCalcOnLoad=true;
+  const sheet=book.addWorksheet(model.kind==="quote"?"Báo giá":"Phiếu nhận máy",{
+    views:[{showGridLines:false,zoomScale:100}],
+    pageSetup:{paperSize:model.size==="A5"?11:9,orientation:model.orientation,fitToPage:true,fitToWidth:1,fitToHeight:model.kind==="receipt"?1:0,horizontalCentered:true,margins:{left:0.15,right:0.15,top:0.15,bottom:0.15,header:0,footer:0}}
+  });
+  const {x,y,range}=documentExcelGrid(model);
+  // Convert CSS pixels to Excel column units and row heights (points).
+  for(let c=1;c<x.length;c++){const px=x[c]-x[c-1];sheet.getColumn(c).width=Math.max(.08,px/7);}
+  for(let r=1;r<y.length;r++)sheet.getRow(r).height=Math.max(.75,(y[r]-y[r-1])*.75);
+  const placed=new Map(),cells=new Map();
+  // Layout boundaries come from the rendered preview. Guard against overlapping
+  // merges rather than ever overwriting an already exported editable cell.
+  for(const b of model.boxes){
+    const q=range(b);
+    if(q.c2<q.c1||q.r2<q.r1)continue;
+    for(let r=q.r1;r<=q.r2;r++)for(let c=q.c1;c<=q.c2;c++){
+      const id=r+":"+c;if(placed.has(id))throw Error("Bố cục bản xem trước có các ô bị chồng. Hãy thử đổi khổ giấy rồi xuất lại.");
+      placed.set(id,b);
+    }
+    if(q.r1!==q.r2||q.c1!==q.c2)sheet.mergeCells(q.r1,q.c1,q.r2,q.c2);
+    const cell=sheet.getCell(q.r1,q.c1);cell.value=b.value;
+    if(b.key)cells.set(b.key,cell);
+  }
+  function paint(b){
+    const q=range(b),s=b.style;
+    for(let r=q.r1;r<=q.r2;r++)for(let c=q.c1;c<=q.c2;c++){
+      const edges={};if(r===q.r1&&s.borders.top)edges.top=s.borders.top;if(r===q.r2&&s.borders.bottom)edges.bottom=s.borders.bottom;
+      if(c===q.c1&&s.borders.left)edges.left=s.borders.left;if(c===q.c2&&s.borders.right)edges.right=s.borders.right;
+      if(!s.fill&&!Object.keys(edges).length)continue;const cell=sheet.getCell(r,c),style={...cell.style};
+      if(s.fill)style.fill={type:"pattern",pattern:"solid",fgColor:{argb:s.fill}};
+      if(Object.keys(edges).length)style.border={...style.border,...edges};
+      cell.style=style;
+    }
+  }
+  model.panels.forEach(paint);model.boxes.forEach(b=>{paint(b);const q=range(b),cell=sheet.getCell(q.r1,q.c1);cell.font=b.style.font;cell.alignment=b.style.alignment;});
+  for(const image of model.images){
+    if(!image.png)throw Error("Ảnh chưa sẵn sàng để xuất Excel.");
+    const q=range(image),id=book.addImage({base64:image.png,extension:"png"});
+    sheet.addImage(id,{tl:{col:q.c1-1,row:q.r1-1},br:{col:q.c2,row:q.r2},editAs:"oneCell"});
+  }
+  if(model.kind==="quote"){
+    let subtotal=0;
+    model.rows.forEach((item,i)=>{
+      const qty=cells.get("q"+i+"-3"),price=cells.get("q"+i+"-4"),amount=cells.get("q"+i+"-5");
+      if(!qty||!price||!amount)throw Error("Không xác định được các ô số lượng và giá.");
+      if(!Number.isSafeInteger(item.amount)||item.amount>999999999999999)throw Error("Thành tiền vượt quá 15 chữ số Excel.");
+      subtotal+=item.amount;qty.numFmt="0";price.numFmt=amount.numFmt=documentExcelNumFmt(false,true);
+      amount.value={formula:qty.address+"*"+price.address,result:item.amount};
+    });
+    const vat=Math.round(subtotal*8/100),grand=subtotal+vat;
+    if(grand>999999999999999||!Number.isSafeInteger(grand))throw Error("Tổng tiền vượt quá 15 chữ số Excel.");
+    const first=cells.get("q0-5"),last=cells.get("q"+(model.rows.length-1)+"-5");
+    const sum=first&&last?"SUM("+first.address+":"+last.address+")":"0";
+    const sub=cells.get("subtotal"),v=cells.get("vat"),g=cells.get("grand");
+    const sumRef=sub?sub.address:sum,vatFormula="ROUND("+sumRef+"*8%,0)",grandFormula=sumRef+"+"+(v?v.address:vatFormula);
+    for(const [cell,f,n] of [[sub,sum,subtotal],[v,vatFormula,vat],[g,grandFormula,grand]]){
+      if(cell){cell.value={formula:f,result:n};cell.numFmt=documentExcelNumFmt(true);}
+    }
+    const wordCell=cells.get("words");if(wordCell)documentExcelMoneyWords(book,sheet,wordCell,g?g.address:grandFormula,grand);
+  }else{
+    const number=cells.get("receiptNumber");if(number)number.note="Mã vạch là ảnh tại lúc xuất. Đổi số phiếu trong Excel không tự tạo lại mã vạch; hãy tạo số phiếu mới trong hệ thống rồi xuất lại nếu cần.";
+    const data=model.receipt||{},parse=v=>{const d=String(v||"").replace(/\D/g,"");return d?Number(d):null;};
+    const from=parse(data.estimatedPriceFrom||data.estimatedPrice),to=parse(data.estimatedPriceTo),base=cells.get("receiptPrice");
+    if(base&&(from!==null||to!==null)){
+      if(from!==null&&to!==null){
+        // Range is one editable string as it appears on the bill. Formulas
+        // parse the two amounts on either side of the arrow.
+        const a=base.address,cut='FIND("➧",'+a+')',clean=v=>'VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('+v+',"VNĐ",""),".",""),",","")," ",""))';
+        const l=clean('LEFT('+a+','+cut+'-1)'),r=clean('MID('+a+','+cut+'+1,255)');
+        for(const [key,factor] of [["receiptVat",.08],["receiptTotal",1.08]]){
+          const cell=cells.get(key);if(cell)cell.value={formula:'IFERROR(TEXT(ROUND('+l+'*'+factor+',0),"#,##0")&" ➧ "&TEXT(ROUND('+r+'*'+factor+',0),"#,##0")&" VNĐ","Kiểm tra khoảng giá")',result:cell.value};
+        }
+      }else{
+        const n=from??to,prefix=from===null?"Đến":"";
+        base.value=n;base.numFmt=documentExcelNumFmt(true,false,prefix);
+        for(const [key,factor] of [["receiptVat",.08],["receiptTotal",1.08]]){
+          const cell=cells.get(key);if(cell){cell.value={formula:"ROUND("+base.address+"*"+factor+",0)",result:Math.round(n*factor)};cell.numFmt=documentExcelNumFmt(true,false,prefix);}
+        }
+      }
+    }
+  }
+  sheet.pageSetup.printArea="A1:"+sheet.getCell(y.length-1,x.length-1).address;
+  return book;
+}
+async function exportDocumentExcel(kind,button){
+  if(documentCaptureBusy){showToast("Đang xuất tài liệu khác. Vui lòng đợi.",3500);return;}
+  const quote=kind==="quote",paper=document.getElementById(quote?"quickQuotePaper":"receiptPaper");
+  if(!paper)return;
+  if(!quote){loadReceiptDisplaySettings();updateReceiptPreview(true);if(!allowReceiptExport())return;}
+  const old=button?.innerHTML||"XUẤT EXCEL",overlay=paper.closest(".quick-quote-overlay,.receipt-overlay"),oldInert=overlay?.inert,oldZoom=paper.style.zoom;
+  documentCaptureBusy=true;
+  let blob,name;
+  try{
+    if(button){button.disabled=true;button.textContent="ĐANG TẠO…";}
+    if(overlay)overlay.inert=true;
+    paper.style.zoom="1";
+    if(quote){
+      if(quickQuoteImageJobs.size){const results=await Promise.allSettled([...quickQuoteImageJobs]);if(results.some(r=>r.status==="rejected"))throw Error("Có ảnh sản phẩm chưa xử lý được.");}
+      updateQuickQuotePreview(true);
+      if(isQuickQuoteVisible("productImages"))await paintQuoteImageCanvases(paper);
+    }
+    await documentCaptureFrames();if(document.fonts?.ready)await documentCaptureTimeout(document.fonts.ready,10000,"Phông chữ chưa tải xong.");
+    if(!quote&&updateReceiptA5FitState().overflow)throw Error("Bill vượt khổ giấy đã chọn. Hãy rút gọn nội dung hoặc chọn khổ lớn hơn.");
+    const api=await ensureBuildExcelJs(),model=documentExcelSnapshot(paper,kind),embedded=await prepareDocumentImages(paper);
+    model.images=await Promise.all(model.images.map(item=>documentExcelImage(item,embedded)));
+    const book=documentExcelWorkbook(api,model),buffer=await book.xlsx.writeBuffer();
+    blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    name=(quote?"Bao-gia-":"Bill-")+quickInventoryFileStamp()+".xlsx";
+  }catch(error){console.error("Không xuất được Excel:",error);showToast("Không xuất được Excel: "+(error?.message||error),6500);}
+  finally{paper.style.zoom=oldZoom;if(overlay)overlay.inert=oldInert;documentCaptureBusy=false;if(button){button.disabled=false;button.innerHTML=old;}requestAnimationFrame(()=>{syncPreviewScroll("quote");syncPreviewScroll("receipt");});}
+  if(blob)try{await deliverGeneratedFile(blob,name,{label:"file Excel",title:quote?"Báo giá Hoàng Gia Computer":"Phiếu nhận máy Hoàng Gia Computer"});}catch(error){showToast("Không lưu được Excel: "+(error?.message||error),5000);}
+}
+
 function documentPageSize(size,orientation){
   const landscape=orientation==="landscape";
   return size==="A4"
