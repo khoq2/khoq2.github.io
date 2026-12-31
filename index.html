@@ -7626,14 +7626,18 @@ body .side-control-rail .scroll-btn>svg{
   height:var(--side-control-icon-size)!important;
 }
 .side-control-rail .macos-dock-mobile-label{display:none!important}
-.side-control-rail .macos-dock-tooltip{
+.scroll-btns{overflow:visible!important}
+.scroll-btns .scroll-btn{position:relative!important;overflow:visible!important}
+.side-control-rail .macos-dock-tooltip,
+.scroll-btns .macos-dock-tooltip{
   top:50%;
   right:calc(100% + 22px);
   bottom:auto;
   left:auto;
   transform:translate(8px,-50%) scale(.96);
 }
-.side-control-rail .macos-dock-tooltip::after{
+.side-control-rail .macos-dock-tooltip::after,
+.scroll-btns .macos-dock-tooltip::after{
   top:50%;
   right:-5px;
   bottom:auto;
@@ -7644,8 +7648,8 @@ body .side-control-rail .scroll-btn>svg{
 .side-control-rail .macos-dock-app:focus-visible .macos-dock-tooltip,
 .side-control-rail .view-mode-btn:hover .macos-dock-tooltip,
 .side-control-rail .view-mode-btn:focus-visible .macos-dock-tooltip,
-.side-control-rail .scroll-btn:hover .macos-dock-tooltip,
-.side-control-rail .scroll-btn:focus-visible .macos-dock-tooltip{
+.scroll-btns .scroll-btn:hover .macos-dock-tooltip,
+.scroll-btns .scroll-btn:focus-visible .macos-dock-tooltip{
   opacity:1;
   transform:translate(-1px,-50%) scale(1);
 }
@@ -9276,11 +9280,11 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
   </div>
   </div>
   <div class="tabs" id="tabs">
-    <button class="tab-btn active" style="--c:#1E3A5F" data-tab="ALL" title="Trang chủ" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">🏠</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">Trang chủ</span><span class="tab-label-copy" aria-hidden="true">Trang chủ</span></span></span></button>
-    <button class="tab-btn" style="--c:#1A5276" data-tab="MT" title="MÁY TÍNH" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">💻</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">MÁY TÍNH</span><span class="tab-label-copy" aria-hidden="true">MÁY TÍNH</span></span></span></button>
-    <button class="tab-btn" style="--c:#784212" data-tab="MI" title="MÁY IN" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">🖨️</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">MÁY IN</span><span class="tab-label-copy" aria-hidden="true">MÁY IN</span></span></span></button>
-    <button class="tab-btn" style="--c:#641E16" data-tab="CAM" title="CAMERA" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">📷</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">CAMERA</span><span class="tab-label-copy" aria-hidden="true">CAMERA</span></span></span></button>
-    <button class="tab-btn" style="--c:#0B5345" data-tab="INT" title="INTERNET" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">🌐</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">INTERNET</span><span class="tab-label-copy" aria-hidden="true">INTERNET</span></span></span></button>
+    <button class="tab-btn active" style="--c:#1E3A5F" data-tab="ALL" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">🏠</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">Trang chủ</span><span class="tab-label-copy" aria-hidden="true">Trang chủ</span></span></span></button>
+    <button class="tab-btn" style="--c:#1A5276" data-tab="MT" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">💻</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">MÁY TÍNH</span><span class="tab-label-copy" aria-hidden="true">MÁY TÍNH</span></span></span></button>
+    <button class="tab-btn" style="--c:#784212" data-tab="MI" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">🖨️</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">MÁY IN</span><span class="tab-label-copy" aria-hidden="true">MÁY IN</span></span></span></button>
+    <button class="tab-btn" style="--c:#641E16" data-tab="CAM" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">📷</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">CAMERA</span><span class="tab-label-copy" aria-hidden="true">CAMERA</span></span></span></button>
+    <button class="tab-btn" style="--c:#0B5345" data-tab="INT" onclick="setTab(this)"><span class="tab-icon" aria-hidden="true">🌐</span><span class="tab-label-viewport"><span class="tab-label-track"><span class="tab-label-copy">INTERNET</span><span class="tab-label-copy" aria-hidden="true">INTERNET</span></span></span></button>
   </div>
   <div class="tab-dropdown" id="tabDropdown" aria-label="Danh mục con"></div>
   <div class="filters" id="homeInventoryBar">
@@ -9321,7 +9325,7 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
       <span class="macos-dock-tooltip" id="employeeDockTooltip" aria-hidden="true">Đăng xuất</span>
     </button>
 
-    <button class="macos-dock-app" id="customerDockButton" data-dock-index="1" data-private-area="customer" type="button" aria-label="KHÁCH HÀNG" aria-haspopup="dialog" aria-controls="privateAccessOverlay" title="Mở hồ sơ khách hàng" onclick="openPrivateAreaFromDock(this.dataset.privateArea,event)">
+    <button class="macos-dock-app" id="customerDockButton" data-dock-index="1" data-private-area="customer" type="button" aria-label="KHÁCH HÀNG" aria-haspopup="dialog" aria-controls="privateAccessOverlay" onclick="openPrivateAreaFromDock(this.dataset.privateArea,event)">
       <span class="macos-dock-app-icon macos-dock-customer" aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="8.8" cy="7.1" r="3.2"></circle><path d="M2.9 20.2c.2-4.35 2.25-6.55 5.9-6.55s5.7 2.2 5.9 6.55H2.9Z"></path><rect x="16.9" y="4.9" width="2.2" height="7.4" rx="1.1"></rect><rect x="14.3" y="7.5" width="7.4" height="2.2" rx="1.1"></rect></svg>
       </span>
@@ -9329,7 +9333,7 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
       <span class="macos-dock-tooltip" aria-hidden="true">KHÁCH HÀNG</span>
     </button>
 
-    <button class="macos-dock-app" id="partnerDockButton" data-dock-index="2" data-private-area="partner" type="button" aria-label="ĐỐI TÁC" aria-haspopup="dialog" aria-controls="privateAccessOverlay" title="Mở danh bạ đối tác" onclick="openPrivateAreaFromDock(this.dataset.privateArea,event)">
+    <button class="macos-dock-app" id="partnerDockButton" data-dock-index="2" data-private-area="partner" type="button" aria-label="ĐỐI TÁC" aria-haspopup="dialog" aria-controls="privateAccessOverlay" onclick="openPrivateAreaFromDock(this.dataset.privateArea,event)">
       <span class="macos-dock-app-icon macos-dock-partner" aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="8" cy="7.6" r="3.25"></circle><path d="M1.9 20.3c.18-4.55 2.3-6.85 6.1-6.85s5.92 2.3 6.1 6.85H1.9Z"></path><circle cx="16.7" cy="8.4" r="2.65" opacity=".82"></circle><path d="M14.7 14.15c.62-.3 1.3-.45 2.05-.45 3.35 0 5.18 2.15 5.35 6.6h-6.55c-.08-2.55-.8-4.6-2.12-6.02.4-.06.82-.1 1.27-.13Z" opacity=".82"></path></svg>
       </span>
@@ -9337,7 +9341,7 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
       <span class="macos-dock-tooltip" aria-hidden="true">ĐỐI TÁC</span>
     </button>
 
-    <button class="macos-dock-app" id="qrDockButton" data-dock-index="3" type="button" aria-label="QR CODE" aria-haspopup="dialog" aria-controls="qrShowcaseOverlay" title="Mở danh sách QR Code" onclick="openQrShowcase()">
+    <button class="macos-dock-app" id="qrDockButton" data-dock-index="3" type="button" aria-label="QR CODE" aria-haspopup="dialog" aria-controls="qrShowcaseOverlay" onclick="openQrShowcase()">
       <span class="macos-dock-app-icon macos-dock-qr" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h7v7H3V3Zm2 2v3h3V5H5Zm9-2h7v7h-7V3Zm2 2v3h3V5h-3ZM3 14h7v7H3v-7Zm2 2v3h3v-3H5Z" clip-rule="evenodd"></path><path d="M14 14h3v3h-3v-3Zm4 0h3v2h-3v-2Zm0 3h2v4h-2v-4Zm-4 1h3v3h-3v-3Zm6 1h1v2h-1v-2Z"></path></svg>
       </span>
@@ -9350,11 +9354,11 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
 <div class="scroll-btns">
     <button class="scroll-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Lên đầu trang">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg>
-      <span class="macos-dock-tooltip" aria-hidden="true">LÊN NHANH</span>
+      <span class="macos-dock-tooltip" aria-hidden="true">LÊN</span>
     </button>
     <button class="scroll-btn" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})" aria-label="Xuống cuối trang">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M18 13l-6 6-6-6"></path></svg>
-      <span class="macos-dock-tooltip" aria-hidden="true">XUỐNG NHANH</span>
+      <span class="macos-dock-tooltip" aria-hidden="true">XUỐNG</span>
     </button>
 </div>
 
