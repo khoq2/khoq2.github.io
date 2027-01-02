@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://script.google.com" crossorigin />
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
 <link rel="dns-prefetch" href="https://drive.google.com" />
-<title>🏪 KHO Q2 (HOÀNG GIA COMPUTER) [v22]</title>
+<title>🏪 KHO Q2 (HOÀNG GIA COMPUTER) [v23]</title>
 <script defer crossorigin="anonymous" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script defer crossorigin="anonymous" integrity="sha384-vseuUuO/VRMn00lXYd5m/Pk4l/7RjMqhXGf6G0RALy+On0txYb39dQsUQDAd7q5L" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
 <script defer crossorigin="anonymous" integrity="sha384-1y8s2U/Jjn4/oeCEBcfYH3M6XeQtcg4LRmluN92FS69UgtLzoyhn3swew8Ynj8Ai" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
@@ -9238,7 +9238,51 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
 #quickQuoteOverlay .quick-quote-actions,#receiptOverlay .receipt-editor-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 #quickQuoteOverlay .quick-quote-excel,#receiptOverlay .receipt-excel{color:#12643b;background:#e7f4ec;border:1px solid #a9cfb8;font-weight:800}
 #quickQuoteOverlay .quick-quote-excel:hover,#receiptOverlay .receipt-excel:hover{background:#d5eddf}
-</style></head>
+</style><style id="inventory-ops-v23">
+.inv-action-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;min-height:17px;padding:1px 5px;border-radius:9px;background:rgba(30,58,95,.12);color:inherit;font-size:10px;font-weight:900;line-height:1}
+.inv-ops{width:100%;min-width:0;color:#18374e;--inv-border:#dce7ef;--inv-blue:#2066a0;display:flex;flex-direction:column;gap:12px;margin:0 auto 20px;max-width:1600px}
+.inv-head{padding:15px 16px;border:1px solid var(--inv-border);background:linear-gradient(120deg,#fff,#f1f7fd);border-radius:14px;display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.inv-title{font-size:20px;font-weight:900;line-height:1.25;color:#143b61}.inv-title span{font-size:13px;font-weight:750;color:#58758e}
+.inv-note,.inv-status,.inv-list-meta{font-size:12px;line-height:1.5;color:#51687b}.inv-note{margin-top:5px;max-width:850px}
+.inv-toolbar,.inv-row-actions,.inv-plan-bar>div:last-child{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.inv-ops button,.inv-policy-dialog button{font-family:inherit;font-weight:750;cursor:pointer;border:1px solid #d0dfeb;background:#fff;border-radius:8px;color:#18466c;padding:8px 11px;font-size:12px;line-height:1.25;min-height:32px;transition:background .15s,border-color .15s,box-shadow .15s}
+.inv-ops button:hover,.inv-ops button:focus-visible,.inv-policy-dialog button:hover{background:#e9f5ff;border-color:#428ac3;outline:none;box-shadow:0 0 0 2px #b9d9ef}
+.inv-ops button:disabled,.inv-policy-dialog button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.inv-ops .inv-primary-lite,.inv-policy-dialog .inv-primary-lite{background:#2066a0;color:#fff;border-color:#2066a0}
+.inv-ops .inv-primary-lite:hover,.inv-policy-dialog .inv-primary-lite:hover{background:#154f80;color:#fff}
+.inv-status{padding:9px 12px;border-radius:9px;border:1px solid #cce7d6;background:#edf9f0;color:#216440}
+.inv-status.warn{background:#fff7df;border-color:#f2d18e;color:#8a5407}
+.inv-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.inv-ops .inv-metric{background:#fff;border:1px solid var(--inv-border);border-top:3px solid #4589c1;border-radius:11px;padding:11px 13px;text-align:left;display:flex;flex-direction:column;gap:5px;min-width:0;min-height:88px;color:#1b405f}
+.inv-metric>span{font-size:12px;font-weight:800}.inv-metric>b{font-size:clamp(17px,2vw,24px);line-height:1.12;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.inv-metric>small{font-size:10px;font-weight:500;color:#60788d;line-height:1.3}
+.inv-ops .inv-metric.red{border-top-color:#c53c32}.inv-ops .inv-metric.yellow{border-top-color:#d49a16}.inv-ops .inv-metric.green{border-top-color:#249451}.inv-ops .inv-metric.chosen{background:#edf7ff;border-color:#6caddb}
+.inv-controls{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.inv-controls select,.inv-policy-dialog input,.inv-policy-dialog select,.inv-draft-qty{font-family:inherit;color:#18374e;background:#fff;border:1px solid #c9dbe9;border-radius:8px;min-height:34px;padding:6px 8px;font-size:13px;min-width:0;max-width:100%}
+.inv-chips{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}.inv-ops .inv-chip{white-space:normal;padding:6px 8px;min-height:30px;font-size:11px;display:inline-flex;align-items:center;gap:6px}
+.inv-chip b{font-size:10px;border-radius:8px;background:#e6eef6;padding:2px 6px}.inv-ops .inv-chip.on{background:#1d5c8e;border-color:#1d5c8e;color:#fff}.inv-chip.on b{background:#fff;color:#1d5c8e}
+.inv-plan-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#edf5fb;border:1px solid #c8ddee;padding:10px;border-radius:10px;flex-wrap:wrap}.inv-plan-bar b{font-size:13px}.inv-plan-bar small{display:block;font-size:11px;color:#567089;margin-top:3px}
+.inv-table{border:1px solid var(--inv-border);border-radius:12px;overflow:hidden;background:#fff}
+.inv-thead,.inv-row{display:grid;align-items:start;gap:10px;padding:10px 12px;min-width:0}
+.inv-thead{background:#1f4b73;color:white;font-size:11px;font-weight:850}
+.inv-cols-4{grid-template-columns:minmax(180px,2.3fr) minmax(90px,.8fr) minmax(120px,1.4fr) minmax(110px,1fr)}
+.inv-cols-5{grid-template-columns:minmax(180px,2.2fr) minmax(80px,.8fr) minmax(100px,1fr) minmax(100px,1.1fr) minmax(100px,1fr)}
+.inv-cols-6{grid-template-columns:minmax(170px,2fr) minmax(70px,.7fr) minmax(85px,1fr) minmax(90px,1fr) minmax(130px,1.35fr) minmax(95px,1fr)}
+.inv-cols-7{grid-template-columns:minmax(65px,.65fr) minmax(155px,2fr) minmax(64px,.7fr) minmax(80px,1fr) minmax(85px,1fr) minmax(120px,1.35fr) minmax(92px,1fr)}
+.inv-row{border-bottom:1px solid #e5edf3;font-size:12px;min-height:72px}.inv-row:last-child{border-bottom:0}.inv-row:nth-child(odd){background:#f7fafc}.inv-row:hover{background:#eef6fd}
+.inv-row>*{min-width:0;overflow-wrap:anywhere}.inv-row small{display:block;font-weight:500;font-size:10px;line-height:1.4;color:#536d80}
+.inv-ops .inv-name{padding:0;min-height:0;border:0;background:none;border-radius:3px;text-align:left;font-size:13px;color:#18466c;font-weight:850;margin-bottom:4px}
+.inv-num{display:flex;flex-direction:column;gap:3px}.inv-num b{font-size:13px;font-variant-numeric:tabular-nums}
+.inv-decision{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.inv-tag{display:inline-block;padding:3px 6px;border-radius:5px;background:#e3f1e7;color:#1d6f43;font-size:10px;font-weight:800;line-height:1.25}
+.inv-tag.red{background:#fce2df;color:#a32420}.inv-tag.yellow{background:#fff0cc;color:#8a5a00}.inv-tag.gray{background:#e9eff5;color:#52677a}.inv-row-actions{gap:4px}.inv-row-actions button{padding:6px 7px;min-height:29px;font-size:10px;flex:0 1 auto}
+.inv-plan-cell{display:flex;flex-direction:column;gap:4px}.inv-plan-cell label{display:flex;align-items:center;gap:4px;font-size:10px}.inv-draft-qty{width:72px;min-height:30px;font-size:12px;padding:4px}
+.inv-empty{padding:24px;color:#556d7f;text-align:center;font-size:13px}.inv-more{align-self:center}.inv-raw{border:1px solid #efc1b9;padding:10px;background:#fff1ef;color:#872f20;border-radius:9px;font-size:12px;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.inv-policy-dialog{max-width:min(460px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #c9dbea;border-radius:16px;padding:18px;color:#153d5c;background:white;box-shadow:0 16px 60px #0e2d4f55;position:fixed;inset:0;margin:auto;font-family:inherit}
+.inv-policy-dialog::backdrop{background:#0e263d99}.inv-policy-dialog form{display:flex;flex-direction:column;gap:12px}.inv-policy-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.inv-policy-dialog p{font-size:13px;color:#506b80;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.inv-policy-dialog label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800}.inv-policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inv-policy-dialog small{font-size:11px;line-height:1.4;color:#566d7f}.inv-policy-dialog #invPolicyError{font-size:12px;color:#b42318;overflow-wrap:anywhere}
+@media(max-width:1150px){.inv-cols-6,.inv-cols-7{grid-template-columns:repeat(3,minmax(0,1fr))}.inv-thead.inv-cols-6,.inv-thead.inv-cols-7{display:none}.inv-row.inv-cols-6,.inv-row.inv-cols-7{gap:8px}.inv-row.inv-cols-6 .inv-product,.inv-row.inv-cols-7 .inv-product{grid-column:span 2}.inv-row.inv-cols-7 .inv-plan-cell{grid-column:span 1}.inv-row.inv-cols-6 .inv-row-actions,.inv-row.inv-cols-7 .inv-row-actions{grid-column:1/-1}}
+@media(max-width:700px){.inv-ops{gap:9px;margin-bottom:18px}.inv-head{flex-direction:column;padding:11px;gap:8px}.inv-title{font-size:17px}.inv-title span{font-size:12px}.inv-note,.inv-status{font-size:11px}.inv-toolbar{width:100%;gap:5px}.inv-toolbar button{flex:1;padding:7px 5px;font-size:11px}.inv-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.inv-ops .inv-metric{padding:8px 9px;min-height:76px}.inv-metric>b{font-size:19px}.inv-metric>span{font-size:11px}.inv-controls{gap:5px}.inv-controls select{width:100%}.inv-chips{flex-basis:100%;gap:4px}.inv-ops .inv-chip{font-size:10px;padding:5px 7px}.inv-thead{display:none}.inv-row,.inv-row.inv-cols-6,.inv-row.inv-cols-7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.inv-row .inv-product,.inv-row.inv-cols-6 .inv-product,.inv-row.inv-cols-7 .inv-product{grid-column:1/-1}.inv-row .inv-row-actions,.inv-row .inv-decision{grid-column:1/-1}.inv-row .inv-row-actions button{min-height:34px;font-size:11px;padding:7px 9px}.inv-row .inv-plan-cell{grid-column:1/-1!important;flex-direction:row;align-items:center;border-bottom:1px dashed #d6e1ec;padding-bottom:5px}.inv-row .inv-plan-cell input[type=checkbox]{width:20px;height:20px}.inv-ops .inv-name{font-size:14px}.inv-row small{font-size:11px}.inv-plan-bar>div:last-child{width:100%}.inv-plan-bar button{flex:1;padding:7px 5px;font-size:11px}.inv-plan-bar button:last-child{flex-basis:100%}}
+</style>
+
+</head>
 <body class="home-landing-mode">
 <div class="sticky">
 <div class="header-collapsible">
@@ -9257,7 +9301,7 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
     <div class="kpi-v"><span class="kpi-icon kpi-icon-out" aria-hidden="true">🔴</span><span id="kpi-het">0</span></div>
     <div class="kpi-l">hết hàng <span class="kpi-hint">→</span></div><div class="kpi-insight" id="kpi-insight-het"></div>
 </button>
-      <button type="button" class="kpi" data-kpi-work="sap" style="background:#B7950B" aria-label="Lọc mặt hàng sắp hết" aria-pressed="false" onclick="openKpiWorkView('sap')"><span class="kpi-v"><span class="kpi-icon kpi-icon-low" aria-hidden="true">🟡</span><span id="kpi-sap">0</span></span><span class="kpi-l">sắp hết <span class="kpi-hint">→</span></span><span class="kpi-insight" id="kpi-insight-sap"></span></button>
+      <button type="button" class="kpi" data-kpi-work="sap" style="background:#B7950B" aria-label="Lọc mặt hàng có nguy cơ thiếu hàng theo nhu cầu" title="Cảnh báo thiếu hàng theo sức bán và chính sách nhập" aria-pressed="false" onclick="openKpiWorkView('sap')"><span class="kpi-v"><span class="kpi-icon kpi-icon-low" aria-hidden="true">🟡</span><span id="kpi-sap">0</span></span><span class="kpi-l">sắp hết <span class="kpi-hint">→</span></span><span class="kpi-insight" id="kpi-insight-sap"></span></button>
     </div>
     <div class="search-box">
       <span class="search-icon" aria-hidden="true">
@@ -9290,8 +9334,8 @@ body .side-control-rail .category-view-bar .view-mode-btn>svg{
   <div class="filters" id="homeInventoryBar">
     <div class="home-stock-actions">
       <button class="filter-btn home-only-stock-filter" data-status="ALL" onclick="setStatus(this)">Tồn kho</button>
-      <button class="filter-btn home-only-stock-filter" data-status="AUDIT" onclick="setStatus(this)">⚠️ Cần kiểm tra</button>
-      <button class="filter-btn home-only-stock-filter" id="restockBtn" onclick="setRestockFilter()">📥 Cần nhập</button>
+      <button class="filter-btn home-only-stock-filter" data-status="AUDIT" onclick="setStatus(this)">⚠️ Cần kiểm tra <span class="inv-action-count" id="inv-audit-count" title="Lỗi đối soát và thiếu dữ liệu vận hành; không đếm riêng thiếu thương hiệu/ảnh">—</span></button>
+      <button class="filter-btn home-only-stock-filter" id="restockBtn" onclick="setRestockFilter()">📥 Cần nhập <span class="inv-action-count" id="inv-restock-count">—</span></button>
     </div>
     <button class="bulk-btn bulk-btn-select admin-only" id="bulkModeBtn" onclick="toggleBulkSelectMode()">☑️ Chọn nhiều</button>
     <button class="bulk-btn bulk-btn-delete admin-only" id="bulkDeleteBtn" onclick="deleteSelectedItems()" disabled>🗑️ Xóa đã chọn</button>
@@ -11405,8 +11449,8 @@ function selectWarehouseBranch(branch){
   currentBranch=branch;
   SEARCH_KEYWORDS_THIS_VISIT=[];
   try{ localStorage.setItem("kho_active_warehouse",branch); }catch(_){}
-  totalStockView=false; restockOnly=false;
   if(activeKpiView) kpiWorkVisibleLimit=120;
+  INVOPS.limit=60;
   const formBranch=document.getElementById("fBranch"); if(formBranch && !document.getElementById("editOverlay")?.classList.contains("open")) formBranch.value=branch;
   closeSearchSuggestions();
   latestItemsTickerIndex=0; latestItemsTickerKey=""; latestItemsTickerHasShown=false;
@@ -11974,7 +12018,7 @@ async function checkAdminSession(){
 
 // Dòng URL duy nhất
 const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby6YH69F7sfO1ZoUJsDm4BeX6Luj2GrhUfYWWJWNvqjraAEhkBck16EphrPBBm1BT3YqA/exec";
-const REQUIRED_API_VERSION = "2026.12.31-catalog-2";
+const REQUIRED_API_VERSION = "2027.01.02-inventory-ops-1";
 // Apps Script có thể phải chờ khóa ghi khi nhiều thao tác diễn ra gần nhau.
 // 45 giây dài hơn thời gian chờ khóa phía máy chủ, tránh báo lỗi giả trong khi Sheet vẫn đang ghi.
 const SHEET_TIMEOUT_MS = 45000;
@@ -12837,6 +12881,7 @@ async function postSheet(action, data, timeoutMs=SHEET_TIMEOUT_MS){
   const sessionToken = sessionStorage.getItem("kho_admin_session_token") || "";
   try{
     const result=await send(sessionToken);
+    if(["commit_inventory_transaction","transfer_inventory","upsert_product","delete_product","delete_products","delete_products_by_branch","update_transaction","delete_inventory_transaction","replace_all","create_units","upsert_unit","record_return","resolve_transaction_kind","reconcile_operation","save_product_links","restore_trash","save_tx"].includes(action))setTimeout(invOpsInvalidate,350);
     finishSyncActionFeedback(feedbackBtn,true);
     return result;
   }
@@ -13676,7 +13721,7 @@ function scrollKpiWorkViewIntoPlace(){
     setHeaderCollapsed(true,false,{instant:true,preserveAnchor:false});
   }
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    const target=document.querySelector("#results .kpi-workbar")||document.getElementById("results");
+    const target=document.querySelector("#results .inv-ops,#results .kpi-workbar")||document.getElementById("results");
     const sticky=document.querySelector(".sticky");
     if(!target) return;
     const stickyHeight=sticky?.getBoundingClientRect().height||0;
@@ -13686,7 +13731,7 @@ function scrollKpiWorkViewIntoPlace(){
     // Chiều cao header có thể đổi thêm một nhịp sau khi KPI render. Đo lại để
     // nút Thu gọn không bị lớp menu sticky phủ lên, khiến bấm nhưng không nhận.
     requestAnimationFrame(()=>{
-      const refreshedTarget=document.querySelector("#results .kpi-workbar");
+      const refreshedTarget=document.querySelector("#results .inv-ops,#results .kpi-workbar");
       const refreshedSticky=document.querySelector(".sticky");
       if(!refreshedTarget||!refreshedSticky)return;
       const overlap=(refreshedSticky.getBoundingClientRect().bottom+8)-refreshedTarget.getBoundingClientRect().top;
@@ -13699,6 +13744,7 @@ function openKpiWorkView(mode){
   const next=["all","ton","het","sap"].includes(mode)?mode:"all";
   // Bấm một ô KPI là mở danh sách và tự thu gọn ngay, không cần bấm thêm lần hai.
   activeKpiView=next;kpiWorkSubfilter="all";kpiWorkVisibleLimit=120;kpiWorkbarCollapsed=true;
+  invOpsReset(next);
   searchQ="";quickGroupFilter=null;restockOnly=false;totalStockView=false;
   currentTab="ALL";
   currentStatus=next==="het"?"HET":next==="sap"?"SAP":"ALL";
@@ -14047,28 +14093,359 @@ function showKpiDetail(type,preserveSort=false){
   kpiOverlay.classList.add("open");
 }
 
-function initKPI(){
-  // Giữ số KPI là số tồn thực tế; dòng chú thích dùng cache giao dịch 5 giây
-  // để phân biệt việc cần làm mà không quét lại lịch sử liên tục khi gõ tìm kiếm.
-  const entries=getKpiEnrichedEntries(getKpiScopedEntries());
-  const totalSku=entries.length;
-  const totalStock=entries.reduce((sum,item)=>sum+item.stock,0);
-  const active=entries.filter(item=>item.stock>0).length;
-  const out=entries.filter(item=>item.state==="HET").length;
-  const low=entries.filter(item=>item.state==="SAP").length;
-  const oneLeft=entries.filter(item=>item.state==="SAP"&&item.stock===1).length;
-  const atThreshold=entries.filter(item=>item.state==="SAP"&&item.stock===item.threshold).length;
-  document.getElementById("kpi-mh").textContent=totalSku;
-  document.getElementById("kpi-ton").textContent=totalStock.toLocaleString("vi-VN");
-  document.getElementById("kpi-het").textContent=out;
-  document.getElementById("kpi-sap").textContent=low;
-  const setInsight=(id,text)=>{ const element=document.getElementById(id); if(element) element.textContent=text; };
-  const average=active?totalStock/active:0;
-  setInsight("kpi-insight-all",`${active} còn · ${out} hết`);
-  setInsight("kpi-insight-ton",`${active} mặt hàng còn tồn · Trung bình ${average.toLocaleString("vi-VN",{maximumFractionDigits:1})} sản phẩm mỗi mặt hàng`);
-  setInsight("kpi-insight-het",`${out} mã cần kiểm tra nhập`);
-  setInsight("kpi-insight-sap",`${oneLeft} chỉ còn 1 · ${atThreshold} chạm ngưỡng`);
+// === ĐIỀU HÀNH KHO V23 — 7 mục dùng chung bản tổng hợp đã xác minh ===
+const INVOPS={payload:null,byKey:new Map(),received:0,attempt:0,loading:false,error:"",timer:0,mode:"",branch:"",filter:"",category:"ALL",limit:60,rows:[],draft:new Map(),revision:0};
+const INVOPS_MODE={all:"MẶT HÀNG",ton:"TỔNG TỒN",het:"HẾT HÀNG",sap:"SẮP HẾT",value:"TỒN KHO",audit:"CẦN KIỂM TRA",restock:"CẦN NHẬP"};
+const INVOPS_POLICY={AUTO:"Tự động theo nhu cầu",REGULAR:"Nhập thường xuyên",DEMAND:"Nhập khi có nhu cầu",NO_REORDER:"Không nhập lại"};
+const INVOPS_DECISION={URGENT:"Cần nhập ngay",PREPARE:"Chuẩn bị nhập",REVIEW:"Xác nhận nhu cầu",STOP:"Không nhập lại",CHECK:"Cần đối soát",STABLE:"Đủ tồn",UNKNOWN:"Chưa xác minh"};
+function invOpsKey(branch,code){return (String(branch||"Q2").trim().toUpperCase()==="Q5"?"Q5":"Q2")+"|"+normalizeProductCode(code);}
+function invOpsN(value){return value==null?"—":Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1});}
+function invOpsMoney(value){return invOpsN(value)+"đ";}
+function invOpsDate(time){return time?new Date(time).toLocaleDateString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}):"Chưa ghi nhận";}
+function invOpsView(){return activeKpiView|| (totalStockView?"value":restockOnly?"restock":currentStatus==="AUDIT"?"audit":"");}
+function invOpsFresh(){return !!(INVOPS.payload&&!INVOPS.error&&navigator.onLine&&Date.now()-INVOPS.received<180000&&!readSyncOutbox().length&&!hasAuxPendingSync(PENDING_TX_SYNC_KEY));}
+function invOpsEnsure(force=false){
+  if(!SHEET_API_URL||document.hidden||!navigator.onLine||INVOPS.loading||INVOPS.timer)return;
+  if(!force&&Date.now()-INVOPS.attempt<90000)return;
+  INVOPS.timer=setTimeout(()=>{INVOPS.timer=0;void invOpsRefresh(force);},force?0:invOpsView()?120:1200);
 }
+async function invOpsRefresh(force=false){
+  if(INVOPS.loading||!navigator.onLine)return;if(!force&&Date.now()-INVOPS.attempt<90000)return;
+  INVOPS.loading=true;INVOPS.attempt=Date.now();
+  try{
+    const json=await fetchSheetJson(sheetUrl({type:"inventory_ops",_ts:Date.now()}),{},35000);
+    if(json.schema!==1||json.version!==REQUIRED_API_VERSION||!Array.isArray(json.items)||!Array.isArray(json.issues)||!Number.isFinite(json.asOf))throw new Error("API điều hành kho chưa được triển khai đúng phiên bản");
+    const next=new Map();
+    for(const item of json.items){
+      if(!item||!item.key||!item.activity||!item.policy||!Array.isArray(item.issues)||!Array.isArray(item.activity.net)||!Array.isArray(item.activity.gross))throw new Error("Bản tổng hợp không hợp lệ");
+      if(next.has(item.key))throw new Error("Mã tổng hợp trùng");
+      next.set(item.key,item);
+    }
+    let resetDraft=0;
+    for(const key of INVOPS.draft.keys()){
+      const a=INVOPS.byKey.get(key),b=next.get(key);
+      if(!a||!b||a.stock!==b.stock||a.buyQty!==b.buyQty||a.transferQty!==b.transferQty||a.policy.version!==b.policy.version||JSON.stringify(a.activity.net)!==JSON.stringify(b.activity.net)){INVOPS.draft.delete(key);resetDraft++;}
+    }
+    INVOPS.payload=json;INVOPS.byKey=next;INVOPS.received=Date.now();INVOPS.error="";INVOPS.revision++;
+    if(resetDraft)showToast(resetDraft+" mã đã đổi dữ liệu, cần duyệt lại kế hoạch.",4000);
+  }catch(error){INVOPS.error=String(error?.message||error);console.warn("Điều hành kho:",error);}
+  finally{
+    INVOPS.loading=false;
+    if(invOpsView()&&!document.querySelector("#results .inv-draft-qty:focus")&&!document.getElementById("invPolicyDialog")?.open)render();
+    else initKPI();
+  }
+}
+function invOpsInvalidate(){
+  INVOPS.error="Dữ liệu vừa thay đổi, đang xác minh lại";INVOPS.attempt=0;
+  clearTimeout(INVOPS.timer);INVOPS.timer=0;
+  invOpsEnsure(true);
+}
+function invOpsRows(){
+  const fresh=invOpsFresh(),canCost=hasPrivateProductDataAccess()&&PRIVATE_PRODUCT_DATA_READY;
+  const codeCounts=new Map();
+  (Array.isArray(DATA)?DATA:[]).forEach(r=>{const k=invOpsKey(r[13],r[1]);codeCounts.set(k,(codeCounts.get(k)||0)+1);});
+  return DATA.map((r,i)=>{
+    const key=invOpsKey(r[13],r[1]),stock=Math.max(0,Number(r[5])||0),threshold=Math.max(1,Number(r[12])||2),p=INVOPS.byKey.get(key);
+    const matches=!!(p&&Number(p.stock)===stock&&Number(p.threshold)===threshold&&String(p.name||"").trim()===String(r[2]||"").trim()&&codeCounts.get(key)===1);
+    const confirmed=fresh&&matches;
+    const known=confirmed&&p.activity.known===true;
+    const a=known?p.activity:null;
+    const issues=[],meta=[];
+    if(!String(r[1]||"").trim()||codeCounts.get(key)>1)issues.push("Thiếu/trùng mã hàng");
+    if(!String(r[2]||"").trim())issues.push("Thiếu tên sản phẩm");
+    if(confirmed)issues.push(...p.issues);
+    if(stock>0&&!splitNoteLocation(r[7]||"").location)meta.push("Thiếu vị trí kho");
+    if((stock>0||(a&&a.gross[0]>0))&&!(Number(r[10])>0))meta.push("Thiếu giá bán");
+    if(stock>0&&canCost&&!(Number(r[4])>0))meta.push("Thiếu giá nhập");
+    if(!getPrimaryRowGroup(r[8]))meta.push("Chưa phân nhóm");
+    const optional=[];
+    if(!String(r[3]||"").trim())optional.push("Thiếu thương hiệu");
+    if(!String(r[9]||"").trim())optional.push("Thiếu ảnh đại diện");
+    const policy=confirmed?p.policy:null;
+    let buy=confirmed&&!issues.length&&known?Number(p.buyQty)||0:0;
+    let transfer=confirmed&&!issues.length&&known?Number(p.transferQty)||0:0;
+    // Kho nguồn phải cùng snapshot hiện ở trình duyệt trước khi hiện nút chuyển.
+    const source=p?.transferSource;
+    const srcIndex=source?DATA.findIndex(x=>invOpsKey(x[13],x[1])===invOpsKey(source.branch,source.code)&&Number(x[5])===source.stock):-1;
+    if(transfer>0&&srcIndex<0){buy=0;transfer=0;}
+    const decision=!confirmed?"UNKNOWN":issues.length||!known?"CHECK":srcIndex<0&&p.transferQty>0?"UNKNOWN":p.decision;
+    const last=a?.lastSaleAt||0,first=a?.firstAt||0,reference=last||first;
+    const idleDays=reference?Math.max(0,Math.floor((INVOPS.payload.asOf-reference)/86400000)):null;
+    return {r,i,key,stock,threshold,p,confirmed,known,a,policy,buy,transfer,srcIndex,decision,risk:confirmed&&known&&!issues.length&&p.risk===true,
+      issues:[...new Set(issues)],meta,optional,location:splitNoteLocation(r[7]||"").location||"",
+      idleDays,canCost,cost:canCost&&Number(r[4])>0?Number(r[4]):null,price:Number(r[10])>0?Number(r[10]):null};
+  });
+}
+function invOpsScope(rows){return rows.filter(x=>currentBranch==="ALL"||String(x.r[13]||"Q2")===currentBranch);}
+function invOpsIsAction(x){return x.buy>0||x.transfer>0;}
+function invOpsIsAudit(x){return x.issues.length||x.meta.length||x.optional.length;}
+function invOpsIsWatch(x){return !invOpsIsAction(x)&&(x.stock<=x.threshold||x.decision==="REVIEW"||x.decision==="STOP"||x.decision==="CHECK");}
+function invOpsIssueRows(rows){
+  if(!invOpsFresh())return [];
+  const keys=new Set(rows.map(x=>x.key));
+  return INVOPS.payload.issues.filter(e=>(currentBranch==="ALL"||e.branch===currentBranch)&&(!keys.has(e.key)||!rows.find(x=>x.key===e.key)?.confirmed));
+}
+function invOpsHeader(){
+  const all=invOpsRows(),rows=invOpsScope(all),inStock=rows.filter(x=>x.stock>0),out=rows.filter(x=>x.stock===0),risk=rows.filter(x=>x.risk),rawLow=rows.filter(x=>x.stock>0&&x.stock<=x.threshold);
+  const scopeKeys=new Set(rows.map(x=>x.key));
+  const verified=invOpsFresh()&&rows.every(x=>x.confirmed)&&!INVOPS.payload.items.some(p=>(currentBranch==="ALL"||p.branch===currentBranch)&&!scopeKeys.has(p.key));
+  const allKnown=verified&&rows.every(x=>x.known);
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
+  set("kpi-mh",invOpsN(rows.length));set("kpi-ton",invOpsN(inStock.reduce((n,x)=>n+x.stock,0)));set("kpi-het",invOpsN(out.length));
+  set("kpi-sap",verified?invOpsN(risk.length)+(allKnown?"":"+"):"—");
+  set("kpi-insight-all",inStock.length+" đang có · "+out.length+" hết");
+  set("kpi-insight-ton",inStock.length+" mã có tồn");
+  set("kpi-insight-het",verified?out.filter(invOpsIsAction).length+" cần bổ sung · "+out.filter(x=>!invOpsIsAction(x)).length+" xác nhận/theo dõi":"Chờ xác minh nhu cầu");
+  set("kpi-insight-sap",verified?(allKnown?risk.filter(invOpsIsAction).length+" cần bổ sung":"Còn mã chưa xác minh"):rawLow.length+" mã chạm ngưỡng · chưa xác minh");
+  const rawAudit=invOpsIssueRows(rows);
+  const auditCount=rows.filter(x=>x.issues.length||x.meta.length).length+new Set(rawAudit.map(e=>e.key+"|"+e.row)).size;
+  set("inv-audit-count",invOpsN(auditCount)+(verified?"":"+"));
+  set("inv-restock-count",verified?invOpsN(rows.filter(invOpsIsAction).length):"—");
+  const view=invOpsView();
+  syncRestockButton(view==="restock");
+  document.querySelectorAll("#homeInventoryBar .home-only-stock-filter").forEach(b=>{
+    const selected=b.id==="restockBtn"?view==="restock":b.dataset.status==="AUDIT"?view==="audit":view==="value";
+    b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));
+  });
+  invOpsEnsure();
+}
+function invOpsStatus(rows){
+  const valid=rows.filter(x=>x.confirmed).length;
+  if(!navigator.onLine)return ["warn","Mất mạng · chỉ xem dữ liệu trên máy; tạm khóa gợi ý nhập."];
+  if(INVOPS.error)return ["warn","Chưa xác minh được dữ liệu điều hành. Bấm Làm mới; kiểm tra phiên bản Apps Script nếu lỗi còn tiếp diễn."];
+  if(!invOpsFresh())return ["warn",INVOPS.loading?"Đang tải lịch sử toàn bộ kho…":"Chưa có bản tổng hợp mới · số tồn theo dữ liệu đang xem."];
+  const n=rows.filter(x=>!x.known).length,keys=new Set(rows.map(x=>x.key));
+  const absent=INVOPS.payload.items.filter(p=>(currentBranch==="ALL"||p.branch===currentBranch)&&!keys.has(p.key)).length;
+  const time=new Date(INVOPS.payload.asOf).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"});
+  if(valid<rows.length||absent)return ["warn","Đã tải tổng hợp "+time+" · "+valid+"/"+rows.length+" mã khớp dữ liệu"+(absent?" · "+absent+" mã máy chủ chưa có trong danh mục trên máy":"")+". Mã lệch tạm khóa gợi ý."];
+  if(n)return ["warn","Đã tải "+time+" · "+n+" mã có lịch sử cần đối soát; không gợi ý nhập các mã này."];
+  return ["ok","Đã xác minh "+time+" · lịch sử giao dịch ghi nhận toàn bộ, bán ròng sau trả hàng."];
+}
+function invOpsReset(mode){
+  INVOPS.mode=mode;INVOPS.branch=currentBranch;INVOPS.filter=mode==="restock"?"action":mode==="sap"?"risk":"all";INVOPS.category="ALL";INVOPS.limit=60;
+  if(mode==="audit"){const rows=invOpsScope(invOpsRows());INVOPS.filter=rows.some(x=>x.issues.length)||invOpsIssueRows(rows).length?"critical":rows.some(x=>x.meta.length)?"operation":"all";}
+  INVOPS.rows=[];INVOPS.draft.clear();
+}
+function invOpsFilter(key){INVOPS.filter=key;INVOPS.limit=60;render();}
+function invOpsCategory(value){INVOPS.category=value;INVOPS.limit=60;render();}
+function invOpsMore(){INVOPS.limit+=60;render();}
+function invOpsExit(){INVOPS.mode="";INVOPS.draft.clear();clearKpiWorkView();}
+function invOpsChip(key,title,count){return `<button type="button" class="inv-chip${INVOPS.filter===key?" on":""}" aria-pressed="${INVOPS.filter===key}" onclick="invOpsFilter('${key}')">${escapeHtml(title)} <b>${invOpsN(count)}</b></button>`;}
+function invOpsMetric(label,value,note,filter="",tone=""){
+  const tag=filter?"button":"div",attrs=filter?` type="button" onclick="invOpsFilter('${filter}')" aria-pressed="${INVOPS.filter===filter}"`:"";
+  return `<${tag}${attrs} class="inv-metric ${tone}${filter&&INVOPS.filter===filter?" chosen":""}"><span>${escapeHtml(label)}</span><b>${escapeHtml(String(value))}</b>${note?`<small>${escapeHtml(note)}</small>`:""}</${tag}>`;
+}
+function invOpsFilters(mode){
+  const common=[["all","Tất cả",()=>true]];
+  if(mode==="all")return [...common,["new","Hàng mới",x=>/\(\s*mới\s*\)/i.test(x.r[2])],["used","Hàng cũ",x=>/\(\s*cũ\s*\)/i.test(x.r[2])],["unspecified","Chưa rõ mới/cũ",x=>!/\(\s*(mới|cũ)\s*\)/i.test(x.r[2])],["regular","Nhập thường xuyên",x=>x.policy?.mode==="REGULAR"],["demand","Theo nhu cầu",x=>x.policy?.mode==="DEMAND"],["stop","Không nhập lại",x=>x.policy?.mode==="NO_REORDER"],["auto","Tự động/chưa đặt",x=>!x.policy||x.policy.mode==="AUTO"]];
+  if(mode==="ton")return [...common,["location","Thiếu vị trí",x=>!x.location],["managed","Quản lý cá thể",x=>x.confirmed&&x.p.unitCount!==null],["mismatch","Lệch cá thể",x=>x.issues.includes("Lệch tồn và mã cá thể")],["other","Kho kia có hàng",x=>x.confirmed&&x.p.otherStock.some(o=>o.stock>0)]];
+  if(mode==="het")return [...common,["action","Cần bổ sung",invOpsIsAction],["review","Xác nhận nhu cầu",x=>x.decision==="REVIEW"],["stop","Không nhập lại",x=>x.decision==="STOP"],["unknown","Chưa xác minh/đối soát",x=>!x.known||x.decision==="CHECK"||x.decision==="UNKNOWN"]];
+  if(mode==="sap")return [["risk","Nguy cơ thiếu hàng",x=>x.risk],["threshold","Chạm ngưỡng tồn",x=>x.stock<=x.threshold],["forecast","Rủi ro dù trên ngưỡng",x=>x.risk&&x.stock>x.threshold],["watch","Chạm ngưỡng, theo dõi",x=>x.stock<=x.threshold&&!x.risk],["all","Tất cả tín hiệu",()=>true]];
+  if(mode==="value")return [...common,["selling","Có bán 30 ngày",x=>x.known&&x.a.gross[0]>0],["idle30","Không bán ≥30 ngày",x=>x.known&&x.idleDays>=30],["idle60","Không bán ≥60 ngày",x=>x.known&&x.idleDays>=60],["idle90","Không bán ≥90 ngày",x=>x.known&&x.idleDays>=90],["nohistory","Chưa có lịch sử",x=>!x.known||x.idleDays==null],["unpriced","Thiếu giá",x=>x.price===null||(x.canCost&&x.cost===null)]];
+  if(mode==="audit")return [...common,["critical","Lỗi cần đối soát",x=>x.issues.length>0],["operation","Thiếu thông tin vận hành",x=>x.meta.length>0],["location","Thiếu vị trí",x=>x.meta.includes("Thiếu vị trí kho")],["price","Thiếu giá",x=>x.meta.some(t=>t.includes("giá"))],["optional","Hoàn thiện thương hiệu/ảnh",x=>x.optional.length>0]];
+  return [["action","Cần bổ sung",invOpsIsAction],["buy","Cần mua",x=>x.buy>0],["transfer","Có thể điều chuyển",x=>x.transfer>0],["review","Xác nhận nhu cầu",x=>x.decision==="REVIEW"],["stop","Không nhập lại",x=>x.decision==="STOP"],["unknown","Chưa xác minh/đối soát",x=>x.decision==="UNKNOWN"||x.decision==="CHECK"],["watch","Chỉ theo dõi",x=>!invOpsIsAction(x)&&x.decision==="STABLE"],["all","Tất cả tín hiệu",()=>true]];
+}
+function invOpsBase(mode,rows){
+  if(mode==="ton"||mode==="value")return rows.filter(x=>x.stock>0);
+  if(mode==="het")return rows.filter(x=>x.stock===0);
+  if(mode==="sap")return rows.filter(x=>x.stock>0&&(x.risk||x.stock<=x.threshold));
+  if(mode==="audit")return rows.filter(invOpsIsAudit);
+  if(mode==="restock")return rows.filter(x=>invOpsIsAction(x)||invOpsIsWatch(x)||x.decision==="UNKNOWN"&&x.stock<=x.threshold);
+  return rows;
+}
+function invOpsRank(x){return ({CHECK:0,UNKNOWN:1,URGENT:2,PREPARE:3,REVIEW:4,STOP:5,STABLE:6})[x.decision]??9;}
+function invOpsSort(mode,rows){
+  return [...rows].sort((a,b)=>{
+    if(mode==="value")return ((b.cost??b.price??0)*b.stock-(a.cost??a.price??0)*a.stock)||b.stock-a.stock;
+    if(mode==="audit")return Number(b.issues.length>0)-Number(a.issues.length>0)||Number(b.meta.length>0)-Number(a.meta.length>0)||b.stock-a.stock;
+    if(mode==="ton")return b.stock-a.stock;
+    if(["het","sap","restock"].includes(mode))return Number(invOpsIsAction(b))-Number(invOpsIsAction(a))||invOpsRank(a)-invOpsRank(b)||(b.a?.net[0]||0)-(a.a?.net[0]||0)||a.stock-b.stock;
+    return String(a.r[0]).localeCompare(String(b.r[0]))||String(a.r[2]).localeCompare(String(b.r[2]),"vi");
+  });
+}
+function invOpsRowHtml(mode,x){
+  const esc=escapeHtml,p=x.p,policy=x.policy,decision=x.transfer>0&&x.buy===0?"Ưu tiên điều chuyển":x.transfer>0?"Chuyển + mua":INVOPS_DECISION[x.decision]||"Chưa xác minh";
+  const tone=invOpsIsAction(x)?x.stock===0?"red":"yellow":x.decision==="CHECK"||x.decision==="UNKNOWN"?"gray":x.decision==="STOP"?"gray":"green";
+  const showCost=x.canCost,related=x.confirmed&&p.otherStock.length?p.otherStock.map(o=>`${o.branch}: ${o.stock}${o.sameCode?"":" ("+o.code+" · mã liên kết)"}`).join(" · "):"—";
+  const policyLabel=policy?(INVOPS_POLICY[policy.mode]||"Tự động")+(policy.configured?"":" · mặc định"):"Chưa xác minh";
+  const product=`<div class="inv-product"><button type="button" onclick="openSummaryInventoryItem(${x.i})" class="inv-name">${renderProductTitleWithCondition(x.r[2]||"Chưa có tên")}</button><small>${esc(x.r[1]||"Thiếu mã")} · ${esc(x.r[13]||"Q2")} · ${esc(cleanKpiPathLabel(getSummaryHierarchyGroup(x.r)||NO_GROUP))}</small>${mode==="all"?`<small>${esc(policyLabel)}</small>`:""}</div>`;
+  const inventory=`<div class="inv-num"><b>${invOpsN(x.stock)}</b><small>${esc(x.location||"Chưa có vị trí")}</small>${x.confirmed&&p.unitCount!==null?`<small>${invOpsN(p.unitCount)} cá thể${p.unitCount!==x.stock?" ⚠":""}</small>`:""}</div>`;
+  const sales=`<div class="inv-num"><b>${x.known?invOpsN(x.a.net[0]):"—"}</b><small>Bán ròng 30N</small>${x.known?`<small>60N: ${invOpsN(x.a.net[1])} · 90N: ${invOpsN(x.a.net[2])}</small><small>Lần bán: ${invOpsDate(x.a.lastSaleAt)}</small>`:"<small>Chưa xác minh</small>"}</div>`;
+  const money=`<div class="inv-num">${showCost?`<b>${x.cost==null?"Thiếu giá nhập":invOpsMoney(x.cost*x.stock)}</b><small>Vốn đã định giá</small>`:""}<b>${x.price==null?"Thiếu giá bán":invOpsMoney(x.price*x.stock)}</b><small>Giá trị theo giá bán</small></div>`;
+  const forecast=`<div class="inv-num"><b>${x.known&&p.coverDays!=null?invOpsN(p.coverDays)+" ngày":"—"}</b><small>Mức đặt: ${x.confirmed?invOpsN(p.trigger):"—"} · mục tiêu: ${x.confirmed?invOpsN(p.target):"—"}</small><small>${esc(policyLabel)}</small></div>`;
+  const suggestion=`<div class="inv-decision"><span class="inv-tag ${tone}">${esc(decision)}</span>${x.transfer>0?`<b>Chuyển +${invOpsN(x.transfer)} từ ${esc(p.transferSource.branch)}</b>`:""}${x.buy>0?`<b>Mua +${invOpsN(x.buy)}${showCost&&x.cost!=null?" · "+invOpsMoney(x.cost*x.buy):""}</b>`:""}<small>${esc(x.confirmed?p.reason:"Chờ dữ liệu khớp máy chủ")}</small></div>`;
+  const audit=`<div class="inv-decision">${x.issues.map(v=>`<span class="inv-tag red">${esc(v)}</span>`).join("")}${x.meta.map(v=>`<span class="inv-tag yellow">${esc(v)}</span>`).join("")}${x.optional.map(v=>`<span class="inv-tag gray">${esc(v)}</span>`).join("")}</div>`;
+  const opsButtons=[`<button type="button" onclick="openSummaryInventoryItem(${x.i})">Chi tiết</button>`];
+  if(hasEmployeePermission("PRODUCT_EDIT")){
+    opsButtons.push(`<button type="button" onclick="openEditModal(${x.i},this)">Sửa</button>`);
+    if(x.confirmed)opsButtons.push(`<button type="button" onclick="invOpsPolicyOpen(${x.i})">Chính sách</button>`);
+  }
+  if(mode==="ton"||mode==="audit"){if(hasAnyEmployeePermission(["PRODUCT_EDIT","SALE","TRANSFER"]))opsButtons.push(`<button type="button" onclick="openUnitManager(${x.i})">Cá thể</button>`);}
+  if(mode==="restock"&&x.transfer>0&&hasEmployeePermission("TRANSFER"))opsButtons.push(`<button type="button" class="inv-primary-lite" onclick="invOpsTransfer(${x.i})">Chuyển kho</button>`);
+  if(["restock","het","sap"].includes(mode)&&x.confirmed&&hasEmployeePermission("RESTOCK"))opsButtons.push(`<button type="button" onclick="openRestockModal(${x.i})">Nhập thực tế</button>`);
+  const actions=`<div class="inv-row-actions">${opsButtons.join("")}</div>`;
+  const other=`<div class="inv-num"><small>${esc(related)}</small></div>`;
+  const cells=mode==="all"?[product,inventory,`<div class="inv-num">${esc(policyLabel)}</div>`,actions]:
+    mode==="ton"?[product,inventory,other,actions]:
+    mode==="audit"?[product,inventory,audit,actions]:
+    mode==="value"?[product,inventory,sales,money,actions]:
+    [product,inventory,sales,forecast,suggestion,actions];
+  if(mode==="restock"){
+    const selected=INVOPS.draft.get(x.key),isChecked=selected!=null;
+    cells.unshift(x.buy>0?`<div class="inv-plan-cell"><label><input type="checkbox" ${isChecked?"checked":""} onchange="invOpsToggleDraft(${x.i},this.checked)" aria-label="Chọn ${esc(x.r[1])}"> Mua</label><input type="number" class="inv-draft-qty" min="1" max="100000" step="1" value="${isChecked?selected:x.buy}" aria-label="Số lượng mua ${esc(x.r[1])}" onchange="invOpsChangeQty(${x.i},this)"></div>`:`<div class="inv-plan-cell">—</div>`);
+  }
+  return `<div class="inv-row inv-cols-${cells.length}" data-inv-index="${x.i}" data-index="${x.i}">${cells.join("")}</div>`;
+}
+function invOpsPlanRows(){
+  return invOpsScope(invOpsRows()).filter(x=>x.buy>0&&INVOPS.draft.has(x.key)).map(x=>({x,qty:INVOPS.draft.get(x.key)}));
+}
+function invOpsPlanStatus(){
+  const plan=invOpsPlanRows(),qty=plan.reduce((n,p)=>n+p.qty,0),missing=plan.filter(p=>p.x.cost==null).length,budget=plan.reduce((n,p)=>n+(p.x.cost||0)*p.qty,0),showCost=hasPrivateProductDataAccess()&&PRIVATE_PRODUCT_DATA_READY;
+  const el=document.getElementById("inv-plan-summary");
+  if(el)el.textContent=invOpsN(plan.length)+" mã đã chọn · "+invOpsN(qty)+" sản phẩm"+(showCost?" · "+invOpsMoney(budget)+(missing?" (thiếu giá "+missing+" mã)":" dự kiến"):"");
+  const b=document.getElementById("inv-plan-export");if(b)b.disabled=!plan.length||!invOpsFresh();
+}
+function invOpsToggleDraft(index,checked){
+  const x=invOpsRows().find(t=>t.i===index);if(!x||!x.buy)return;
+  if(checked)INVOPS.draft.set(x.key,x.buy);else INVOPS.draft.delete(x.key);
+  render();
+}
+function invOpsChangeQty(index,input){
+  const x=invOpsRows().find(t=>t.i===index),qty=Number(input.value);
+  if(!x||x.buy<=0||!Number.isSafeInteger(qty)||qty<1||qty>100000){showToast("Số lượng mua phải là số nguyên từ 1 đến 100.000");render();return;}
+  INVOPS.draft.set(x.key,qty);render();
+}
+function invOpsChooseFiltered(){INVOPS.rows.filter(x=>x.buy>0).forEach(x=>{if(!INVOPS.draft.has(x.key))INVOPS.draft.set(x.key,x.buy);});render();}
+function invOpsClearDraft(){INVOPS.draft.clear();render();}
+async function invOpsTransfer(index){
+  const x=invOpsRows().find(t=>t.i===index);
+  if(!x||!x.transfer||x.srcIndex<0){showToast("Đề xuất đã thay đổi; làm mới dữ liệu.");return;}
+  const source=DATA[x.srcIndex];
+  if(!source||!confirm("Mở phiếu chuyển "+x.transfer+" × "+source[1]+" từ "+source[13]+" đến "+x.r[13]+"? Chưa ghi giao dịch."))return;
+  await openTransferModal(x.srcIndex);
+  const input=document.getElementById("transferQty");
+  if(input&&document.getElementById("transferOverlay")?.classList.contains("open")&&!TRANSFER_UNITS.length){input.value=String(x.transfer);updateTransferPreview();}
+}
+function invOpsRender(mode){
+  if(INVOPS.mode!==mode||INVOPS.branch!==currentBranch)invOpsReset(mode);
+  const scope=invOpsScope(invOpsRows()),base=invOpsBase(mode,scope);
+  const kw=removeAccents(searchQ.trim()).split(/\s+/).filter(Boolean);
+  const searchMatch=x=>!kw.length||khoMatch(getProductSearchIndex(x.r),kw);
+  const searched=base.filter(x=>(INVOPS.category==="ALL"||x.r[0]===INVOPS.category)&&searchMatch(x));
+  const filters=invOpsFilters(mode),f=filters.find(t=>t[0]===INVOPS.filter)||filters[0];
+  const rows=invOpsSort(mode,searched.filter(f[2]));INVOPS.rows=rows;
+  const count=p=>searched.filter(p).length,units=searched.reduce((sum,x)=>sum+x.stock,0),sum=(fn)=>searched.reduce((n,x)=>n+fn(x),0),action=count(invOpsIsAction);
+  const chips=filters.map(([k,label,p])=>invOpsChip(k,label,count(p))).join("");
+  const [status,text]=invOpsStatus(scope),canCost=hasPrivateProductDataAccess()&&PRIVATE_PRODUCT_DATA_READY;
+  const m=invOpsMetric;
+  let metrics="",note="";
+  if(mode==="all"){metrics=m("Mã hàng",invOpsN(searched.length),"Trong phạm vi lọc","all")+m("Hàng mới",invOpsN(count(filters[1][2])),"Theo tên sản phẩm","new")+m("Hàng cũ",invOpsN(count(filters[2][2])),"Theo tên sản phẩm","used")+m("Không nhập lại",invOpsN(count(filters[6][2])),"Chính sách đã cài","stop");note="Phân loại theo tên (Mới/Cũ) và chính sách nhập của từng mã. Bấm Chính sách để thiết lập.";}
+  if(mode==="ton"){metrics=m("Sản phẩm",invOpsN(units),"Tồn theo số lượng","all")+m("Mã có hàng",invOpsN(searched.length),"Tại kho đang chọn")+m("Thiếu vị trí",invOpsN(count(filters[1][2])),"Cần bổ sung","location")+m("Lệch cá thể",invOpsFresh()?invOpsN(count(filters[3][2])):"—","Đối soát máy chủ","mismatch");note="Theo dõi số lượng từng mã, vị trí thực tế, mã cá thể và lượng tại kho còn lại.";}
+  if(mode==="het"){metrics=m("Mã hết hàng",invOpsN(searched.length),"Tồn bằng 0","all")+m("Cần bổ sung",invOpsFresh()?invOpsN(action):"—","Mua hoặc chuyển","action","red")+m("Xác nhận",invOpsN(count(filters[2][2])),"Không tự động mua","review")+m("Không nhập lại",invOpsN(count(filters[3][2])),"Đã cài chính sách","stop");note="Hết hàng không đồng nghĩa phải nhập lại. Mã chưa xác minh không được đưa vào kế hoạch mua.";}
+  if(mode==="sap"){metrics=m("Nguy cơ thiếu",invOpsFresh()?invOpsN(count(x=>x.risk)):"—","Theo sức bán/chính sách","risk","yellow")+m("Chạm ngưỡng",invOpsN(count(x=>x.stock<=x.threshold)),"Ngưỡng trong DATA","threshold")+m("Rủi ro trên ngưỡng",invOpsFresh()?invOpsN(count(x=>x.risk&&x.stock>x.threshold)):"—","Tồn chưa đủ thời gian nhập","forecast")+m("Chỉ theo dõi",invOpsN(count(x=>x.stock<=x.threshold&&!x.risk)),"Chạm ngưỡng, chưa có kết luận","watch");note="Ô Sắp hết ở đầu trang đếm nguy cơ đã xác minh, không đếm mọi mã chạm ngưỡng vật lý. Mức đặt = lớn hơn của ngưỡng riêng và nhu cầu trong thời gian nhập.";}
+  if(mode==="value"){
+    const costMissing=count(x=>x.cost===null),priceMissing=count(x=>x.price===null);
+    metrics=(canCost?m("Vốn đã có giá nhập",invOpsMoney(sum(x=>(x.cost||0)*x.stock)),costMissing?"Thiếu giá "+costMissing+" mã":"Đủ giá trên kết quả lọc","unpriced"):"")+
+      m("Giá trị theo giá bán",invOpsMoney(sum(x=>(x.price||0)*x.stock)),priceMissing?"Thiếu giá "+priceMissing+" mã":"Đủ giá trên kết quả lọc","unpriced")+
+      m("Không bán ≥30 ngày",invOpsFresh()?invOpsN(count(filters[2][2])):"—","Theo giao dịch đã ghi","idle30","yellow")+
+      m("Không bán ≥90 ngày",invOpsFresh()?invOpsN(count(filters[4][2])):"—","Ưu tiên rà soát","idle90","red")+
+      m("Chưa có lịch sử",invOpsN(count(filters[5][2])),"Không suy ra tuổi tồn","nohistory");
+    note="Giá trị chỉ tính các mã đã có giá; không phải lợi nhuận hoặc tuổi của từng chiếc hàng. Không bán tính từ lần bán cuối (hoặc lần đầu có lịch sử nếu chưa từng bán).";
+  }
+  const rawIssues=mode==="audit"&&INVOPS.category==="ALL"?invOpsIssueRows(scope).filter(e=>!kw.length||kw.every(t=>removeAccents([e.code,e.reason,e.detail].join(" ")).includes(t))):[];
+  if(mode==="audit"){metrics=m("Mã cần xử lý",invOpsN(searched.length),"Lỗi hoặc thiếu dữ liệu","all")+m("Đối soát tồn",invOpsN(count(filters[1][2])+rawIssues.length),"Lỗi mã/serial/tồn/lịch sử","critical","red")+m("Thiếu dữ liệu vận hành",invOpsN(count(filters[2][2])),"Giá, vị trí, nhóm","operation","yellow")+m("Hoàn thiện",invOpsN(count(filters[5][2])),"Ảnh/nhãn hiệu","optional");note="Ưu tiên sai lệch tồn/mã cá thể và lỗi giao dịch trước; thiếu ảnh/thương hiệu không phải lỗi tồn kho.";}
+  if(mode==="restock"){
+    const buy=sum(x=>x.buy),transfer=sum(x=>x.transfer),missing=count(x=>x.buy>0&&x.cost===null);
+    metrics=m("Mã cần bổ sung",invOpsFresh()?invOpsN(action):"—","Có đề xuất đã xác minh","action","red")+m("Mua",invOpsFresh()?invOpsN(buy):"—","Sản phẩm sau điều chuyển","buy","yellow")+m("Điều chuyển",invOpsFresh()?invOpsN(transfer):"—","Sản phẩm dư ở kho kia","transfer","green")+
+      (canCost?m("Chi phí tạm tính",invOpsMoney(sum(x=>x.buy*(x.cost||0))),missing?"Thiếu giá "+missing+" mã":"Giá nhập đã khai báo","buy"):"");
+    note="Gợi ý dựa trên bán ròng 30/90 ngày, thời gian nhập + dự phòng, ngưỡng từng mã và chính sách. Chỉ trừ điều chuyển cùng mã/tên và phần dư sau giữ mức mục tiêu kho đi.";
+  }
+  const headings=mode==="all"?["Mặt hàng","Tồn / vị trí","Chính sách nhập","Xử lý"]:mode==="ton"?["Mặt hàng","Tồn / vị trí","Kho đối chiếu","Xử lý"]:mode==="audit"?["Mặt hàng","Tồn / vị trí","Vấn đề cần xử lý","Xử lý"]:mode==="value"?["Mặt hàng","Tồn / vị trí","Sức bán","Giá trị","Xử lý"]:["Mặt hàng","Tồn / vị trí","Sức bán","Dự báo","Đề xuất","Xử lý"];
+  if(mode==="restock")headings.unshift("Duyệt mua");
+  const categoryOptions=[["ALL","Tất cả nhóm"],["MT","Máy tính"],["MI","Máy in"],["CAM","Camera"],["INT","Internet"]].map(([v,t])=>`<option value="${v}" ${INVOPS.category===v?"selected":""}>${t}</option>`).join("");
+  const shown=rows.slice(0,INVOPS.limit);
+  const plan=mode==="restock"?`<div class="inv-plan-bar"><div><b id="inv-plan-summary">Chưa chọn</b><small>Danh sách nháp trên màn hình; chưa đặt hàng hoặc ghi tồn.</small></div><div><button type="button" onclick="invOpsChooseFiltered()">Chọn đề xuất mua</button><button type="button" onclick="invOpsClearDraft()">Bỏ chọn</button><button id="inv-plan-export" type="button" class="inv-primary-lite" onclick="invOpsExport(true)">Xuất kế hoạch đã chọn</button></div></div>`:"";
+  const raw=rawIssues.length&&(INVOPS.filter==="all"||INVOPS.filter==="critical")?`<div class="inv-raw"><b>Lỗi nguồn chưa mở được từ danh mục (${rawIssues.length})</b>${rawIssues.map(e=>`<div><strong>${escapeHtml(e.branch+" · "+(e.code||"Thiếu mã"))}</strong> — ${escapeHtml(e.reason)} · ${escapeHtml(e.detail)}</div>`).join("")}</div>`:"";
+  document.getElementById("count").textContent=rows.length+" kết quả";
+  document.getElementById("results").innerHTML=`<section class="inv-ops" aria-label="${INVOPS_MODE[mode]}"><header class="inv-head"><div><div class="inv-title">${INVOPS_MODE[mode]} <span>· KHO ${escapeHtml(currentBranch)}</span></div><div class="inv-note">${escapeHtml(note)}</div></div><div class="inv-toolbar"><button type="button" onclick="invOpsRefresh(true)" ${INVOPS.loading?"disabled":""}>↻ Làm mới</button><button type="button" onclick="invOpsExport(false)" ${rows.length||rawIssues.length?"":"disabled"}>Xuất Excel</button><button type="button" onclick="invOpsExit()">✕ Bỏ lọc</button></div></header><div class="inv-status ${status}">${escapeHtml(text)}</div><div class="inv-metrics">${metrics}</div><div class="inv-controls"><select aria-label="Lọc nhóm hàng" onchange="invOpsCategory(this.value)">${categoryOptions}</select><div class="inv-chips">${chips}</div></div>${plan}${raw}<div class="inv-list-meta">${invOpsN(shown.length)}/${invOpsN(rows.length)} mã · ${escapeHtml(f[1])}</div><div class="inv-table"><div class="inv-thead inv-cols-${headings.length}">${headings.map(t=>`<span>${t}</span>`).join("")}</div>${shown.map(x=>invOpsRowHtml(mode,x)).join("")||`<div class="inv-empty">${!invOpsFresh()&&["sap","restock"].includes(mode)?"Chưa xác minh được gợi ý nhập. Có thể xem các nhóm chạm ngưỡng hoặc chờ tải dữ liệu.":"Không có mặt hàng trong bộ lọc này."}</div>`}</div>${rows.length>shown.length?`<button type="button" class="inv-more" onclick="invOpsMore()">Hiện thêm 60 mã · Còn ${rows.length-shown.length}</button>`:""}</section>`;
+  invOpsPlanStatus();
+}
+function invOpsExport(planOnly){
+  const mode=invOpsView(),canCost=hasPrivateProductDataAccess()&&PRIVATE_PRODUCT_DATA_READY;
+  const plan=planOnly?invOpsPlanRows():null;
+  const currentFilter=invOpsFilters(mode).find(f=>f[0]===INVOPS.filter)||invOpsFilters(mode)[0];
+  const tokens=removeAccents(searchQ.trim()).split(/\s+/).filter(Boolean);
+  const rows=planOnly?plan.map(p=>p.x):invOpsSort(mode,invOpsBase(mode,invOpsScope(invOpsRows())).filter(x=>(INVOPS.category==="ALL"||x.r[0]===INVOPS.category)&&(!tokens.length||khoMatch(getProductSearchIndex(x.r),tokens))&&currentFilter[2](x)));
+  if(planOnly&&!invOpsFresh()){showToast("Chưa xác minh dữ liệu; tải lại trước khi xuất kế hoạch.");return;}
+  const kw=removeAccents(searchQ.trim()).split(/\s+/).filter(Boolean);
+  const raw=mode==="audit"&&["all","critical"].includes(INVOPS.filter)&&INVOPS.category==="ALL"?invOpsIssueRows(invOpsScope(invOpsRows())).filter(e=>!kw.length||kw.every(t=>removeAccents([e.code,e.reason,e.detail].join(" ")).includes(t))):[];
+  if(!rows.length&&!raw.length){showToast("Không có dữ liệu để xuất");return;}
+  const heads=["Kho","Mã hàng","Tên","Nhóm","Vị trí","Tồn","Ngưỡng DATA","Mức đặt","Chính sách","Bán ròng 30N","Bán ròng 60N","Bán ròng 90N","Lần bán cuối","Cá thể trong kho","Quyết định","Chuyển từ","SL chuyển","SL mua đề xuất"];
+  if(planOnly)heads.push("SL mua đã duyệt (nháp)");
+  if(canCost)heads.push("Giá nhập","Vốn tồn đã định giá","Chi phí mua dự kiến");
+  heads.push("Giá bán","Giá trị theo giá bán","Lý do/đối soát","Trạng thái xác minh");
+  const details=rows.map((x,i)=>{
+    const p=x.p,qty=planOnly?plan[i].qty:x.buy;
+    const arr=[x.r[13],x.r[1],x.r[2],x.r[8],x.location,x.stock,x.threshold,x.confirmed?p.trigger:"",x.policy?INVOPS_POLICY[x.policy.mode]:"Chưa xác minh",x.known?x.a.net[0]:"",x.known?x.a.net[1]:"",x.known?x.a.net[2]:"",x.known?invOpsDate(x.a.lastSaleAt):"",x.confirmed?(p.unitCount??""):"",INVOPS_DECISION[x.decision],x.transfer?p.transferSource.branch:"",x.transfer||0,x.buy||0];
+    if(planOnly)arr.push(qty);
+    if(canCost)arr.push(x.cost??"",x.cost==null?"":x.stock*x.cost,x.cost==null?"":qty*x.cost);
+    arr.push(x.price??"",x.price==null?"":x.stock*x.price,[...x.issues,...x.meta,...x.optional,x.confirmed?p.reason:""].filter(Boolean).join("; "),x.confirmed&&x.known?"Đã xác minh":"Chưa xác minh");
+    return arr;
+  });
+  const title=planOnly?"KE-HOACH-MUA-NHAP":INVOPS_MODE[mode]||"KHO";
+  const stamp=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Ho_Chi_Minh"}).replace(/\//g,"-");
+  const name="HGC-"+title+"-"+currentBranch+"-"+stamp;
+  const summary=[["HOÀNG GIA COMPUTER",planOnly?"Kế hoạch dự kiến, chưa ghi giao dịch":INVOPS_MODE[mode]],["Kho",currentBranch],["Bộ lọc",INVOPS.filter],["Nhóm",INVOPS.category],["Tìm kiếm",searchQ],["Số mã",rows.length],["Thời gian dữ liệu",INVOPS.payload?new Date(INVOPS.payload.asOf).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}):"Chưa xác minh"],["Lưu ý","Chỉ số liệu đã xác minh dùng lập kế hoạch. Giá thiếu không được coi là 0."]];
+  if(planOnly){summary.push(["SL mua đã chọn",plan.reduce((n,p)=>n+p.qty,0)]);if(canCost)summary.push(["Chi phí đã có giá",plan.reduce((n,p)=>n+(p.x.cost||0)*p.qty,0)],["Mã thiếu giá nhập",plan.filter(p=>p.x.cost==null).length]);}
+  const rawRows=raw.map(e=>[e.branch,e.code,e.row||"",e.reason,e.detail]);
+  try{
+    if(typeof XLSX!=="undefined"){
+      const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([heads,...details]);
+      ws["!autofilter"]={ref:`A1:${XLSX.utils.encode_col(heads.length-1)}${details.length+1}`};
+      ws["!cols"]=heads.map((h,i)=>({wch:i===2?48:i===3||h.includes("Lý do")?38:20}));
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),"Tổng hợp");
+      XLSX.utils.book_append_sheet(wb,ws,"Chi tiết");
+      if(rawRows.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Kho","Mã","Dòng","Lỗi","Chi tiết"],...rawRows]),"Lỗi nguồn");
+      XLSX.writeFile(wb,name+".xlsx");
+    }else{
+      const csv=v=>{let s=String(v??"");if(typeof v==="string"&&/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+      const lines=[...summary,[],heads,...details,...(rawRows.length?[[],["Kho","Mã","Dòng","Lỗi","Chi tiết"],...rawRows]:[])].map(r=>r.map(csv).join(",")).join("\r\n");
+      const url=URL.createObjectURL(new Blob(["\uFEFF"+lines],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=name+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+    showToast("Đã xuất "+rows.length+" mã"+(planOnly?" trong danh sách nháp":""));
+  }catch(e){showToast("Không xuất được Excel: "+String(e.message||e),4000);}
+}
+let invPolicyContext=null;
+function invOpsPolicyOpen(index){
+  if(!requireActionPermission("PRODUCT_EDIT","đặt chính sách nhập"))return;
+  const x=invOpsRows().find(t=>t.i===index);if(!x?.confirmed||!x.policy){showToast("Tải dữ liệu đã xác minh trước khi đặt chính sách.");return;}
+  invPolicyContext={key:x.key,branch:x.r[13]||"Q2",code:x.r[1],name:x.r[2],expectedVersion:x.policy.version};
+  const dlg=document.getElementById("invPolicyDialog"),p=x.policy;
+  document.getElementById("invPolicyProduct").textContent=x.r[1]+" · "+x.r[2]+" · KHO "+x.r[13];
+  document.getElementById("invPolicyMode").value=p.mode;
+  document.getElementById("invPolicyLead").value=p.lead;document.getElementById("invPolicySafety").value=p.safety;document.getElementById("invPolicyTarget").value=p.target;
+  document.getElementById("invPolicyHint").textContent="Ngưỡng vật lý hiện tại: "+x.threshold+". Mục tiêu 0 = tự tính. Đổi ngưỡng tại nút Sửa sản phẩm."+(p.identityChanged?" Tên hàng đã đổi; xác nhận lại chính sách.":"");
+  document.getElementById("invPolicyError").textContent="";
+  document.getElementById("invPolicySave").disabled=false;
+  dlg.showModal();
+}
+async function invOpsPolicySave(event){
+  event.preventDefault();
+  const ctx=invPolicyContext,btn=document.getElementById("invPolicySave"),err=document.getElementById("invPolicyError");
+  if(!ctx||btn.disabled||!requireActionPermission("PRODUCT_EDIT","lưu chính sách nhập"))return;
+  if(!navigator.onLine){err.textContent="Mất mạng, chưa thể lưu.";return;}
+  btn.disabled=true;err.textContent="";
+  try{
+    const payload={...ctx,mode:document.getElementById("invPolicyMode").value,lead:Number(document.getElementById("invPolicyLead").value),safety:Number(document.getElementById("invPolicySafety").value),target:Number(document.getElementById("invPolicyTarget").value)};
+    const json=await postSheet("save_inventory_policy",payload,35000);
+    if(!json.policy)throw new Error("Máy chủ chưa trả xác nhận chính sách");
+    document.getElementById("invPolicyDialog").close();INVOPS.draft.delete(ctx.key);
+    invOpsInvalidate();showToast("Đã lưu chính sách nhập hàng");
+  }catch(e){err.textContent=String(e.message||e)+" · Nếu dữ liệu vừa đổi, đóng biểu mẫu rồi Làm mới.";}
+  finally{btn.disabled=false;}
+}
+
+function initKPI(){invOpsHeader();}
 
 function formatVndNumber(n){
   const num = Math.max(0, Math.round(Number(n) || 0));
@@ -17069,7 +17446,6 @@ function render(){
   updateBulkControls();
   const kw = removeAccents(searchQ.trim());
   const kwTokens = kw ? kw.split(/\s+/).filter(Boolean) : [];
-  const auditContext=currentStatus==="AUDIT"&&!kwTokens.length ? buildInventoryAuditContext() : null;
   const homeLandingMode = !bulkSelectMode && !kw && currentTab==="ALL" && currentStatus==="ALL" && !restockOnly && !totalStockView && !activeKpiView;
   document.body.classList.toggle("home-landing-mode", homeLandingMode);
 
@@ -17085,6 +17461,9 @@ function render(){
   if(quoteEdgeButton) quoteEdgeButton.hidden=!homeLandingMode;
   const configEdgeButton=document.getElementById("configEdgeButton");if(configEdgeButton)configEdgeButton.hidden=!homeLandingMode;
   if(!homeLandingMode) hideEdgeActionTooltip();
+  const invMode=invOpsView();
+  if(invMode){invOpsRender(invMode);return;}
+  const auditContext=currentStatus==="AUDIT"&&!kwTokens.length ? buildInventoryAuditContext() : null;
   const kpiActivityIndex=activeKpiView ? buildKpiActivityIndex() : null;
   const results = DATA.map((r,i)=>({r,i})).filter(({r})=>{
     const [sh,,ten,th,,,tt,ghi] = r;
@@ -17397,8 +17776,16 @@ function updateBulkControls(){
   }
 }
 
+function invOpsLeaveForSelection(){
+  if(!invOpsView())return;
+  activeKpiView="";restockOnly=false;totalStockView=false;currentStatus="ALL";quickGroupFilter=null;
+  INVOPS.mode="";INVOPS.draft.clear();
+  syncStatusButtons("");syncRestockButton(false);
+  setHeaderCollapsed(false,false,{instant:true});
+}
 function toggleComponentSelectionMode(){
-  bulkSelectMode = !bulkSelectMode;
+  const fromReport=!!invOpsView();invOpsLeaveForSelection();
+  bulkSelectMode = fromReport ? true : !bulkSelectMode;
   if(bulkSelectMode) productViewMode = "card";
   if(!bulkSelectMode){ selectedItems.clear(); buildQtyByIndex.clear(); buildPriceByIndex.clear(); buildTitleByIndex.clear(); buildWarrantyByIndex.clear(); buildCodeByIndex.clear(); buildUnitByIndex.clear(); buildQuoteTitle="BÁO GIÁ LINH KIỆN"; buildQuoteCustomer=""; buildQuoteAddress=""; buildQuoteHotline=""; }
   saveBuildDraftToStorage();
@@ -17410,7 +17797,8 @@ function toggleComponentSelectionMode(){
 
 function toggleBulkSelectMode(){
   if(!requireAdmin()) return;
-  bulkSelectMode = !bulkSelectMode;
+  const fromReport=!!invOpsView();invOpsLeaveForSelection();
+  bulkSelectMode = fromReport ? true : !bulkSelectMode;
   if(!bulkSelectMode){ selectedItems.clear(); buildQtyByIndex.clear(); buildPriceByIndex.clear(); buildTitleByIndex.clear(); buildWarrantyByIndex.clear(); buildCodeByIndex.clear(); buildUnitByIndex.clear(); buildQuoteTitle="BÁO GIÁ LINH KIỆN"; buildQuoteCustomer=""; buildQuoteAddress=""; buildQuoteHotline=""; }
   saveBuildDraftToStorage();
   render();
@@ -20968,7 +21356,7 @@ function captureAddReturnState(){
 function captureEditReturnState(index,trigger){
   const state=captureAddReturnState();
   const row=DATA[index];
-  const clickedTarget=trigger?.closest?.(".card[data-index],.product-list-row[data-index]");
+  const clickedTarget=trigger?.closest?.(".card[data-index],.product-list-row[data-index],.inv-row[data-index]");
   const target=clickedTarget && document.getElementById("results")?.contains(clickedTarget)
     ? clickedTarget
     : document.querySelector(`#results .card[data-index="${index}"],#results .product-list-row[data-index="${index}"]`);
@@ -20984,7 +21372,7 @@ function captureEditReturnState(index,trigger){
 }
 function findReturnAnchorTarget(state,index){
   if(index<0) return null;
-  const candidates=[...document.querySelectorAll(`#results .card[data-index="${index}"],#results .product-list-row[data-index="${index}"]`)];
+  const candidates=[...document.querySelectorAll(`#results .card[data-index="${index}"],#results .product-list-row[data-index="${index}"],#results .inv-row[data-index="${index}"]`)];
   if(!candidates.length) return null;
   if(state?.anchorGroup){
     const sameGroup=candidates.find(target=>String(target.closest(".group-section")?.dataset.groupAnchor||"")===state.anchorGroup);
@@ -21612,6 +22000,7 @@ function setStatus(btn){
   activeKpiView = "";
   kpiWorkSubfilter = "all";
   currentStatus = btn.dataset.status;
+  invOpsReset(currentStatus==="AUDIT"?"audit":"value");
   restockOnly = false;
   totalStockView = currentStatus === "ALL";
   if(totalStockView || currentStatus==="AUDIT"){
@@ -21639,6 +22028,7 @@ function setRestockFilter(){
   activeKpiView = "";
   kpiWorkSubfilter = "all";
   restockOnly = !restockOnly;
+  invOpsReset(restockOnly?"restock":"");
   totalStockView = false;
   currentStatus = "ALL";
   if(restockOnly){
@@ -23564,7 +23954,8 @@ function selectSearchSuggestion(idx){
 document.getElementById("search").addEventListener("input", function(){
   searchQ=this.value;closeSearchSuggestions();
   scheduleSearchSuggestionsRender(searchQ);
-  if(searchQ.trim()){
+  if(searchQ.trim()&&invOpsView()){INVOPS.limit=60;}
+  else if(searchQ.trim()){
     quickGroupFilter=null;
     totalStockView=false;
     restockOnly=false;
@@ -24635,6 +25026,10 @@ async function submitInventoryTransfer(){
       }
       startRecentActivityAutoRefresh();
       startBackgroundSync();
+      setInterval(()=>invOpsEnsure(),90000);
+      window.addEventListener("online",()=>invOpsEnsure(true));
+      window.addEventListener("offline",()=>{if(invOpsView())render();else initKPI();});
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)invOpsEnsure();});
     }
   })();
 })();
@@ -26561,6 +26956,18 @@ document.querySelectorAll('[data-qr-load-failed]').forEach(img=>{delete img.data
 #receiptPaper .receipt-price-notice{min-width:0}
 </style>
 
+
+<dialog id="invPolicyDialog" class="inv-policy-dialog">
+  <form onsubmit="invOpsPolicySave(event)">
+    <div class="inv-policy-head"><strong>CHÍNH SÁCH NHẬP HÀNG</strong><button type="button" aria-label="Đóng" onclick="document.getElementById('invPolicyDialog').close()">×</button></div>
+    <p id="invPolicyProduct"></p>
+    <label>Chế độ nhập<select id="invPolicyMode"><option value="AUTO">Tự động theo sức bán (hàng cũ cần xác nhận)</option><option value="REGULAR">Nhập thường xuyên</option><option value="DEMAND">Chỉ nhập khi có nhu cầu</option><option value="NO_REORDER">Không nhập lại / bán hết tồn</option></select></label>
+    <div class="inv-policy-grid"><label>Thời gian nhập (ngày)<input type="number" id="invPolicyLead" min="1" max="90" step="1" required></label><label>Dự phòng (ngày)<input type="number" id="invPolicySafety" min="0" max="90" step="1" required></label></div>
+    <label>Tồn mục tiêu (0 = tự tính)<input type="number" id="invPolicyTarget" min="0" max="100000" step="1" required></label>
+    <small id="invPolicyHint"></small><div role="alert" id="invPolicyError"></div>
+    <button id="invPolicySave" class="inv-primary-lite" type="submit">Lưu chính sách</button>
+  </form>
+</dialog>
 
 </body>
 </html>
